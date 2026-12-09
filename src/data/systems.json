@@ -1,0 +1,485 @@
+[
+  {
+    "id": "skeletal",
+    "slug": "sistem-rangka",
+    "name": "Sistem Rangka",
+    "englishName": "Skeletal System",
+    "latinName": "Systema Skeletale",
+    "defaultEnabledInFullBody": true,
+    "shortDescription": "Kerangka struktural tubuh manusia yang tersusun atas 206 tulang dewasa, tulang rawan, dan persendian untuk menopang tubuh serta melindungi organ vital.",
+    "fullDescription": "Sistem rangka merupakan fondasi biomekanis tubuh manusia yang terbagi menjadi rangka aksial (tengkorak, tulang belakang, tulang dada, dan tulang rusuk) serta rangka apendikular (gelang bahu, tulang lengan, gelang panggul, dan tulang tungkai). Selain berfungsi sebagai penopang bentuk tubuh dan pelindung organ dalam yang lunak, jaringan tulang juga berperan aktif sebagai tempat pembentukan sel darah (hematopoiesis) pada sumsum tulang merah serta gudang penyimpanan mineral kalsium dan fosfat.",
+    "functions": [
+      "Menopang berat badan dan mempertahankan postur tegak tubuh manusia.",
+      "Melindungi organ-organ vital seperti otak di dalam tengkorak, serta jantung dan paru-paru di dalam rongga tulang rusuk.",
+      "Menjadi titik perlekatan otot rangka dan bekerja sebagai pengungkit pasif untuk menghasilkan gerakan tubuh.",
+      "Memproduksi sel darah merah, sel darah putih, dan keping darah di dalam sumsum tulang merah (hematopoiesis).",
+      "Menyimpan dan melepaskan mineral penting terutama kalsium dan fosfor sesuai kebutuhan metabolisme tubuh."
+    ],
+    "organInteractions": [
+      {
+        "title": "Sinergi Rangka Aksial dan Sistem Saraf Pusat",
+        "description": "Tengkorak membentuk rongga kranium yang kokoh bagi otak, sedangkan ruas-ruas tulang belakang membentuk kanalis vertebralis yang menyelubungi sumsum tulang belakang dari benturan mekanis."
+      },
+      {
+        "title": "Sangkar Toraks dan Mekanika Pernapasan",
+        "description": "Dua belas pasang tulang rusuk bersama tulang dada dan ruas vertebra torakal membentuk sangkar dada elastis yang mengembang dan mengempis saat otot pernapasan berkontraksi."
+      },
+      {
+        "title": "Kerja Sama Tulang dan Otot Rangka",
+        "description": "Tulang anggota gerak atas dan bawah dihubungkan oleh sendi sinovial dan digerakkan oleh tarikan tendon otot rangka untuk menghasilkan gerak lokomosi yang presisi."
+      }
+    ],
+    "modelPath": "/models/skeletal-system.glb",
+    "iconName": "Bone",
+    "color": "#0284C7",
+    "badgeBg": "#E0F2FE",
+    "keyFacts": [
+      "Manusia dewasa memiliki 206 tulang bernama, sedangkan bayi baru lahir memiliki sekitar 270 tulang yang sebagian menyatu seiring pertumbuhan.",
+      "Tulang paha (femur) merupakan tulang terpanjang, terbesar, dan terkuat pada tubuh manusia.",
+      "Jaringan tulang terus mengalami pembaruan alami (remodeling) melalui kerja sel pembentuk tulang (osteoblas) dan sel perombak tulang (osteoklas)."
+    ],
+    "references": [
+      "Tortora, G. J., & Derrickson, B. (2017). Principles of Anatomy and Physiology (15th ed.). Wiley.",
+      "Drake, R. L., Vogl, A. W., & Mitchell, A. W. M. (2020). Gray's Anatomy for Students (4th ed.). Elsevier."
+    ]
+  },
+  {
+    "id": "muscular",
+    "slug": "sistem-otot",
+    "name": "Sistem Otot",
+    "englishName": "Muscular System",
+    "latinName": "Systema Musculare",
+    "defaultEnabledInFullBody": false,
+    "shortDescription": "Jaringan kontraktil aktif yang mencakup lebih dari 600 otot rangka untuk menggerakkan tulang, menjaga stabilitas postur, dan menghasilkan panas tubuh.",
+    "fullDescription": "Sistem otot pada eksplorasi anatomi makroskopis berfokus pada otot rangka (otot lurik sadar) yang melekat pada tulang melalui jaringan ikat tendon. Serabut otot rangka memiliki kemampuan berkontraksi dan berelaksasi sebagai respons terhadap sinyal saraf motorik. Kerja sama pasangan otot agonis dan antagonis memungkinkan manusia melakukan gerakan halus seperti ekspresi wajah dan menggenggam jari, hingga gerakan bertenaga besar seperti berlari dan melompat.",
+    "functions": [
+      "Menghasilkan gerakan tubuh secara sadar, mulai dari lokomosi hingga ekspresi wajah dan artikulasi bicara.",
+      "Menjaga stabilitas sendi dan mempertahankan postur tubuh saat duduk maupun berdiri melawan gravitasi.",
+      "Menghasilkan panas tubuh (termogenesis) melalui aktivitas metabolisme kontraksi otot untuk menjaga suhu tubuh normal.",
+      "Melindungi organ-organ viseral di rongga perut melalui lapisan otot dinding abdomen yang berlapis.",
+      "Membantu aliran balik darah vena dan cairan limfa menuju jantung melalui efek pompa otot rangka."
+    ],
+    "organInteractions": [
+      {
+        "title": "Pasangan Otot Antagonis Lengan",
+        "description": "Saat otot biseps berkontraksi menekuk siku (fleksi), otot triseps di sisi belakang lengan atas berelaksasi; sebaliknya triseps berkontraksi untuk meluruskan siku (ekstensi)."
+      },
+      {
+        "title": "Koordinasi Neuromuskular",
+        "description": "Setiap kontraksi otot rangka dipicu oleh pelepasan neurotransmiter asetilkolin pada sambungan neuromuskular dari saraf motorik somatik."
+      },
+      {
+        "title": "Stabilitas Batang Tubuh (Core Stability)",
+        "description": "Otot dinding perut bekerja serentak dengan otot punggung dalam (erektor spinae) untuk menstabilkan tulang belakang ketika tubuh mengangkat beban."
+      }
+    ],
+    "modelPath": "/models/muscular-system.glb",
+    "iconName": "Dumbbell",
+    "color": "#DC2626",
+    "badgeBg": "#FEE2E2",
+    "keyFacts": [
+      "Otot rangka menyusun sekitar 40% dari total massa tubuh orang dewasa sehat.",
+      "Gluteus maksimus pada bokong adalah otot dengan volume terbesar di tubuh manusia, berperan menjaga postur tegak.",
+      "Otot sartorius di bagian depan paha merupakan otot terpanjang pada tubuh manusia."
+    ],
+    "references": [
+      "Marieb, E. N., & Hoehn, K. (2019). Human Anatomy & Physiology (11th ed.). Pearson.",
+      "Netter, F. H. (2019). Atlas of Human Anatomy (7th ed.). Elsevier."
+    ]
+  },
+  {
+    "id": "nervous",
+    "slug": "sistem-saraf",
+    "name": "Sistem Saraf",
+    "englishName": "Nervous System",
+    "latinName": "Systema Nervosum",
+    "defaultEnabledInFullBody": true,
+    "shortDescription": "Pusat kendali, komunikasi elektrokimia, dan pemrosesan informasi tubuh yang tersusun atas otak, sumsum tulang belakang, serta jaringan saraf tepi.",
+    "fullDescription": "Sistem saraf mengoordinasikan seluruh aktivitas sadar maupun tak sadar tubuh manusia dalam hitungan milidetik. Secara anatomis, sistem saraf terbagi menjadi Sistem Saraf Pusat (SSP) yang terdiri atas otak (otak besar dengan lipatan gyri dan sulci, struktur limbik-ventrikel, otak kecil, dan batang otak) serta sumsum tulang belakang, dan Sistem Saraf Tepi (SST) yang mencakup saraf kranial serta 31 pasang saraf spinal beserta jalinan pleksus saraf.",
+    "functions": [
+      "Menerima rangsangan sensorik dari lingkungan luar maupun kondisi internal tubuh melalui reseptor saraf.",
+      "Mengintegrasikan, mengolah informasi, menyimpan memori, serta menjalankan fungsi kognitif, bahasa, dan kesadaran di otak besar.",
+      "Mengirimkan perintah motorik menuju otot rangka dan kelenjar melalui jalur sumsum tulang belakang dan saraf spinal.",
+      "Mengoordinasikan keseimbangan, ketepatan gerakan, dan postur halus melalui peran otak kecil (serebelum).",
+      "Mengatur fungsi otonom vital seperti irama napas, denyut jantung, dan tekanan darah melalui pusat-pusat di batang otak."
+    ],
+    "organInteractions": [
+      {
+        "title": "Jalur Korteks Motorik ke Sumsum Tulang Belakang",
+        "description": "Perintah gerak sadar dari korteks motorik otak besar turun melewati batang otak (tempat sebagian besar serabut menyilang), berlanjut ke sumsum tulang belakang, lalu keluar melalui akar saraf spinal menuju otot."
+      },
+      {
+        "title": "Sirkulasi Cairan Serebrospinal pada Sistem Ventrikel",
+        "description": "Empat rongga ventrikel di bagian dalam otak memproduksi dan mengalirkan cairan serebrospinal yang menjadi bantalan hidromekanis pelindung bagi otak dan sumsum tulang belakang."
+      },
+      {
+        "title": "Sinkronisasi Gerak oleh Serebelum dan Batang Otak",
+        "description": "Otak kecil terus-menerus membandingkan rencana gerak dari otak besar dengan umpan balik posisi tubuh dari sumsum tulang belakang melalui jembatan pons di batang otak."
+      }
+    ],
+    "modelPath": "/models/nervous-system.glb",
+    "iconName": "Brain",
+    "color": "#7C3AED",
+    "badgeBg": "#EDE9FE",
+    "keyFacts": [
+      "Meskipun berat otak manusia dewasa hanya sekitar 2% dari berat badan (~1,3–1,4 kg), otak menggunakan sekitar 20% dari total oksigen dan energi glukosa tubuh.",
+      "Permukaan korteks serebri berlipat-lipat membentuk tonjolan (gyri) dan alur (sulci) agar miliaran neuron dapat termuat di dalam rongga tengkorak.",
+      "Manusia memiliki 31 pasang saraf spinal: 8 pasang servikal, 12 torakal, 5 lumbal, 5 sakral, dan 1 koksigeal."
+    ],
+    "references": [
+      "Splittgerber, R. (2019). Snell's Clinical Neuroanatomy (8th ed.). Wolters Kluwer.",
+      "Bear, M. F., Connors, B. W., & Paradiso, M. A. (2020). Neuroscience: Exploring the Brain (4th ed.). Wolters Kluwer."
+    ]
+  },
+  {
+    "id": "circulatory",
+    "slug": "sistem-peredaran-darah",
+    "name": "Sistem Peredaran Darah",
+    "englishName": "Circulatory System",
+    "latinName": "Systema Cardiovasculare",
+    "defaultEnabledInFullBody": true,
+    "shortDescription": "Jaringan transportasi tertutup yang digerakkan oleh pompa jantung beruang empat bersama pembuluh arteri, vena, dan kapiler untuk mengedarkan oksigen serta nutrisi.",
+    "fullDescription": "Sistem peredaran darah atau kardiovaskular berpusat pada jantung beruang empat (atrium kanan-kiri dan ventrikel kanan-kiri) yang memompa darah melalui dua sirkuit terpadu: sirkulasi pulmonal (jantung ke paru-paru dan kembali ke jantung untuk pengikatan oksigen) serta sirkulasi sistemik (jantung ke seluruh jaringan tubuh melalui aorta dan kembali melalui vena kava superior serta inferior).",
+    "functions": [
+      "Mengedarkan oksigen dari paru-paru dan zat gizi dari saluran cerna ke seluruh sel di dalam tubuh.",
+      "Mengangkut karbon dioksida menuju paru-paru serta sisa metabolisme nitrogen menuju ginjal untuk dibuang.",
+      "Mendistribusikan hormon dari kelenjar endokrin menuju organ sasaran di berbagai bagian tubuh.",
+      "Meratakan distribusi suhu tubuh melalui pengaturan aliran darah ke pembuluh perifer.",
+      "Menyuplai otot jantung sendiri melalui percabangan arteri koronaria kanan dan kiri."
+    ],
+    "organInteractions": [
+      {
+        "title": "Sirkulasi Ganda Jantung dan Pembuluh Paru",
+        "description": "Ventrikel kanan jantung memompa darah miskin oksigen melalui trunkus pulmonalis ke paru-paru, lalu darah kaya oksigen kembali melalui empat vena pulmonalis menuju atrium kiri."
+      },
+      {
+        "title": "Distribusi Sistemik melalui Aorta dan Vena Kava",
+        "description": "Ventrikel kiri yang berdinding miokardium tebal memompa darah bertekanan tinggi ke aorta untuk didistribusikan ke kepala, lengan, organ perut, dan tungkai sebelum kembali lewat vena kava."
+      },
+      {
+        "title": "Perfusi Miokardium oleh Sirkulasi Koroner",
+        "description": "Arteri koronaria kanan dan kiri bercabang langsung dari pangkal aorta asendens untuk menyuplai oksigen terus-menerus bagi otot jantung yang bekerja tanpa henti."
+      }
+    ],
+    "modelPath": "/models/circulatory-system.glb",
+    "iconName": "HeartPulse",
+    "color": "#E11D48",
+    "badgeBg": "#FFE4E6",
+    "keyFacts": [
+      "Dalam kondisi istirahat, jantung orang dewasa berdenyut sekitar 60–100 kali per menit dan memompa sekitar 5 liter darah setiap menitnya.",
+      "Arteri pulmonalis adalah satu-satunya arteri utama pada orang dewasa yang membawa darah miskin oksigen, sedangkan vena pulmonalis membawa darah kaya oksigen.",
+      "Dinding otot ventrikel kiri jantung sekitar tiga kali lebih tebal dibandingkan ventrikel kanan karena harus melawan resistensi vaskular seluruh tubuh."
+    ],
+    "references": [
+      "Marieb, E. N., & Hoehn, K. (2019). Human Anatomy & Physiology (11th ed.). Pearson.",
+      "Hall, J. E., & Hall, M. E. (2021). Guyton and Hall Textbook of Medical Physiology (14th ed.). Elsevier."
+    ]
+  },
+  {
+    "id": "respiratory",
+    "slug": "sistem-pernapasan",
+    "name": "Sistem Pernapasan",
+    "englishName": "Respiratory System",
+    "latinName": "Systema Respiratorium",
+    "defaultEnabledInFullBody": true,
+    "shortDescription": "Rangkaian saluran udara dan organ paru-paru bersegmen yang memfasilitasi pertukaran oksigen dari atmosfer ke dalam darah serta pelepasan karbon dioksida.",
+    "fullDescription": "Sistem pernapasan manusia dibagi menjadi zona konduksi (rongga hidung, faring, laring, trakea, bronkus utama, hingga bronkiolus terminalis) yang menyaring, menghangatkan, dan melembapkan udara, serta zona respirasi (bronkiolus respiratorius dan jutaan kantung alveolus mikroskopis di dalam segmen bronkopulmoner paru-paru) tempat berlangsungnya difusi gas oksigen dan karbon dioksida.",
+    "functions": [
+      "Menyediakan permukaan pertukaran gas oksigen (O2) ke aliran darah dan membuang karbon dioksida (CO2) hasil metabolisme sel.",
+      "Menyaring partikel debu, menghangatkan, serta melembapkan udara pernapasan melalui mukosa hidung dan silia saluran napas.",
+      "Menghasilkan suara (fonasi) melalui getaran pita suara di dalam laring saat udara dihembuskan.",
+      "Membantu pengaturan keseimbangan asam-basa (pH) darah dengan mengontrol kadar karbon dioksida.",
+      "Menggerakkan ventilasi toraks melalui kontraksi kubah otot diafragma."
+    ],
+    "organInteractions": [
+      {
+        "title": "Pompa Ventilasi Diafragma dan Paru-Paru",
+        "description": "Ketika diafragma berkontraksi mendatar ke arah bawah, volume rongga toraks membesar dan tekanan intrapulmoner turun sehingga udara mengalir masuk ke kedua paru-paru."
+      },
+      {
+        "title": "Percabangan Pohon Bronkus ke Segmen Paru",
+        "description": "Trakea bercabang di karina menjadi bronkus utama kanan dan kiri, lalu terbagi lagi menjadi bronkus lobaris dan segmentalis yang menyuplai tiap segmen bronkopulmoner secara independen."
+      },
+      {
+        "title": "Perlindungan Saluran Napas oleh Epiglotis Laring",
+        "description": "Saat menelan makanan, tulang rawan epiglotis pada laring menutup pintu masuk trakea agar makanan tidak masuk ke saluran pernapasan."
+      }
+    ],
+    "modelPath": "/models/respiratory-system.glb",
+    "iconName": "Wind",
+    "color": "#0D9488",
+    "badgeBg": "#CCFBF1",
+    "keyFacts": [
+      "Paru-paru kanan memiliki 3 lobus (10 segmen), sedangkan paru-paru kiri memiliki 2 lobus (8–9 segmen) karena berbagi ruang dengan takik jantung (cardiac notch).",
+      "Kedua paru-paru orang dewasa mengandung sekitar 300 hingga 500 juta alveolus mikroskopis tempat difusi gas melintasi membran kapiler.",
+      "Trakea diperkuat oleh 16 hingga 20 cincin tulang rawan hialin berbentuk huruf C agar saluran napas tidak kolaps."
+    ],
+    "references": [
+      "West, J. B., & Luks, A. M. (2021). West's Respiratory Physiology: The Essentials (11th ed.). Wolters Kluwer.",
+      "Tortora, G. J., & Derrickson, B. (2017). Principles of Anatomy and Physiology (15th ed.). Wiley."
+    ]
+  },
+  {
+    "id": "digestive",
+    "slug": "sistem-pencernaan",
+    "name": "Sistem Pencernaan",
+    "englishName": "Digestive System",
+    "latinName": "Systema Digestorium",
+    "defaultEnabledInFullBody": true,
+    "shortDescription": "Saluran gastrointestinal dan kelenjar hepatobiliaris-pankreas yang mengolah makanan secara mekanis dan kimiawi menjadi zat gizi yang siap diserap tubuh.",
+    "fullDescription": "Sistem pencernaan terdiri atas saluran pencernaan berkesinambungan mulai dari rongga mulut, faring, esofagus, lambung, usus halus (duodenum, jejunum, ileum), hingga usus besar (sekum, apendiks, kolon asendens, transversum, desendens, rektum), serta didukung oleh organ aksesori yaitu lidah, kelenjar ludah, hati, kandung empedu beserta pohon saluran empedu, dan pankreas.",
+    "functions": [
+      "Mencerna makanan secara mekanis melalui pengunyahan di mulut dan pengadukan peristaltik di lambung.",
+      "Memecah zat makanan secara kimiawi menggunakan asam lambung, cairan empedu, serta enzim pencernaan dari pankreas dan usus.",
+      "Menyerap nutrisi hasil pencernaan (glukosa, asam amino, asam lemak, vitamin, dan mineral) terutama di jejunum dan ileum.",
+      "Menyerap kembali air dan elektrolit di kolon serta memadatkan sisa makanan yang tidak tercerna.",
+      "Memetabolisme nutrisi dan mendetoksifikasi senyawa kimia di dalam hati melalui aliran vena porta hepatika."
+    ],
+    "organInteractions": [
+      {
+        "title": "Muara Bersama Hati, Empedu, dan Pankreas di Duodenum",
+        "description": "Hati memproduksi empedu yang disimpan di kandung empedu, lalu dialirkan melalui duktus koledokus bersama duktus pankreatikus menuju duodenum untuk mengemulsikan lemak dan menetralkan kimus asam."
+      },
+      {
+        "title": "Estafet Peristaltik Esofagus ke Lambung",
+        "description": "Kerongkongan mendorong bolus makanan melewati diafragma menuju kardia lambung dan dijaga oleh sfingter esofagus bawah."
+      },
+      {
+        "title": "Sirkulasi Porta Usus Menuju Hati",
+        "description": "Darah kaya nutrisi yang diserap kapiler usus halus dialirkan terlebih dahulu ke sinusoid hati melalui vena porta hepatika sebelum memasuki sirkulasi umum."
+      }
+    ],
+    "modelPath": "/models/digestive-system.glb",
+    "iconName": "Utensils",
+    "color": "#D97706",
+    "badgeBg": "#FEF3C7",
+    "keyFacts": [
+      "Hati merupakan kelenjar internal terbesar manusia (~1,4–1,6 kg) yang menerima suplai darah ganda dari arteri hepatika dan vena porta hepatika.",
+      "Usus halus terbagi menjadi tiga segmen berurutan: duodenum (~25 cm), jejunum (~2,5 m), dan ileum (~3,5 m).",
+      "Dinding luar kolon memiliki tiga pita otot polos memanjang khas yang disebut taeniae coli."
+    ],
+    "references": [
+      "Hall, J. E., & Hall, M. E. (2021). Guyton and Hall Textbook of Medical Physiology (14th ed.). Elsevier.",
+      "Drake, R. L., Vogl, A. W., & Mitchell, A. W. M. (2020). Gray's Anatomy for Students (4th ed.). Elsevier."
+    ]
+  },
+  {
+    "id": "urinary",
+    "slug": "sistem-kemih",
+    "name": "Sistem Kemih",
+    "englishName": "Urinary System",
+    "latinName": "Systema Urinarium",
+    "defaultEnabledInFullBody": true,
+    "shortDescription": "Sistem penyaringan darah dan ekskresi cairan yang terdiri atas sepasang ginjal, ureter, kandung kemih, serta uretra untuk menjaga homeostasis elektrolit dan tekanan darah.",
+    "fullDescription": "Sistem kemih (urinaria) menyaring sekitar 180 liter filtrat plasma darah setiap hari melalui jutaan unit nefron mikroskopis yang tersusun di dalam korteks dan piramida medula ginjal. Hasil penyaringan berupa urine mengalir dari papila renalis menuju kaliks dan pelvis renalis, didorong secara peristaltik menuruni sepasang ureter menuju kandung kemih untuk disimpan sementara sebelum dikeluarkan melalui uretra.",
+    "functions": [
+      "Menyaring plasma darah dan membuang limbah metabolisme bernitrogen seperti urea, kreatinin, dan asam urat melalui urine.",
+      "Mengatur keseimbangan volume cairan tubuh serta konsentrasi elektrolit vital (natrium, kalium, kalsium, klorida).",
+      "Menjaga keseimbangan asam-basa (pH) darah melalui ekskresi ion hidrogen dan reabsorpsi bikarbonat.",
+      "Mengatur tekanan darah jangka panjang melalui sekresi enzim renin (sistem renin-angiotensin-aldosteron).",
+      "Merangsang pembentukan sel darah merah di sumsum tulang melalui produksi hormon eritropoietin (EPO) serta mengaktifkan vitamin D."
+    ],
+    "organInteractions": [
+      {
+        "title": "Perfusi Arteri Renalis ke Korteks dan Piramida Medula",
+        "description": "Kedua ginjal menerima sekitar 20–25% curah jantung langsung dari aorta abdominalis melalui arteri renalis kanan dan kiri untuk difiltrasi di korteks ginjal."
+      },
+      {
+        "title": "Drainase Pelvis Renalis Menuju Ureter dan Kandung Kemih",
+        "description": "Urine yang terkumpul dari piramida medula di pelvis renalis dialirkan oleh gelombang peristaltik otot polos ureter dan masuk secara miring ke dinding belakang kandung kemih agar tidak terjadi refluks."
+      },
+      {
+        "title": "Sinergi Ginjal dan Kelenjar Adrenal",
+        "description": "Hormon aldosteron dari korteks kelenjar adrenal yang berada tepat di kutub atas ginjal bekerja pada tubulus ginjal untuk mengatur penyerapan kembali natrium dan air."
+      }
+    ],
+    "modelPath": "/models/urinary-system.glb",
+    "iconName": "Droplets",
+    "color": "#0EA5E9",
+    "badgeBg": "#E0F2FE",
+    "keyFacts": [
+      "Ginjal kanan terletak sedikit lebih rendah sekitar 1–2 cm dibandingkan ginjal kiri karena ruang di atasnya ditempati oleh lobus kanan hati yang besar.",
+      "Penampang internal ginjal memperlihatkan korteks luar yang mengelilingi 8 hingga 18 piramida renalis berbentuk kerucut di lapisan medula.",
+      "Kandung kemih dilapisi epitel transisional (urotelium) elastis yang memungkinkannya menampung 400–600 mL urine dengan nyaman."
+    ],
+    "references": [
+      "Vander's Renal Physiology (9th ed.), Eaton, D. C., & Pooler, J. P. (2018). McGraw-Hill Education.",
+      "Börner, K., et al. (2021). Anatomical structures, cell types and biomarkers of the Human Reference Atlas. Nature Cell Biology."
+    ]
+  },
+  {
+    "id": "reproductive",
+    "slug": "sistem-reproduksi",
+    "name": "Sistem Reproduksi",
+    "englishName": "Reproductive System",
+    "latinName": "Systema Genitale",
+    "defaultEnabledInFullBody": false,
+    "shortDescription": "Sistem organ penghasil sel gamet (spermatozoa dan oosit) serta hormon seks steroid yang mendukung fungsi reproduksi dan kelangsungan generasi manusia.",
+    "fullDescription": "Sistem reproduksi manusia memiliki diferensiasi anatomis antara pria dan wanita yang bekerja di bawah regulasi poros hipotalamus-hipofisis-gonad. Sistem reproduksi pria mencakup gonad testis, saluran pematangan epididimis, duktus deferens, serta kelenjar aksesori vesikula seminalis dan prostat. Sistem reproduksi wanita berpusat pada sepasang ovarium penghasil oosit, tuba falopi (tuba uterina) berfimbria, serta rahim (uterus) berdinding miometrium dan endometrium di dalam rongga panggul.",
+    "functions": [
+      "Memproduksi sel kelamin haploid melalui proses meiosis: spermatogenesis di testis pria dan oogenesis di ovarium wanita.",
+      "Menyekresikan hormon seks utama yaitu testosteron pada pria serta estrogen dan progesteron pada wanita.",
+      "Menyediakan saluran transportasi dan nutrisi pelindung bagi sel gamet melalui kelenjar aksesori maupun tuba falopi.",
+      "Menyediakan lingkungan implantasi, plasentasi, dan perkembangan embrio-janin di dalam kavum uteri wanita."
+    ],
+    "organInteractions": [
+      {
+        "title": "Jalur Transportasi Epididimis ke Kelenjar Prostat",
+        "description": "Spermatozoa dari testis dimatangkan di epididimis, disalurkan lewat duktus deferens, lalu bercampur dengan cairan fruktosa dari vesikula seminalis dan sekret sitrat-enzim dari kelenjar prostat."
+      },
+      {
+        "title": "Penangkapan Oosit oleh Fimbriae Tuba Falopi Menuju Uterus",
+        "description": "Saat ovulasi dari ovarium, rumbai fimbriae pada ujung infundibulum tuba falopi menyapu oosit masuk ke ampula tuba dan mengarahkannya menuju rongga rahim (uterus)."
+      },
+      {
+        "title": "Regulasi Hormonal Endokrin-Gonad",
+        "description": "Siklus pematangan folikel ovarium dan penebalan lapisan endometrium uterus dikendalikan secara presisi oleh umpan balik hormon FSH, LH, estrogen, dan progesteron."
+      }
+    ],
+    "modelPath": "/models/reproductive-system.glb",
+    "iconName": "Users",
+    "color": "#DB2777",
+    "badgeBg": "#FCE7F3",
+    "keyFacts": [
+      "Prostat mengelilingi uretra pars prostatika tepat di bawah leher kandung kemih pria, menyumbang sekitar 25–30% volume plasma seminalis.",
+      "Dinding rahim (uterus) tersusun atas tiga lapisan: perimetrium luar, miometrium tengah (otot polos terkuat yang mampu meregang saat kehamilan), dan endometrium dalam.",
+      "Ovarium dan uterus disangga di dalam rongga pelvis oleh jaringan ligamen termasuk ligamentum ovarii proprium dan ligamentum latum uteri."
+    ],
+    "references": [
+      "Moore, K. L., Dalley, A. F., & Agur, A. M. R. (2018). Clinically Oriented Anatomy (8th ed.). Wolters Kluwer.",
+      "NIH HuBMAP Female Reproductive Reference Atlas (Visible Human Female, CC BY 4.0)."
+    ]
+  },
+  {
+    "id": "lymphatic",
+    "slug": "sistem-limfatik",
+    "name": "Sistem Limfatik",
+    "englishName": "Lymphatic & Immune System",
+    "latinName": "Systema Lymphoideum",
+    "defaultEnabledInFullBody": true,
+    "shortDescription": "Jaringan organ limfoid primer dan sekunder—kelenjar timus, limpa, dan nodus limfa—yang menyaring cairan jaringan, mendaur ulang eritrosit tua, serta mengawal imunitas adaptif.",
+    "fullDescription": "Sistem limfatik bekerja berdampingan dengan sistem kardiovaskular untuk mengembalikan kelebihan cairan interstisial ke aliran darah sekaligus menjadi markas pertahanan imunologis tubuh. Organ limfoid primer mencakup sumsum tulang dan kelenjar timus (tempat pematangan limfosit T), sedangkan organ limfoid sekunder meliputi limpa (penyaring darah terbesar di kuadran kiri atas perut) serta ratusan nodus limfa (kelenjar getah bening) yang menyaring patogen dari cairan limfa.",
+    "functions": [
+      "Mendidik dan mematangkan sel limfosit T imunokompeten di dalam korteks dan medula kelenjar timus.",
+      "Menyaring darah dari patogen serta merombak sel darah merah dan trombosit yang menua di dalam pulpa merah limpa.",
+      "Menyaring cairan getah bening (limfa) melalui folikel korteks, parakorteks, dan sinus medularis di dalam nodus limfa.",
+      "Mengembalikan kelebihan cairan interstisial dan protein plasma kembali ke sirkulasi vena sistemik.",
+      "Menyerap lemak makanan (kilomikron) dari vili usus halus melalui pembuluh lakteal limfatik."
+    ],
+    "organInteractions": [
+      {
+        "title": "Pematangan Limfosit T di Timus Menuju Nodus Limfa",
+        "description": "Prekursor sel T dari sumsum tulang bermigrasi ke kelenjar timus di mediastinum superior untuk menjalani seleksi imun, lalu beredar menempati zona parakorteks nodus limfa dan pulpa putih limpa."
+      },
+      {
+        "title": "Filtrasi Limfa Aferen–Eferen pada Nodus Limfa",
+        "description": "Cairan limfa masuk melalui beberapa pembuluh limfa aferen di sisi cembung kapsul nodus limfa, disaring melewati folikel sel B dan parakorteks sel T, lalu keluar melalui pembuluh eferen di hilum."
+      },
+      {
+        "title": "Daur Ulang Zat Besi Limpa ke Hati",
+        "description": "Hasil pemecahan hemoglobin eritrosit tua di limpa dikirim melalui vena splenika menuju vena porta hepatika untuk diproses lebih lanjut oleh hati."
+      }
+    ],
+    "modelPath": "/models/lymphatic-system.glb",
+    "iconName": "ShieldPlus",
+    "color": "#16A34A",
+    "badgeBg": "#DCFCE7",
+    "keyFacts": [
+      "Kelenjar timus berukuran paling besar dan aktif pada masa kanak-kanak hingga pubertas, kemudian mengalami involusi bertahap digantikan jaringan adiposa saat dewasa.",
+      "Limpa adalah organ limfoid terbesar di tubuh manusia dengan panjang sekitar 11–12 cm yang terlindung di balik tulang rusuk ke-9 hingga ke-11 kiri.",
+      "Di dalam setiap nodus limfa, limfosit B terkonsentrasi pada folikel limfoid korteks luar, sedangkan limfosit T menempati zona parakorteks yang lebih dalam."
+    ],
+    "references": [
+      "Abbas, A. K., Lichtman, A. H., & Pillai, S. (2021). Cellular and Molecular Immunology (10th ed.). Elsevier.",
+      "Drake, R. L., Vogl, A. W., & Mitchell, A. W. M. (2020). Gray's Anatomy for Students (4th ed.). Elsevier."
+    ]
+  },
+  {
+    "id": "endocrine",
+    "slug": "sistem-endokrin",
+    "name": "Sistem Endokrin",
+    "englishName": "Endocrine System",
+    "latinName": "Systema Endocrinum",
+    "defaultEnabledInFullBody": true,
+    "shortDescription": "Jaringan kelenjar tak bersaluran (tiroid, paratiroid, adrenal, dan pankreas endokrin) yang menyekresikan hormon langsung ke aliran darah untuk mengatur metabolisme dan homeostasis.",
+    "fullDescription": "Berbeda dengan sistem saraf yang mengirim sinyal listrik cepat, sistem endokrin mengatur fungsi tubuh berdurasi panjang melalui pembawa pesan kimiawi (hormon) yang dilepaskan langsung ke kapiler darah. Kelenjar tiroid di leher depan mengatur laju metabolisme basal, empat kelenjar paratiroid di belakangnya menjaga kadar kalsium darah, sedangkan kelenjar adrenal di atas kutub ginjal memproduksi kortisol, aldosteron, serta adrenalin dalam respons stres dan keseimbangan elektrolit.",
+    "functions": [
+      "Mengatur laju metabolisme energi seluler, suhu tubuh, serta tumbuh-kembang jaringan melalui hormon tiroksin (T4) dan triiodotironin (T3) dari tiroid.",
+      "Mempertahankan homeostasis kadar kalsium dan fosfat darah secara ketat melalui hormon paratiroid (PTH) dan kalsitonin.",
+      "Mengelola respons stres akut ('fight-or-flight') melalui sekresi adrenalin dan noradrenalin dari medula kelenjar adrenal.",
+      "Mengatur metabolisme glukosa, respons anti-inflamasi, dan retensi natrium-air melalui kortisol dan aldosteron dari korteks adrenal.",
+      "Menjaga kadar gula darah tetap stabil bersama pulau Langerhans pankreas (insulin dan glukagon)."
+    ],
+    "organInteractions": [
+      {
+        "title": "Keseimbangan Kalsium Tiroid dan Empat Kelenjar Paratiroid",
+        "description": "Empat kelenjar paratiroid kecil yang melekat pada permukaan posterior lobus tiroid melepaskan PTH saat kalsium darah turun, bekerja berlawanan dengan kalsitonin dari sel parafolikular tiroid."
+      },
+      {
+        "title": "Sinergi Vaskular Adrenal dan Ginjal",
+        "description": "Kelenjar adrenal kanan dan kiri duduk seperti topi di kutub superior kedua ginjal dan menerima suplai arteri suprarenalis kaya darah untuk melepaskan aldosteron yang bekerja langsung pada ginjal."
+      },
+      {
+        "title": "Kedekatan Anatomis Tiroid dengan Laring dan Saraf Laringeal",
+        "description": "Lobus kanan dan kiri tiroid dihubungkan oleh istmus di depan cincin trakea atas, berdampingan langsung dengan tulang rawan tiroid laring serta saraf laringeus rekuren pengendali pita suara."
+      }
+    ],
+    "modelPath": "/models/endocrine-system.glb",
+    "iconName": "Sparkles",
+    "color": "#9333EA",
+    "badgeBg": "#F3E8FF",
+    "keyFacts": [
+      "Kelenjar tiroid berbentuk menyerupai kupu-kupu dengan dua lobus lateral yang dihubungkan oleh jembatan jaringan sempit bernama istmus di depan trakea.",
+      "Kelenjar adrenal kanan berbentuk menyerupai piramida segitiga, sedangkan kelenjar adrenal kiri berbentuk menyerupai bulan sabit di atas ginjal kiri.",
+      "Setiap kelenjar adrenal sebenarnya merupakan dua kelenjar berbeda dalam satu kapsul: korteks luar penghasil hormon steroid dan medula dalam penghasil katekolamin."
+    ],
+    "references": [
+      "Melmed, S., Auchus, R. J., Goldfine, A. B., Koenig, R. J., & Rosen, C. J. (2020). Williams Textbook of Endocrinology (14th ed.). Elsevier.",
+      "Hall, J. E., & Hall, M. E. (2021). Guyton and Hall Textbook of Medical Physiology (14th ed.). Elsevier."
+    ]
+  },
+  {
+    "id": "sensory",
+    "slug": "sistem-indra-integumen",
+    "name": "Sistem Indra & Integumen",
+    "englishName": "Sensory & Integumentary System",
+    "latinName": "Organa Sensuum & Integumentum Commune",
+    "defaultEnabledInFullBody": true,
+    "shortDescription": "Organ pengindraan khusus (mata, telinga) beserta pelindung luar kulit berlapis dan lengkung gigi yang menghubungkan persepsi manusia dengan lingkungan eksternal.",
+    "fullDescription": "Sistem indra khusus dan integumen merupakan antarmuka langsung tubuh manusia dengan dunia luar. Mata memfokuskan gelombang cahaya melewati kornea dan lensa kristalina menuju fotoreseptor retina untuk dikirim lewat saraf optik. Telinga mengubah gelombang tekanan udara lewat membran timpani dan tiga tulang pendengaran terkecil (malleus, incus, stapes) menuju rumah siput koklea, sekaligus mendeteksi keseimbangan rotasi di kanalis semisirkularis. Sementara itu, kulit berlapis tiga (epidermis, dermis, hipodermis) melindungi seluruh permukaan tubuh dan memuat reseptor raba-tekanan.",
+    "functions": [
+      "Menangkap, memfokuskan cahaya, dan mengubahnya menjadi impuls saraf penglihatan pada lapisan retina bola mata.",
+      "Mentransduksi getaran gelombang suara menjadi sinyal pendengaran di koklea serta menjaga keseimbangan vestibular di telinga dalam.",
+      "Melindungi jaringan internal dari mikroorganisme, radiasi ultraviolet, dan kehilangan cairan melalui sawar epidermis-dermis kulit.",
+      "Mendeteksi sentuhan, getaran dalam (korpuskula Pacini), suhu, dan nyeri serta mengatur suhu tubuh melalui kelenjar keringat kulit.",
+      "Menjalankan mastikasi (pengunyahan mekanis) dan artikulasi bicara melalui susunan 32 gigi permanen beremail keras."
+    ],
+    "organInteractions": [
+      {
+        "title": "Lintasan Optik dan Otot Ekstraokular Mata",
+        "description": "Enam otot ekstraokular mengarahkan sumbu pandang bola mata secara sinkron sehingga cahaya jatuh tepat di makula retina dan diteruskan oleh nervus optikus (CN II) ke korteks visual otak."
+      },
+      {
+        "title": "Rantai Osikula Telinga Tengah ke Koklea",
+        "description": "Getaran gendang telinga (membran timpani) diperkuat secara mekanis oleh rangkaian tulang martil (malleus), landasan (incus), dan sanggurdi (stapes) menuju jendela oval koklea."
+      },
+      {
+        "title": "Termoregulasi Mikrovaskular dan Kelenjar Kulit",
+        "description": "Anyaman pembuluh kapiler dermis kulit bekerja sama dengan kelenjar keringat ekrin dan otot penegak rambut (arrector pili) di bawah kendali saraf otonom untuk menstabilkan suhu tubuh."
+      }
+    ],
+    "modelPath": "/models/sensory-system.glb",
+    "iconName": "Eye",
+    "color": "#EA580C",
+    "badgeBg": "#FFEDD5",
+    "keyFacts": [
+      "Tulang sanggurdi (stapes) di dalam telinga tengah merupakan tulang terkecil pada tubuh manusia dengan panjang hanya sekitar 3 milimeter.",
+      "Kornea mata bersifat transparan sempurna dan tidak memiliki pembuluh darah; nutrisinya diperoleh langsung dari difusi cairan aqueous humor dan air mata.",
+      "Kulit merupakan organ pelindung terluas pada tubuh manusia dewasa dengan luas permukaan sekitar 1,5–2 meter persegi dan terdiri atas lapisan epidermis, dermis, serta hipodermis."
+    ],
+    "references": [
+      "Standring, S. (2020). Gray's Anatomy: The Anatomical Basis of Clinical Practice (42nd ed.). Elsevier.",
+      "Netter, F. H. (2019). Atlas of Human Anatomy (7th ed.). Elsevier."
+    ]
+  }
+]

@@ -1,0 +1,450 @@
+[
+  {
+    "id": "q-skeletal-1",
+    "number": 1,
+    "system": "skeletal",
+    "systemName": "Sistem Rangka",
+    "question": "Tulang manakah yang merupakan tulang terpanjang, terbesar, dan terkuat pada tubuh manusia?",
+    "options": [
+      "Humerus (tulang lengan atas)",
+      "Femur (tulang paha)",
+      "Tibia (tulang kering)",
+      "Sternum (tulang dada)"
+    ],
+    "correctIndex": 1,
+    "explanation": "Femur atau tulang paha merupakan tulang terpanjang, terberat, dan terkuat di dalam sistem rangka manusia untuk menopang beban berat seluruh tubuh saat berdiri, berjalan, maupun berlari.",
+    "relatedOrganId": "tulang-tungkai"
+  },
+  {
+    "id": "q-skeletal-2",
+    "number": 2,
+    "system": "skeletal",
+    "systemName": "Sistem Rangka",
+    "question": "Satu-satunya tulang besar pada tengkorak manusia dewasa yang dapat digerakkan secara bebas untuk mengunyah dan berbicara adalah...",
+    "options": [
+      "Tulang frontal (dahi)",
+      "Tulang parietal (ubun-ubun)",
+      "Tulang mandibula (rahang bawah)",
+      "Tulang oksipital (kepala belakang)"
+    ],
+    "correctIndex": 2,
+    "explanation": "Mandibula (tulang rahang bawah) membentuk sendi sinovial temporomandibular sehingga dapat membuka dan menutup, sedangkan tulang tengkorak lainnya menyatu rapat melalui sendi sutura yang tidak bergerak.",
+    "relatedOrganId": "tengkorak"
+  },
+  {
+    "id": "q-skeletal-3",
+    "number": 3,
+    "system": "skeletal",
+    "systemName": "Sistem Rangka",
+    "question": "Berapakah jumlah pasangan tulang rusuk pada rangka dada manusia normal, dan organ vital apa yang dilindunginya?",
+    "options": [
+      "10 pasang; melindungi ginjal dan kandung kemih",
+      "12 pasang; melindungi jantung dan kedua paru-paru",
+      "14 pasang; melindungi usus halus dan usus besar",
+      "8 pasang; melindungi otak dan sumsum tulang belakang"
+    ],
+    "correctIndex": 1,
+    "explanation": "Manusia memiliki 12 pasang tulang rusuk (7 pasang rusuk sejati, 3 pasang rusuk palsu, dan 2 pasang rusuk melayang) yang membentuk sangkar toraks pelindung jantung serta kedua paru-paru.",
+    "relatedOrganId": "tulang-rusuk"
+  },
+  {
+    "id": "q-muscular-1",
+    "number": 4,
+    "system": "muscular",
+    "systemName": "Sistem Otot",
+    "question": "Bagaimanakah hubungan kerja antara otot biseps brakii dan triseps brakii saat lengan menekuk siku (fleksi)?",
+    "options": [
+      "Keduanya berkontraksi secara bersamaan dengan arah sama",
+      "Keduanya berelaksasi total agar tulang bergerak sendiri",
+      "Biseps berkontraksi sedangkan triseps berelaksasi (pasangan antagonis)",
+      "Triseps berkontraksi menarik siku ke depan sedangkan biseps berelaksasi"
+    ],
+    "correctIndex": 2,
+    "explanation": "Biseps dan triseps bekerja sebagai pasangan otot antagonis: saat menekuk siku (fleksi), biseps brakii di lengan atas depan berkontraksi sementara triseps di sisi belakang berelaksasi.",
+    "relatedOrganId": "otot-bahu-lengan"
+  },
+  {
+    "id": "q-muscular-2",
+    "number": 5,
+    "system": "muscular",
+    "systemName": "Sistem Otot",
+    "question": "Tendon paling tebal dan terkuat di tubuh manusia yang menghubungkan otot betis (gastroknemius dan soleus) ke tulang tumit adalah...",
+    "options": [
+      "Linea alba",
+      "Tendon kalkaneus (tendon Achilles)",
+      "Manset rotator (rotator cuff)",
+      "Aponeurosis epikranial"
+    ],
+    "correctIndex": 1,
+    "explanation": "Otot gastroknemius dan soleus pada betis menyatu di bagian bawah membentuk tendon kalkaneus atau tendon Achilles yang melekat pada tulang tumit (kalkaneus) untuk menolak tanah saat melangkah.",
+    "relatedOrganId": "otot-betis-kaki"
+  },
+  {
+    "id": "q-muscular-3",
+    "number": 6,
+    "system": "muscular",
+    "systemName": "Sistem Otot",
+    "question": "Otot dengan volume terbesar pada tubuh manusia yang berperan penting menjaga postur tubuh berdiri tegak dua kaki adalah...",
+    "options": [
+      "Gluteus maksimus pada daerah pinggul/bokong",
+      "Maseter pada daerah rahang pipi",
+      "Orbikularis okuli di sekeliling mata",
+      "Brakioradialis pada lengan bawah"
+    ],
+    "correctIndex": 0,
+    "explanation": "Gluteus maksimus adalah otot bervolume terbesar pada tubuh manusia karena fungsinya meluruskan sendi panggul dan menjaga keseimbangan batang tubuh saat berdiri tegak maupun menaiki tangga.",
+    "relatedOrganId": "otot-pinggul-paha"
+  },
+  {
+    "id": "q-respiratory-1",
+    "number": 7,
+    "system": "respiratory",
+    "systemName": "Sistem Pernapasan",
+    "question": "Apa yang terjadi pada otot diafragma ketika seseorang sedang menarik napas (inspirasi)?",
+    "options": [
+      "Diafragma berelaksasi melengkung tinggi ke arah rongga dada",
+      "Diafragma berkontraksi dan bergerak turun mendatar sehingga volume rongga dada membesar",
+      "Diafragma menutup pintu trakea agar udara tertahan di hidung",
+      "Diafragma tidak bergerak karena hanya bekerja saat menelan makanan"
+    ],
+    "correctIndex": 1,
+    "explanation": "Saat inspirasi, otot diafragma berkontraksi dan bergerak turun mendatar. Hal ini memperbesar volume rongga toraks dan menurunkan tekanan udara di dalam paru-paru sehingga udara luar mengalir masuk.",
+    "relatedOrganId": "diafragma"
+  },
+  {
+    "id": "q-respiratory-2",
+    "number": 8,
+    "system": "respiratory",
+    "systemName": "Sistem Pernapasan",
+    "question": "Mengapa secara anatomis paru-paru kanan memiliki tiga lobus sedangkan paru-paru kiri hanya memiliki dua lobus?",
+    "options": [
+      "Karena udara hanya masuk ke paru-paru kanan saat tidur",
+      "Karena paru-paru kiri berbagi ruang di rongga dada kiri dengan posisi apeks jantung",
+      "Karena paru-paru kiri tidak terhubung dengan cabang bronkus utama",
+      "Karena organ hati terletak tepat di dalam rongga dada sebelah kiri"
+    ],
+    "correctIndex": 1,
+    "explanation": "Jantung terletak di tengah dada dengan ujung bawah (apeks) condong ke kiri, sehingga paru-paru kiri memiliki cekungan takik jantung (cardiac notch) dan tersusun atas dua lobus.",
+    "relatedOrganId": "paru-paru-kiri"
+  },
+  {
+    "id": "q-respiratory-3",
+    "number": 9,
+    "system": "respiratory",
+    "systemName": "Sistem Pernapasan",
+    "question": "Struktur tulang rawan berbentuk daun pada laring yang otomatis menutup pintu saluran napas saat kita menelan makanan agar tidak tersedak adalah...",
+    "options": [
+      "Alveolus",
+      "Epiglotis",
+      "Pleura",
+      "Konka nasalis"
+    ],
+    "correctIndex": 1,
+    "explanation": "Epiglotis adalah tulang rawan elastis pada laring yang melipat menutup bukaan laring/trakea ketika menelan sehingga makanan diarahkan masuk ke kerongkongan (esofagus) di belakangnya.",
+    "relatedOrganId": "laring"
+  },
+  {
+    "id": "q-digestive-1",
+    "number": 10,
+    "system": "digestive",
+    "systemName": "Sistem Pencernaan",
+    "question": "Di bagian saluran pencernaan manakah sebagian besar penyerapan zat gizi (glukosa, asam amino, dan asam lemak) berlangsung?",
+    "options": [
+      "Kerongkongan (esofagus)",
+      "Lambung",
+      "Usus halus (duodenum, jejunum, dan ileum)",
+      "Rektum"
+    ],
+    "correctIndex": 2,
+    "explanation": "Usus halus merupakan tempat utama penuntasan pencernaan kimiawi sekaligus penyerapan sekitar 90% zat nutrisi berkat adanya lipatan mukosa, vili, dan mikrovili yang sangat luas.",
+    "relatedOrganId": "usus-halus"
+  },
+  {
+    "id": "q-digestive-2",
+    "number": 11,
+    "system": "digestive",
+    "systemName": "Sistem Pencernaan",
+    "question": "Manakah pernyataan yang BENAR mengenai produksi dan penyimpanan cairan empedu untuk mengemulsi lemak?",
+    "options": [
+      "Empedu diproduksi oleh hati dan disimpan serta dipekatkan di dalam kandung empedu",
+      "Empedu diproduksi oleh lambung dan disimpan di dalam limpa",
+      "Empedu diproduksi oleh kandung empedu dan disimpan di dalam pankreas",
+      "Empedu diproduksi oleh usus besar dan dialirkan ke kerongkongan"
+    ],
+    "correctIndex": 0,
+    "explanation": "Sel-sel hepatosit pada organ hati memproduksi cairan empedu secara kontinu, kemudian kandung empedu menyimpan, memekatkan, dan menyalurkannya ke duodenum saat mencerna makanan berlemak.",
+    "relatedOrganId": "hati"
+  },
+  {
+    "id": "q-digestive-3",
+    "number": 12,
+    "system": "digestive",
+    "systemName": "Sistem Pencernaan",
+    "question": "Organ kelenjar di belakang lambung yang menghasilkan enzim pencernaan menuju duodenum sekaligus hormon insulin pengatur gula darah adalah...",
+    "options": [
+      "Kelenjar sublingualis",
+      "Pankreas",
+      "Apendiks vermiformis",
+      "Kandung empedu"
+    ],
+    "correctIndex": 1,
+    "explanation": "Pankreas adalah kelenjar campuran: bagian eksokrinnya menghasilkan bikarbonat dan enzim pencernaan (amilase, tripsin, lipase), sedangkan pulau Langerhans endokrinnya menghasilkan hormon insulin dan glukagon.",
+    "relatedOrganId": "pankreas"
+  },
+  {
+    "id": "q-circulatory-1",
+    "number": 13,
+    "system": "circulatory",
+    "systemName": "Sistem Peredaran Darah",
+    "question": "Ruang jantung manakah yang memiliki dinding otot paling tebal karena bertugas memompa darah kaya oksigen ke seluruh tubuh melalui aorta?",
+    "options": [
+      "Serambi kanan (atrium dekstra)",
+      "Serambi kiri (atrium sinistra)",
+      "Bilik kanan (ventrikel dekstra)",
+      "Bilik kiri (ventrikel sinistra)"
+    ],
+    "correctIndex": 3,
+    "explanation": "Bilik kiri (ventrikel sinistra) memiliki lapisan otot miokardium sekitar tiga kali lebih tebal daripada bilik kanan agar mampu menghasilkan tekanan tinggi untuk memompa darah melalui aorta ke seluruh tubuh.",
+    "relatedOrganId": "jantung"
+  },
+  {
+    "id": "q-circulatory-2",
+    "number": 14,
+    "system": "circulatory",
+    "systemName": "Sistem Peredaran Darah",
+    "question": "Pembuluh darah manakah pada orang dewasa yang keluar dari bilik kanan jantung membawa darah miskin oksigen menuju paru-paru?",
+    "options": [
+      "Arteri pulmonalis",
+      "Vena pulmonalis",
+      "Aorta asendens",
+      "Arteri karotis"
+    ],
+    "correctIndex": 0,
+    "explanation": "Arteri pulmonalis (bercabang dari trunkus pulmonalis) membawa darah miskin oksigen dari bilik kanan ke paru-paru. Setelah mengikat oksigen, darah kembali ke serambi kiri melalui empat vena pulmonalis.",
+    "relatedOrganId": "pembuluh-paru"
+  },
+  {
+    "id": "q-circulatory-3",
+    "number": 15,
+    "system": "circulatory",
+    "systemName": "Sistem Peredaran Darah",
+    "question": "Pembuluh arteri manakah yang bercabang langsung dari pangkal aorta asendens untuk menyuplai oksigen bagi otot miokardium jantung sendiri?",
+    "options": [
+      "Arteri renalis kanan dan kiri",
+      "Arteri koronaria kanan dan kiri",
+      "Vena porta hepatika",
+      "Vena kava superior"
+    ],
+    "correctIndex": 1,
+    "explanation": "Arteri koronaria kanan dan kiri bercabang langsung dari pangkal aorta asendens tepat di atas katup aorta untuk memperdarahi jaringan otot jantung yang berdenyut tanpa henti.",
+    "relatedOrganId": "jantung"
+  },
+  {
+    "id": "q-nervous-1",
+    "number": 16,
+    "system": "nervous",
+    "systemName": "Sistem Saraf",
+    "question": "Bagian otak di bawah lobus oksipitalis yang berperan utama menjaga keseimbangan postur serta menghaluskan koordinasi dan ketepatan gerakan otot adalah...",
+    "options": [
+      "Otak kecil (serebelum)",
+      "Ventrikel lateral",
+      "Pleksus brakialis",
+      "Cauda equina"
+    ],
+    "correctIndex": 0,
+    "explanation": "Serebelum atau otak kecil mengkalibrasi perintah motorik dengan umpan balik posisi tubuh secara real-time sehingga gerakan berjalan, menulis, atau berolahraga berlangsung seimbang dan presisi.",
+    "relatedOrganId": "otak-kecil"
+  },
+  {
+    "id": "q-nervous-2",
+    "number": 17,
+    "system": "nervous",
+    "systemName": "Sistem Saraf",
+    "question": "Pusat pengaturan otomatis fungsi vital kehidupan seperti irama pernapasan, denyut jantung, dan tekanan darah terletak pada...",
+    "options": [
+      "Akar saraf lumbal",
+      "Batang otak (terutama pons dan medula oblongata)",
+      "Lobus oksipitalis otak besar",
+      "Saraf jari tangan"
+    ],
+    "correctIndex": 1,
+    "explanation": "Batang otak (khususnya medula oblongata bersama pons) memuat pusat kardiovaskular dan pernapasan otonom yang bekerja otomatis sepanjang waktu bahkan ketika kita tidur.",
+    "relatedOrganId": "batang-otak"
+  },
+  {
+    "id": "q-nervous-3",
+    "number": 18,
+    "system": "nervous",
+    "systemName": "Sistem Saraf",
+    "question": "Struktur jauh di bagian dalam otak besar yang berperan krusial mengubah ingatan baru menjadi memori jangka panjang adalah...",
+    "options": [
+      "Hipokampus",
+      "Medula spinalis",
+      "Pleksus brakialis",
+      "Konus medularis"
+    ],
+    "correctIndex": 0,
+    "explanation": "Hipokampus pada sistem limbik berperan utama dalam konsolidasi memori deklaratif (mengubah informasi jangka pendek menjadi ingatan jangka panjang) serta pemetaan navigasi ruang.",
+    "relatedOrganId": "hipokampus-ventrikel"
+  },
+  {
+    "id": "q-urinary-1",
+    "number": 19,
+    "system": "urinary",
+    "systemName": "Sistem Kemih",
+    "question": "Pada penampang internal ginjal, struktur berbentuk kerucut bergaris di lapisan medula yang menyalurkan urine melalui papila renalis menuju pelvis renalis disebut...",
+    "options": [
+      "Piramida renalis (piramida medula)",
+      "Trigonum vesika",
+      "Taeniae coli",
+      "Korpus vitreum"
+    ],
+    "correctIndex": 0,
+    "explanation": "Medula ginjal tersusun atas struktur kerucut bernama piramida renalis yang memuat lengkung Henle serta duktus kolektivus dan bermuara pada puncak papila renalis menuju kaliks serta pelvis renalis.",
+    "relatedOrganId": "ginjal-kiri"
+  },
+  {
+    "id": "q-urinary-2",
+    "number": 20,
+    "system": "urinary",
+    "systemName": "Sistem Kemih",
+    "question": "Mengapa posisi anatomis ginjal kanan secara normal terletak sekitar 1–2 cm lebih rendah dibandingkan ginjal kiri?",
+    "options": [
+      "Karena tertarik ke bawah oleh otot betis kanan",
+      "Karena ruang di bagian atas kanan rongga perut ditempati oleh lobus kanan hati yang berukuran besar",
+      "Karena ginjal kanan tidak terhubung dengan pembuluh aorta",
+      "Karena paru-paru kanan memiliki dua lobus saja"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ukuran lobus kanan hati yang besar di kuadran kanan atas abdomen membuat ginjal kanan menempati posisi retroperitoneal sedikit lebih inferior (T12–L3) dibandingkan ginjal kiri (T11–L2).",
+    "relatedOrganId": "ginjal-kanan"
+  },
+  {
+    "id": "q-reproductive-1",
+    "number": 21,
+    "system": "reproductive",
+    "systemName": "Sistem Reproduksi",
+    "question": "Struktur menyerupai rumbai jari pada ujung infundibulum tuba falopi yang menyapu sel telur (oosit) masuk ke saluran tuba saat ovulasi adalah...",
+    "options": [
+      "Serviks uteri",
+      "Fimbriae tuba uterina",
+      "Ligamentum teres",
+      "Epididimis"
+    ],
+    "correctIndex": 1,
+    "explanation": "Fimbriae adalah tonjolan halus berumbai di ujung infundibulum tuba falopi yang bergerak aktif menangkap oosit yang dilepaskan dari permukaan ovarium untuk diarahkan menuju ampula dan rahim.",
+    "relatedOrganId": "uterus-ovarium"
+  },
+  {
+    "id": "q-reproductive-2",
+    "number": 22,
+    "system": "reproductive",
+    "systemName": "Sistem Reproduksi",
+    "question": "Kelenjar aksesori reproduksi pria yang terletak tepat di bawah leher kandung kemih dan mengelilingi pangkal saluran uretra adalah...",
+    "options": [
+      "Kelenjar timus",
+      "Kelenjar prostat",
+      "Kelenjar tiroid",
+      "Kelenjar lakrimalis"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kelenjar prostat terletak di inferior kandung kemih dan melingkari uretra pars prostatika, berfungsi menyekresikan cairan basa berenzim yang mengaktifkan motilitas spermatozoa.",
+    "relatedOrganId": "prostat-vesikula"
+  },
+  {
+    "id": "q-lymphatic-1",
+    "number": 23,
+    "system": "lymphatic",
+    "systemName": "Sistem Limfatik",
+    "question": "Organ limfoid primer di belakang tulang dada (sternum) yang menjadi tempat pendidikan dan pematangan sel limfosit T sistem imun adalah...",
+    "options": [
+      "Kelenjar timus",
+      "Kandung empedu",
+      "Kelenjar adrenal",
+      "Kandung kemih"
+    ],
+    "correctIndex": 0,
+    "explanation": "Kelenjar timus di mediastinum superior mendidik dan menyeleksi sel limfosit T agar mampu mengenali patogen asing tanpa menyerang sel sehat tubuh sendiri.",
+    "relatedOrganId": "kelenjar-timus"
+  },
+  {
+    "id": "q-lymphatic-2",
+    "number": 24,
+    "system": "lymphatic",
+    "systemName": "Sistem Limfatik",
+    "question": "Apakah fungsi utama organ limpa (splen) dan nodus limfa dalam sistem limfatik-imun manusia?",
+    "options": [
+      "Menghasilkan asam lambung dan enzim pepsin",
+      "Menyaring darah (di limpa) serta cairan getah bening (di nodus limfa) dari patogen dan mengaktifkan limfosit",
+      "Memompa udara menuju alveoli paru-paru",
+      "Memfokuskan berkas cahaya menuju retina"
+    ],
+    "correctIndex": 1,
+    "explanation": "Limpa menyaring patogen dalam aliran darah dan mendaur ulang eritrosit tua, sedangkan ratusan nodus limfa menyaring cairan getah bening melalui zona folikel sel B dan parakorteks sel T.",
+    "relatedOrganId": "nodus-limfa"
+  },
+  {
+    "id": "q-endocrine-1",
+    "number": 25,
+    "system": "endocrine",
+    "systemName": "Sistem Endokrin",
+    "question": "Kelenjar berbentuk kupu-kupu di leher depan yang membutuhkan yodium untuk menghasilkan hormon pengatur kecepatan metabolisme sel (T3 dan T4) adalah...",
+    "options": [
+      "Kelenjar adrenal",
+      "Kelenjar tiroid",
+      "Kelenjar sebasea",
+      "Kelenjar prostat"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kelenjar tiroid memiliki dua lobus yang dihubungkan istmus di depan trakea dan menghasilkan hormon tiroksin (T4) serta triiodotironin (T3) pengatur metabolisme energi tubuh.",
+    "relatedOrganId": "kelenjar-tiroid"
+  },
+  {
+    "id": "q-endocrine-2",
+    "number": 26,
+    "system": "endocrine",
+    "systemName": "Sistem Endokrin",
+    "question": "Sepasang kelenjar endokrin yang duduk seperti topi di kutub atas kedua ginjal dan menghasilkan hormon kortisol, aldosteron, serta adrenalin adalah...",
+    "options": [
+      "Kelenjar paratiroid",
+      "Kelenjar adrenal (suprarenal)",
+      "Kelenjar submandibularis",
+      "Kelenjar keringat ekrin"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kelenjar adrenal terletak di kutub superior ginjal kanan dan kiri; korteksnya memproduksi aldosteron dan kortisol, sedangkan medulanya melepaskan adrenalin dalam respons stres akut.",
+    "relatedOrganId": "kelenjar-adrenal"
+  },
+  {
+    "id": "q-sensory-1",
+    "number": 27,
+    "system": "sensory",
+    "systemName": "Sistem Indra & Integumen",
+    "question": "Bagaimanakah urutan rantai tiga tulang pendengaran terkecil di ruang telinga tengah yang memperkuat getaran dari gendang telinga menuju koklea?",
+    "options": [
+      "Koklea -> Vestibula -> Tragus",
+      "Malleus (martil) -> Incus (landasan) -> Stapes (sanggurdi)",
+      "Atlas -> Aksis -> Sakrum",
+      "Kornea -> Iris -> Lensa"
+    ],
+    "correctIndex": 1,
+    "explanation": "Getaran membran timpani diteruskan secara berurutan melewati tulang martil (malleus), tulang landasan (incus), lalu tulang sanggurdi (stapes) yang mengetuk jendela oval rumah siput (koklea).",
+    "relatedOrganId": "telinga"
+  },
+  {
+    "id": "q-sensory-2",
+    "number": 28,
+    "system": "sensory",
+    "systemName": "Sistem Indra & Integumen",
+    "question": "Bagian bola mata bagian depan yang bersifat bening sempurna dan tidak memiliki pembuluh darah untuk membiaskan cahaya masuk menuju pupil dan lensa adalah...",
+    "options": [
+      "Sklera",
+      "Kornea",
+      "Koroid",
+      "Nervus optikus"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kornea adalah bagian transparan avaskular di sisi anterior tunika fibrosa bola mata yang menyumbang kekuatan pembiasan (refraksi) cahaya terbesar sebelum difokuskan secara halus oleh lensa menuju retina.",
+    "relatedOrganId": "mata"
+  }
+]
