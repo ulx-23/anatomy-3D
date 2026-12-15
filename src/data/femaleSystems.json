@@ -1,0 +1,576 @@
+[
+  {
+    "id": "skeletal",
+    "slug": "sistem-rangka",
+    "name": "Sistem Rangka",
+    "englishName": "Female Skeletal System",
+    "latinName": "Systema Skeletale Femininum",
+    "defaultEnabledInFullBody": true,
+    "shortDescription": "Kerangka struktural 206 tulang perempuan dewasa dengan karakteristik khas panggul ginekoid perempuan (sudut subpubik lebar >80°–90°, pintu atas panggul oval luas, dan sakrum lebih pendek-lebar).",
+    "fullDescription": "Sistem rangka perempuan tersusun atas 206 tulang aksial dan apendikular yang menopang postur tubuh, melindungi organ viseral, dan menjadi tempat hematopoiesis. Karakteristik dimorfisme anatomi terpenting tampak pada gelang panggul perempuan (pelvis ginekoid): sayap ilium lebih melebar ke lateral, pintu atas panggul (pelvic inlet) berbentuk bundar-oval luas, sakrum lebih pendek dengan lengkung kurang dalam, spina iskiadika tidak menonjol ke dalam, serta lengkung pubis (sudut subpubik) lebar (>80°–90°) yang beradaptasi secara fisiologis untuk fungsi obstetri dan persalinan. Lebar panggul ini juga menghasilkan sudut Q (Q-angle) tulang femur yang lebih besar menuju patela.",
+    "functions": [
+      "Menopang berat tubuh perempuan dewasa dengan pusat gravitasi panggul yang stabil serta mempertahankan postur tegak.",
+      "Membentuk rongga panggul sejati (true pelvis) bertipe ginekoid yang menampung kandung kemih, uterus, vagina, dan rektum sekaligus menjadi jalan lahir.",
+      "Melindungi otak di dalam kranium, sumsum tulang belakang di kanalis vertebralis (C1–Coccyx), serta jantung-paru di dalam sangkar toraks.",
+      "Menjadi pengungkit biomekanis perlekatan otot rangka bilateral dari bahu hingga seluruh jari tangan dan jari kaki.",
+      "Menjalankan hematopoiesis pada sumsum tulang merah serta menyimpan cadangan kalsium dan fosfat yang diatur hormon estrogen."
+    ],
+    "organInteractions": [
+      {
+        "title": "Adaptasi Pelvis Ginekoid terhadap Organ Reproduksi & Dasar Panggul",
+        "description": "Ilium, iskium, pubis, sakrum, dan koksiks perempuan membentuk pintu atas dan pintu bawah panggul yang luas, menjadi jangkar otot dasar panggul (levator ani & koksigeus) serta ligamen uterosakral dan kardinal."
+      },
+      {
+        "title": "Sudut Q Femur-Patela dan Biomekanika Tungkai Bawah",
+        "description": "Jarak asetabulum panggul perempuan yang relatif lebih lebar terhadap lebar bahu menghasilkan orientasi oblik tulang femur menuju sendi lutut (patela, tibia, fibula)."
+      },
+      {
+        "title": "Sangkar Toraks Perempuan dan Kelenjar Payudara",
+        "description": "Tulang dada (manubrium, korpus sterni, prosesus xifoideus) dan 12 pasang tulang rusuk membentuk dinding dada tempat melekatnya M. pektoralis mayor di dasar ruang retromamaria payudara."
+      }
+    ],
+    "modelPath": "/models/female/skeletal-system.glb",
+    "iconName": "Bone",
+    "color": "#0284C7",
+    "badgeBg": "#E0F2FE",
+    "keyFacts": [
+      "Sudut subpubik (arcus pubis) perempuan dewasa umumnya >80°–90° (selebar bentangan ibu jari dan telunjuk), dibandingkan <70° pada panggul laki-laki.",
+      "Hormon estrogen berperan krusial menjaga kepadatan mineral tulang perempuan melalui penghambatan resorpsi osteoklas.",
+      "Sendi simfisis pubis dan sakroiliaka perempuan melunak di bawah pengaruh hormon relaksin selama kehamilan untuk memperluas diameter panggul."
+    ],
+    "references": [
+      "Standring, S. (2020). Gray's Anatomy: The Anatomical Basis of Clinical Practice (42nd ed.). Elsevier.",
+      "NIH HuBMAP Visible Human Female Pelvis & Axial Skeleton Reference Atlas (CC BY 4.0).",
+      "BodyParts3D (DBCLS, CC BY-SA 2.1 JP) — Co-registered to Visible Human Female Landmarks."
+    ]
+  },
+  {
+    "id": "muscular",
+    "slug": "sistem-otot",
+    "name": "Sistem Otot",
+    "englishName": "Female Muscular System",
+    "latinName": "Systema Musculare Femininum",
+    "defaultEnabledInFullBody": false,
+    "shortDescription": "Sistem otot rangka bilateral kanan dan kiri yang mengikuti proporsi kerangka perempuan, lengkap dengan M. pektoralis di bawah payudara, otot dinding perut, gluteal, ekstremitas, dan diafragma pelvis.",
+    "fullDescription": "Sistem otot perempuan mencakup seluruh kelompok otot lurik bilateral kanan dan kiri yang terkalibrasi mengikuti geometri kerangka perempuan: otot ekspresi wajah & pengunyah, leher, trapezius, deltoid, pektoralis mayor & minor (sebagai landasan fasia profunda di bawah ruang retromamaria payudara), serratus anterior, latissimus dorsi, biseps, triseps, brakialis, lengan bawah & telapak tangan, dinding abdomen empat lapis (rektus abdominis, oblikus eksternus/internus, transversus abdominis), erektor spinae, kelompok gluteal (gluteus maksimus, medius, minimus) pada ilium panggul perempuan, iliopsoas, kuadriseps femoris, hamstring, adduktor, sartorius, gastroknemius, soleus, tibialis anterior, otot kaki, serta otot dasar panggul (levator ani & koksigeus).",
+    "functions": [
+      "Menghasilkan gerak lokomosi, manipulasi presisi jari tangan, serta ekspresi wajah secara bilateral.",
+      "Menopang jaringan kelenjar payudara dari sisi posterior melalui fasia pektoralis di atas M. pektoralis mayor.",
+      "Menyangga organ panggul perempuan (kandung kemih, uterus, vagina, rektum) melalui tonus aktif otot dasar panggul (M. levator ani dan M. koksigeus) serta menjaga kontinensia.",
+      "Melindungi visera abdomen dan mendukung peningkatan tekanan intra-abdomen melalui empat lapis otot dinding perut.",
+      "Mempertahankan termogenesis tubuh serta membantu aliran balik darah vena dan cairan limfa ekstremitas."
+    ],
+    "organInteractions": [
+      {
+        "title": "Hubungan Anatomis M. Pektoralis Mayor dan Ruang Retromamaria",
+        "description": "Dua pertiga bagian medial dasar payudara perempuan bertumpu di atas fasia pektoralis yang membungkus M. pektoralis mayor, dipisahkan oleh jaringan ikat longgar ruang retromamaria."
+      },
+      {
+        "title": "Diafragma Pelvis (Levator Ani & Koksigeus) dan Hiatus Urogenitalis",
+        "description": "Serabut puborektalis, pubokoksigeus, dan iliokoksigeus membentuk ayunan otot di dasar panggul perempuan yang ditembus secara berurutan oleh uretra perempuan, vagina, dan kanalis analis."
+      },
+      {
+        "title": "Sinergi Otot Pinggul-Paha pada Sudut Q Panggul Perempuan",
+        "description": "Gluteus medius-minimus, iliopsoas, sartorius, dan empat kepala kuadriseps femoris menstabilkan sendi panggul dan patela perempuan saat berjalan dan berlari."
+      }
+    ],
+    "modelPath": "/models/female/muscular-system.glb",
+    "iconName": "Dumbbell",
+    "color": "#DC2626",
+    "badgeBg": "#FEE2E2",
+    "keyFacts": [
+      "Pada perempuan dewasa sehat, massa otot rangka rata-rata mencakup 30–36% dari total berat badan dengan proporsi serabut tipe I tahan lelah yang sangat efisien.",
+      "Linea alba di antara M. rektus abdominis kanan dan kiri perempuan mampu meregang secara fisiologis mengikuti pembesaran uterus saat kehamilan.",
+      "Otot dasar panggul perempuan memiliki hiatus urogenitalis tempat lewatnya uretra dan vagina yang diperkuat oleh korpus perineale."
+    ],
+    "references": [
+      "Moore, K. L., Dalley, A. F., & Agur, A. M. R. (2018). Clinically Oriented Anatomy (8th ed.). Wolters Kluwer.",
+      "Netter, F. H. (2019). Atlas of Human Anatomy (7th ed.). Elsevier."
+    ]
+  },
+  {
+    "id": "nervous",
+    "slug": "sistem-saraf",
+    "name": "Sistem Saraf",
+    "englishName": "Female Nervous System",
+    "latinName": "Systema Nervosum",
+    "defaultEnabledInFullBody": true,
+    "shortDescription": "Jaringan komando elektrokimia lengkap dari otak besar (4 lobus), struktur limbik-hipotalamus, serebelum, batang otak, medula spinalis, meninges, 12 saraf kranial, 4 pleksus, hingga saraf perifer.",
+    "fullDescription": "Sistem saraf perempuan menghubungkan Sistem Saraf Pusat—serebrum (lobus frontalis, parietalis, temporalis, oksipitalis), talamus, hipotalamus (pengatur utama poros neuroendokrin GnRH–oksitosin), hipokampus, amigdala, serebelum, batang otak, meninges (dura mater), dan sumsum tulang belakang (segmen C1–S4)—dengan Sistem Saraf Tepi bilateral yang mencakup saraf kranial CN I–XII, pleksus servikalis, brakialis, lumbalis, dan sakralis, saraf medianus/ulnaris/radialis di lengan, saraf skiatik/femoralis/obturatorius/tibialis/fibularis komunis di tungkai, serta pleksus hipogastrikus-uterovaginalis dan nervus pudendus (S2–S4) di panggul perempuan.",
+    "functions": [
+      "Memproses fungsi kognitif, memori, emosi, bahasa, serta persepsi sensorik pada korteks serebri dan sistem limbik.",
+      "Mengatur sekresi pulsatil GnRH, refleks neuroendokrin ejeksi ASI (oksitosin), serta kontraksi persalinan (refleks Ferguson) melalui hipotalamus.",
+      "Menyalurkan impuls motorik sadar dari korteks motorik melalui medula spinalis dan pleksus saraf ke seluruh otot rangka bilateral.",
+      "Memberikan persarafan sensorik-motorik perineum, klitoris, vulva, dan sfingter eksternal melalui nervus pudendus (S2–S4).",
+      "Mengatur fungsi otonom simpatis dan parasimpatis organ toraks, abdomen, dan organ reproduksi internal perempuan."
+    ],
+    "organInteractions": [
+      {
+        "title": "Refleks Neuroendokrin Mamaria–Hipotalamus",
+        "description": "Ujung saraf mekanoreseptor pada puting dan areola payudara mengirim impuls aferen lewat saraf interkostalis T4–T6 ke medula spinalis dan hipotalamus untuk memicu pelepasan prolaktin serta oksitosin."
+      },
+      {
+        "title": "Pleksus Sakralis, Nervus Pudendus, dan Pleksus Uterovaginalis",
+        "description": "Akar S2–S4 menyuplai persarafan parasimpatis pelvik (nervi erigentes) serta nervus pudendus yang menginervasi otot dasar panggul, uretra perempuan, vagina bawah, dan struktur vulva."
+      },
+      {
+        "title": "Kontinuitas Otak, Medula Spinalis, dan Cabang Perifer Ekstremitas",
+        "description": "Pleksus brakialis (C5–T1) mempercabangkan N. medianus, ulnaris, dan radialis ke ujung jari tangan, sedangkan pleksus lumbosakralis (L1–S4) mempercabangkan N. femoralis, obturatorius, dan skiatik hingga telapak kaki."
+      }
+    ],
+    "modelPath": "/models/female/nervous-system.glb",
+    "iconName": "Brain",
+    "color": "#7C3AED",
+    "badgeBg": "#EDE9FE",
+    "keyFacts": [
+      "Hipotalamus pada dasar diensefalon merupakan jembatan langsung antara sistem saraf dan sistem endokrin reproduksi perempuan.",
+      "Nervus pudendus (S2–S4) berjalan melewati spina iskiadika panggul perempuan dan mempercabangkan N. dorsalis clitoridis, N. perinealis, serta N. rektalis inferior.",
+      "Sumsum tulang belakang dewasa berakhir sebagai konus medularis setinggi vertebra L1–L2 dan berlanjut menjadi untaian akar saraf cauda equina."
+    ],
+    "references": [
+      "NIH HuBMAP Allen Female Brain & Visible Human Female Spinal Cord Reference (CC BY 4.0).",
+      "Z-Anatomy Open Medical Bilateral Peripheral Nervous System Atlas (CC BY-SA 4.0)."
+    ]
+  },
+  {
+    "id": "circulatory",
+    "slug": "sistem-peredaran-darah",
+    "name": "Sistem Peredaran Darah",
+    "englishName": "Female Circulatory System",
+    "latinName": "Systema Cardiovasculare",
+    "defaultEnabledInFullBody": true,
+    "shortDescription": "Jantung beruang empat lengkap dengan 4 katup jantung, sirkulasi pulmonal, aorta, vena kava, percabangan arteri-vena ekstremitas, serta vaskularisasi khusus arteri-vena uterina, ovarika, dan mamaria.",
+    "fullDescription": "Sistem peredaran darah perempuan digerakkan oleh jantung beruang empat (atrium kanan-kiri, ventrikel kanan-kiri, septum interventrikularis, otot papilaris, serta empat katup jantung: trikuspidalis, pulmonalis, mitral/bikuspidalis, dan aortika). Sirkulasi sistemik memancarkan darah kaya oksigen berwarna merah melalui aorta, arteri karotis, subklavia (termasuk A. torasika interna penyuplai payudara), brakialis, radialis, ulnaris, renalis, mesenterika, serta iliaka interna-ekstremitas bawah (A. uterina, A. pudenda interna, A. femoralis, poplitea, tibialis), dan mengembalikan darah vena berwarna biru lewat sistem vena ekstremitas, vena jugularis, serta vena kava superior dan inferior.",
+    "functions": [
+      "Memompa darah secara sinkron melalui sirkulasi pulmonal dan sistemik dengan empat katup jantung satu arah.",
+      "Menyuplai nutrisi dan oksigen siklik ke miometrium serta lapisan fungsionalis endometrium melalui arteri uterina dan arteri ovarika.",
+      "Menyuplai jaringan kelenjar payudara melalui cabang perforantes arteri torasika interna (mamaria interna) dan arteri torasika lateralis.",
+      "Mengedarkan hormon hipofisis dan ovarium ke seluruh jaringan target serta mengangkut limbah metabolisme menuju ginjal.",
+      "Memfasilitasi pertukaran mikrovaskular pada anyaman kapiler jaringan perifer."
+    ],
+    "organInteractions": [
+      {
+        "title": "Persilangan Arteri Uterina dan Ureter Perempuan ('Water Under the Bridge')",
+        "description": "Di dalam dasar ligamentum latum panggul perempuan, arteri uterina melintas tepat di atas (anterior-superior) saluran ureter sekitar 1,5–2 cm lateral dari forniks serviks uteri."
+      },
+      {
+        "title": "Anastomosis Ganda Arteri Ovarika dan Arteri Uterina",
+        "description": "Arteri ovarika (cabang langsung aorta abdominalis) beranastomosis dengan cabang ovarika dari arteri uterina (cabang A. iliaka interna) di sepanjang mesosalpinks dan tepi uterus."
+      },
+      {
+        "title": "Pembedaan Warna Jalur Arteri dan Vena Ekstremitas",
+        "description": "Pembuluh arteri sistemik bertekanan tinggi ditampilkan dengan kode warna merah anatomis, sedangkan sistem vena balik berdinding katup ditampilkan dengan kode warna biru medis."
+      }
+    ],
+    "modelPath": "/models/female/circulatory-system.glb",
+    "iconName": "HeartPulse",
+    "color": "#E11D48",
+    "badgeBg": "#FFE4E6",
+    "keyFacts": [
+      "Selama kehamilan aterm, aliran darah menuju arteri uterina perempuan dapat meningkat drastis dari ~50 mL/menit menjadi 500–750 mL/menit.",
+      "Jantung perempuan dewasa rata-rata memiliki massa ~230–280 gram dengan frekuensi denyut istirahat sedikit lebih cepat untuk mempertahankan curah jantung optimal.",
+      "Arteri pulmonalis membawa darah deoksigenasi dari ventrikel kanan ke paru, sedangkan empat vena pulmonalis membawa darah teroksigenasi ke atrium kiri."
+    ],
+    "references": [
+      "NIH HuBMAP Visible Human Female Heart & Blood Vasculature Reference Atlas (CC BY 4.0).",
+      "Hall, J. E., & Hall, M. E. (2021). Guyton and Hall Textbook of Medical Physiology (14th ed.). Elsevier."
+    ]
+  },
+  {
+    "id": "respiratory",
+    "slug": "sistem-pernapasan",
+    "name": "Sistem Pernapasan",
+    "englishName": "Female Respiratory System",
+    "latinName": "Systema Respiratorium",
+    "defaultEnabledInFullBody": true,
+    "shortDescription": "Saluran napas atas hingga zona respirasi: hidung, rongga hidung, sinus paranasal, faring, laring perempuan, epiglotis, trakea, pohon bronkus-bronkiolus, alveoli, paru kanan (3 lobus), paru kiri (2 lobus), pleura, dan diafragma.",
+    "fullDescription": "Sistem pernapasan perempuan memanjang dari hidung eksternal, konka rongga hidung, empat pasang sinus paranasal, nasofaring-orofaring, dan laring (dengan sudut lamina kartilago tiroidea perempuan yang lebih tumpul ~120° dan pita suara yang lebih pendek sehingga menghasilkan frekuensi suara lebih tinggi), berlanjut ke epiglotis, trakea bercincin tulang rawan C, karina, bronkus utama kanan dan kiri, bronkus lobaris, bronkiolus, hingga ratusan juta alveoli di dalam paru-paru kanan (3 lobus: superior, medius, inferior) dan paru-paru kiri (2 lobus: superior berlingula dan inferior bertakik jantung), diselubungi membran pleura di atas kubah otot diafragma.",
+    "functions": [
+      "Menjalankan difusi gas oksigen (O2) dari alveoli ke kapiler pulmonal serta mengeliminasi karbon dioksida (CO2).",
+      "Menghangatkan, melembapkan, dan menyaring udara inspirasi melalui mukosa rongga hidung serta sinus paranasal.",
+      "Menghasilkan fonasi suara melalui getaran plika vokalis laring dan melindungi jalan napas saat menelan melalui katup epiglotis.",
+      "Menjaga tekanan negatif intrapleura melalui selaput pleura viseralis dan parietalis agar kedua paru tetap mengembang.",
+      "Mengatur homeostasis asam-basa (pH) darah bersama sistem penyangga bikarbonat ginjal."
+    ],
+    "organInteractions": [
+      {
+        "title": "Asimetri Lobus Paru Kanan (3 Lobus) vs Paru Kiri (2 Lobus)",
+        "description": "Paru kanan terbagi oleh fisura oblik dan horizontal menjadi 3 lobus (10 segmen), sedangkan paru kiri terbagi oleh satu fisura oblik menjadi 2 lobus dengan cardiac notch dan lingula di sisi apeks jantung."
+      },
+      {
+        "title": "Mekanika Diafragma, Pleura, dan Sangkar Toraks",
+        "description": "Kontraksi diafragma menarik basis pleura ke inferior sehingga memperbesar volume toraks; pada kehamilan lanjut, elevasi diafragma dikompensasi oleh pelebaran diameter transversal iga."
+      },
+      {
+        "title": "Laring Perempuan dan Epiglotis",
+        "description": "Kartilago tiroidea, krikoidea, aritenoidea, kornikulata, dan epiglotis membentuk kerangka laring yang menjaga patensi jalan napas menuju trakea."
+      }
+    ],
+    "modelPath": "/models/female/respiratory-system.glb",
+    "iconName": "Wind",
+    "color": "#0D9488",
+    "badgeBg": "#CCFBF1",
+    "keyFacts": [
+      "Sudut pertemuan dua lamina kartilago tiroidea laring pada perempuan sekitar 120° (tidak menonjol tajam), berbeda dengan 90° (jakun/prominentia laryngea) pada laki-laki.",
+      "Hormon progesteron pada fase luteal dan kehamilan merangsang pusat pernapasan batang otak sehingga meningkatkan ventilasi semenit secara fisiologis.",
+      "Bronkus utama kanan lebih lebar, lebih pendek, dan lebih vertikal dibandingkan bronkus utama kiri."
+    ],
+    "references": [
+      "NIH HuBMAP Visible Human Female Lung, Trachea, Main Bronchus & Larynx Reference Atlas (CC BY 4.0).",
+      "West, J. B., & Luks, A. M. (2021). West's Respiratory Physiology (11th ed.). Wolters Kluwer."
+    ]
+  },
+  {
+    "id": "digestive",
+    "slug": "sistem-pencernaan",
+    "name": "Sistem Pencernaan",
+    "englishName": "Female Digestive System",
+    "latinName": "Systema Digestorium",
+    "defaultEnabledInFullBody": true,
+    "shortDescription": "Saluran cerna lengkap dari rongga mulut, lidah, gigi, kelenjar saliva, faring, esofagus, lambung, hati, kandung empedu, pankreas, duodenum-jejunum-ileum, sekum-appendix, kolon 4 segmen, hingga rektum dan anus.",
+    "fullDescription": "Sistem pencernaan perempuan mencakup saluran gastrointestinal utuh beserta kelenjar aksesori: rongga mulut, lidah, geligi, tiga pasang kelenjar saliva (parotis, submandibularis, sublingualis), faring, esofagus, lambung, hati (hepar), kandung empedu & pohon biliaris, pankreas, usus halus (duodenum, jejunum, ileum), serta usus besar (sekum, apendiks vermiformis, kolon asendens, kolon transversum, kolon desendens, kolon sigmoid, rektum, dan kanalis analis/anus). Di dalam rongga panggul perempuan, rektum berbatasan langsung di sisi posterior uterus dan forniks posterior vagina, dipisahkan oleh kantung peritoneum ekskavasio rektouterina (kavum Douglasi).",
+    "functions": [
+      "Mencerna makanan secara mekanis di rongga mulut-lambung serta secara enzimatik di sepanjang duodenum dan usus halus.",
+      "Memproduksi empedu di hati dan menyimpannya di kandung empedu untuk mengemulsikan lipid makanan.",
+      "Menyekresikan enzim amilase, lipase, dan protease pankreas serta bikarbonat penetral asam lambung ke dalam duodenum.",
+      "Menyerap makronutrien, vitamin, zat besi, folat, dan kalsium melalui vili mukosa jejunum serta ileum.",
+      "Menyerap air-elektrolit di sepanjang keempat segmen kolon dan mengekskresikan feses melalui rektum serta anus."
+    ],
+    "organInteractions": [
+      {
+        "title": "Topografi Rektum Posterior terhadap Uterus & Vagina (Kavum Douglasi)",
+        "description": "Pada panggul perempuan, dinding anterior rektum terletak tepat di belakang dinding posterior vagina dan serviks uteri, membentuk titik terendah rongga peritoneum yaitu ekskavasio rektouterina (Pouch of Douglas)."
+      },
+      {
+        "title": " Kedekatan Apendiks Vermiformis dengan Adneksa Kanan",
+        "description": "Sekum dan apendiks vermiformis di kuadran kanan bawah abdomen terletak berdekatan dengan ovarium kanan dan tuba falopi kanan, yang sangat penting dalam diagnosis banding nyeri panggul perempuan."
+      },
+      {
+        "title": "Aksis Hepatobiliaris–Pankreas–Duodenum",
+        "description": "Duktus koledokus dari hati-kandung empedu bergabung dengan duktus pankreatikus bermuara pada ampula hepatopankreatika Vateri di pars desendens duodenum."
+      }
+    ],
+    "modelPath": "/models/female/digestive-system.glb",
+    "iconName": "Utensils",
+    "color": "#D97706",
+    "badgeBg": "#FEF3C7",
+    "keyFacts": [
+      "Ekskavasio rektouterina (kavum Douglasi) antara rektum dan uterus merupakan ruang anatomis khas perempuan yang tidak dimiliki laki-laki (laki-laki memiliki ekskavasio rektovesikalis).",
+      "Hati perempuan memetabolisme hormon steroid estrogen dan progesteron serta memproduksi protein pengikat hormon seks (SHBG).",
+      "Kolon terbagi berurutan menjadi sekum (+ appendix), kolon asendens, kolon transversum, kolon desendens, dan kolon sigmoid sebelum memasuki rektum."
+    ],
+    "references": [
+      "NIH HuBMAP Visible Human Female Liver, Pancreas, Small Intestine & Large Intestine Reference Atlas (CC BY 4.0).",
+      "Drake, R. L., Vogl, A. W., & Mitchell, A. W. M. (2020). Gray's Anatomy for Students (4th ed.). Elsevier."
+    ]
+  },
+  {
+    "id": "urinary",
+    "slug": "sistem-kemih",
+    "name": "Sistem Urinaria",
+    "englishName": "Female Urinary System",
+    "latinName": "Systema Urinarium Femininum",
+    "defaultEnabledInFullBody": true,
+    "shortDescription": "Sistem ekskresi renal perempuan: ginjal kanan dan kiri (korteks, medula, pelvis renalis, unit nefron-glomerulus-tubulus), ureter kanan dan kiri, kandung kemih perempuan, serta uretra perempuan (~4 cm).",
+    "fullDescription": "Sistem urinaria perempuan terdiri atas sepasang ginjal retroperitoneal kanan dan kiri (dengan arsitektur internal korteks renalis, piramida medula renalis, papila, kaliks minor-mayor, pelvis renalis, serta unit fungsional mikroskopis nefron yang mencakup korpuskula glomerulus dan sistem tubulus ginjal), sepasang saluran ureter kanan dan kiri yang menuruni panggul sejati tepat di bawah persilangan arteri uterina, kandung kemih (vesika urinaria) yang terletak tepat di depan-bawah (anterior-inferior) korpus uteri yang anteversi, serta uretra perempuan (urethra feminina) yang khas berukuran pendek (~3,5–4 cm) berjalan lurus menempel pada dinding anterior vagina hingga bermuara pada ostium uretra eksternum di vestibulum vaginae.",
+    "functions": [
+      "Menyaring plasma darah di glomerulus nefron dan mereabsorpsi air-elektrolit secara selektif di sepanjang tubulus ginjal.",
+      "Menyalurkan urine dari pelvis renalis ginjal kanan dan kiri melalui peristaltik ureter menuju trigonum kandung kemih.",
+      "Menyimpan urine secara bertekanan rendah di dalam kandung kemih yang disangga oleh dasar panggul perempuan.",
+      "Mengekskresikan urine keluar tubuh melalui uretra perempuan yang dikontrol sfingter uretra internus dan eksternus.",
+      "Mengatur tekanan darah (renin), produksi eritrosit (eritropoietin), dan aktivasi kalsitriol (vitamin D3)."
+    ],
+    "organInteractions": [
+      {
+        "title": "Anatomi Khas Uretra Perempuan (~4 cm) dan Dinding Anterior Vagina",
+        "description": "Berbeda drastis dengan uretra laki-laki (~20 cm, melewati prostat & penis), uretra perempuan hanya sepanjang ~4 cm, tidak memiliki kelenjar prostat, tertanam dalam fasia uretrovaginalis di depan vagina, dan bermuara di antara klitoris dan ostium vaginae."
+      },
+      {
+        "title": "Hubungan Kandung Kemih dengan Uterus Anteversi-Antefleksi",
+        "description": "Fundus dan korpus uterus perempuan dewasa dalam posisi normal melengkung ke depan (anteversi) tepat di atas kubah superior kandung kemih, dipisahkan oleh ekskavasio vesikouterina."
+      },
+      {
+        "title": "Lintasan Pelvik Ureter di Bawah Arteri Uterina",
+        "description": "Sebelum memasuki sudut posterolateral kandung kemih, kedua ureter perempuan berjalan di dasar ligamentum kardinal tepat di bawah lengkungan arteri uterina."
+      }
+    ],
+    "modelPath": "/models/female/urinary-system.glb",
+    "iconName": "Droplets",
+    "color": "#0EA5E9",
+    "badgeBg": "#E0F2FE",
+    "keyFacts": [
+      "Panjang uretra perempuan dewasa hanya sekitar 3,5 hingga 4 cm (lima kali lebih pendek dibandingkan uretra laki-laki), suatu fakta anatomis penting dalam urologi klinis.",
+      "Setiap ginjal perempuan memiliki sekitar 1 juta unit nefron mikroskopis yang terdiri atas glomerulus, kapsula Bowman, tubulus kontortus proksimal, lengkung Henle, dan tubulus distal.",
+      "Trigonum vesikae pada dasar dalam kandung kemih dibatasi oleh dua muara ureter di posterolateral dan satu ostium uretra internum di apeks inferior."
+    ],
+    "references": [
+      "NIH HuBMAP Visible Human Female Left/Right Kidney, Ureter & Urinary Bladder Reference Atlas (CC BY 4.0).",
+      "Eaton, D. C., & Pooler, J. P. (2018). Vander's Renal Physiology (9th ed.). McGraw-Hill."
+    ]
+  },
+  {
+    "id": "endocrine",
+    "slug": "sistem-endokrin",
+    "name": "Sistem Endokrin",
+    "englishName": "Female Endocrine System",
+    "latinName": "Systema Endocrinum Femininum",
+    "defaultEnabledInFullBody": false,
+    "shortDescription": "Poros regulasi hormonal lengkap perempuan: hipotalamus, hipofisis, kelenjar pineal, tiroid, paratiroid, timus, kelenjar adrenal kanan-kiri, pankreas endokrin, serta ovarium kanan dan kiri.",
+    "fullDescription": "Sistem endokrin perempuan mengoordinasikan metabolisme energi, homeostasis elektrolit-kalsium, irama sirkadian, respons stres, siklus ovulasi-menstruasi, kehamilan, dan laktasi melalui jaringan kelenjar endokrin: hipotalamus, kelenjar hipofisis (adenohipofisis & neurohipofisis), kelenjar pineal (epifisis serebri), kelenjar tiroid, empat kelenjar paratiroid, kelenjar timus, sepasang kelenjar adrenal kanan dan kiri, pulau Langerhans pankreas endokrin, serta sepasang gonad endokrin perempuan yaitu ovarium kanan dan kiri penghasil estradiol, progesteron, inhibin, dan relaksin.",
+    "functions": [
+      "Mengendalikan siklus ovarium dan endometrium bulanan melalui poros Hipotalamus (GnRH) – Hipofisis (FSH & LH) – Ovarium (Estrogen & Progesteron).",
+      "Merangsang sintesis ASI melalui prolaktin adenohipofisis dan ejeksi ASI serta kontraksi uterus melalui oksitosin neurohipofisis.",
+      "Mengatur laju metabolisme basal (T3, T4 tiroid) serta homeostasis ketat kalsium darah (PTH paratiroid & kalsitonin).",
+      "Mengatur glukosa darah melalui insulin dan glukagon dari pulau Langerhans pankreas endokrin.",
+      "Mengelola irama tidur sirkadian (melatonin pineal), maturasi sel T (timosin timus), dan respons stres-elektrolit (kortisol, aldosteron, katekolamin adrenal)."
+    ],
+    "organInteractions": [
+      {
+        "title": "Poros Hipotalamus–Hipofisis–Ovarium (HPO Axis)",
+        "description": "Sekresi pulsatil GnRH hipotalamus merangsang hipofisis anterior melepaskan FSH (pemicu pematangan folikel ovarium & produksi estradiol) serta lonjakan LH (pemicu ovulasi & pembentukan korpus luteum penghasil progesteron)."
+      },
+      {
+        "title": "Sinergi Prolaktin, Oksitosin, dan Kelenjar Susu (Payudara)",
+        "description": "Estrogen dan progesteron menyiapkan percabangan duktus-alveoli payudara, prolaktin hipofisis memicu laktogenesis di sel alveoli mamaria, dan oksitosin mengontraksikan sel mioepitel untuk mengeluarkan ASI."
+      },
+      {
+        "title": "Interaksi Tiroid, Adrenal, dan Metabolisme Sistemik",
+        "description": "Hormon tiroid, kortisol adrenal, dan insulin pankreas berinteraksi menjaga keseimbangan energi yang esensial bagi keteraturan fungsi ovulasi perempuan."
+      }
+    ],
+    "modelPath": "/models/female/endocrine-system.glb",
+    "iconName": "Sparkles",
+    "color": "#9333EA",
+    "badgeBg": "#F3E8FF",
+    "keyFacts": [
+      "Ovarium berfungsi ganda sebagai organ reproduksi penghasil oosit dan kelenjar endokrin utama perempuan penghasil 17β-estradiol, progesteron, inhibin A/B, serta relaksin.",
+      "Lonjakan hormon Luteinizing Hormone (LH surge) dari hipofisis anterior terjadi ~24–36 jam sebelum pelepasan oosit (ovulasi) dari folikel Graaf matang.",
+      "Kelenjar pineal di epitalamus otak memproduksi hormon melatonin dalam kondisi gelap untuk menyinkronkan irama biologis sirkadian."
+    ],
+    "references": [
+      "Melmed, S., et al. (2020). Williams Textbook of Endocrinology (14th ed.). Elsevier.",
+      "NIH HuBMAP Visible Human Female Ovary, Pancreas, Thymus & Brain Reference Atlas (CC BY 4.0)."
+    ]
+  },
+  {
+    "id": "reproductive",
+    "slug": "sistem-reproduksi",
+    "name": "Sistem Reproduksi Perempuan",
+    "englishName": "Female Reproductive System",
+    "latinName": "Systema Genitale Femininum",
+    "defaultEnabledInFullBody": true,
+    "shortDescription": "Anatomi reproduksi perempuan lengkap berakurasi tinggi: organ internal (ovarium, folikel, korpus luteum, tuba falopi 4 segmen, uterus 3 lapisan, serviks, vagina, forniks), organ eksternal (vulva 10 struktur terpisah), serta ligamen & otot dasar panggul.",
+    "fullDescription": "Sistem reproduksi perempuan terbagi secara anatomis menjadi tiga kesatuan fungsional terintegrasi di dalam dan di dasar panggul ginekoid: (1) Organ Reproduksi Internal mencakup ovarium kanan & kiri beserta folikel ovarium dan korpus luteum, tuba falopi kanan & kiri (infundibulum, fimbriae, ampula, istmus), uterus (fundus, korpus, dinding tiga lapis endometrium–miometrium–perimetrium, serviks uteri, dan kanalis servikalis), serta vagina beserta lengkung forniks vaginae; (2) Organ Reproduksi Eksternal (Vulva / Pudendum Femininum) yang terpisah secara anatomis meliputi mons pubis, labia mayora, labia minora, klitoris (krura & korpus), glans klitoridis, prepusium klitoridis, vestibulum vaginae, ostium uretra eksternum, ostium vaginae, dan kelenjar vestibularis (Bartholin & Skene); serta (3) Sistem Pendukung Reproduksi berupa enam pasang ligamen panggul (ligamentum latum, teres uteri, ovarii proprium, suspensorium ovarii, uterosakral, kardinal) dan otot dasar panggul (levator ani, koksigeus, dan perineum).",
+    "functions": [
+      "Menjalankan oogenesis serta pematangan folikel ovarium hingga ovulasi dan pembentukan korpus luteum secara siklik.",
+      "Menangkap oosit melalui sapuan fimbriae tuba falopi dan menyediakan lokasi fertilisasi optimal di segmen ampula tuba.",
+      "Menyiapkan endometrium sekretorik untuk implantasi blastokista, pertumbuhan janin di kavum uteri, serta kontraksi miometrium saat persalinan.",
+      "Membentuk jalan lahir fibromuskular elastis serta pertahanan mikrobioma asam melalui kanalis servikalis, forniks, dan vagina.",
+      "Memberikan proteksi, lubrikasi kelenjar vestibularis, fungsi sensorik neurovaskular pada struktur vulva-klitoris, serta penopang mekanis melalui ligamen dan diafragma pelvis."
+    ],
+    "organInteractions": [
+      {
+        "title": "Hubungan Spasial Sagital Panggul: Simfisis Pubis → Kandung Kemih → Uterus/Vagina → Rektum → Sakrum",
+        "description": "Di dalam panggul sejati perempuan, kandung kemih dan uretra terletak tepat di anterior uterus dan vagina, sedangkan rektum dan kanalis analis terletak tepat di posteriornya, dipisahkan oleh ekskavasio vesikouterina di depan dan kavum Douglasi di belakang."
+      },
+      {
+        "title": "Sinergi Ligamen Kardinal-Uterosakral dan Otot Dasar Panggul (Levator Ani)",
+        "description": "Tonus otot levator ani dan koksigeus memberikan sanggaan aktif dari bawah, sementara ligamentum kardinal (Mackenrodt), uterosakral, latum, dan teres uteri menstabilkan posisi anteversi-antefleksi uterus."
+      },
+      {
+        "title": " Drainase Vaskular & Limfatik Panggul Perempuan",
+        "description": "Fundus uteri dan ovarium mengalirkan limfa menuju kelenjar getah bening para-aorta/lumbal, korpus-serviks uteri menuju KGB iliaka interna/eksterna, sedangkan vulva dan sepertiga bawah vagina menuju KGB inguinalis superfisialis."
+      }
+    ],
+    "modelPath": "/models/female/reproductive-system.glb",
+    "iconName": "Users",
+    "color": "#DB2777",
+    "badgeBg": "#FCE7F3",
+    "keyFacts": [
+      "Dinding uterus memiliki tiga lapisan berbeda: perimetrium (serosa luar), miometrium (lapisan otot polos tiga arah paling tebal), dan endometrium (stratum basalis & fungsionalis yang merespons hormon).",
+      "Klitoris tidak hanya terdiri dari glans klitoridis di permukaan luar, melainkan memiliki struktur internal krura kanan-kiri dan bulbus vestibuli yang memeluk vestibulum vaginae.",
+      "Forniks posterior vaginae merupakan bagian terdalam kubah vagina yang berbatasan langsung dengan kavum Douglasi peritoneum."
+    ],
+    "references": [
+      "NIH HuBMAP Visible Human Female Uterus, Fallopian Tubes & Ovaries Reference Atlas (CC BY 4.0).",
+      "Standring, S. (2020). Gray's Anatomy: The Anatomical Basis of Clinical Practice (42nd ed.). Elsevier.",
+      "Terminologia Anatomica (FIPAT, 2nd ed.) — Systema Genitale Femininum."
+    ]
+  },
+  {
+    "id": "mammary",
+    "slug": "sistem-payudara",
+    "name": "Sistem Payudara (Kelenjar Susu)",
+    "englishName": "Mammary Gland System",
+    "latinName": "Glandula Mammaria / Mamma Feminina",
+    "defaultEnabledInFullBody": true,
+    "shortDescription": "Anatomi eksternal dan internal lengkap payudara kanan serta payudara kiri: puting, areola, lobus, lobulus, alveoli, duktus laktiferus, sinus laktiferus, ligamen Cooper, jaringan adiposa, ruang retromamaria, dan M. pektoralis mayor.",
+    "fullDescription": "Sistem payudara (kelenjar mamaria) perempuan dewasa terdiri atas dua struktur bilateral terpisah—payudara kanan (mamma dextra) dan payudara kiri (mamma sinistra)—yang terletak pada dinding toraks anterior setinggi iga ke-2 hingga ke-6 dari tepi lateral sternum hingga garis aksilaris media (termasuk penjuluran axillary tail of Spence). Secara internal, setiap payudara tersusun atas 15–20 lobus kelenjar susu (lobi glandulae mammariae) yang bercabang menjadi lobulus dan asini/alveoli sekretorik penghasil ASI, bermuara melalui duktus laktiferus dan pelebaran sinus laktiferus menuju puncak puting susu (papilla mammaria) yang dikelilingi areola berpigmen berkelenjar Montgomery. Seluruh parenkim tertanam dalam stroma jaringan lemak (corpus adiposum mammae), ditopang secara struktural oleh pita fibrosa ligamen suspensorium Cooper menuju dermis kulit, serta dipisahkan dari fasia otot dada M. pektoralis mayor oleh ruang jaringan ikat longgar retromamaria.",
+    "functions": [
+      "Memproduksi dan menyekresikan Air Susu Ibu (laktasi) yang kaya imunoglobulin IgA, laktosa, lipid, dan faktor pertumbuhan di dalam alveoli lobulus kelenjar susu.",
+      "Menyalurkan ASI dari alveoli melewati sistem percabangan duktus laktiferus dan sinus laktiferus menuju muara pada papilla mammaria (puting).",
+      "Menopang kontur anatomis payudara terhadap gravitasi melalui anyaman fibrosa Ligamenta Suspensoria Mammaria (Ligamen Cooper).",
+      "Memberikan bantalan protektif dan cadangan energi lokal melalui jaringan adiposa interlobaris.",
+      "Memungkinkan mobilitas bebas payudara di atas dinding otot dada M. pektoralis mayor berkat adanya ruang retromamaria (retromammary space)."
+    ],
+    "organInteractions": [
+      {
+        "title": "Hubungan Anatomis Payudara, Ruang Retromamaria, dan M. Pektoralis Mayor",
+        "description": "Permukaan dalam (profunda) payudara kanan dan kiri dipisahkan dari fasia pektoralis oleh ruang retromamaria, dengan ~2/3 medial bertumpu pada M. pektoralis mayor dan ~1/3 inferolateral pada M. serratus anterior."
+      },
+      {
+        "title": "Jalur Drainase Limfatik Aksila dan Parasternal Payudara",
+        "description": "Lebih dari 75% cairan limfa payudara (terutama kuadran superolateral & ekor aksila Spence) mengalir menuju kelenjar getah bening aksilaris ipsilateral, sedangkan kuadran medial mengalir ke KGB parasternalis (mamaria interna)."
+      },
+      {
+        "title": "Regulasi Neuroendokrin Laktasi (Prolaktin & Oksitosin)",
+        "description": "Alveoli epitel sekretorik merespons prolaktin untuk sintesis ASI, sedangkan sel mioepitel di sekeliling alveoli dan duktus laktiferus berkontraksi merespons oksitosin saat refleks let-down."
+      }
+    ],
+    "modelPath": "/models/female/mammary-system.glb",
+    "iconName": "Flower2",
+    "color": "#EC4899",
+    "badgeBg": "#FCE7F3",
+    "keyFacts": [
+      "Setiap payudara perempuan dewasa memiliki 15 hingga 20 lobus kelenjar susu yang tersusun radier menyerupai jari-jari roda memusat ke puting susu.",
+      "Ligamen suspensorium Cooper menghubungkan fasia pektoralis dalam melewati sela-sela lobus dan jaringan adiposa menuju lapisan dermis kulit payudara.",
+      "Kelenjar areolaris Montgomery pada permukaan areola mengeluarkan sekret berminyak alami yang melindungi kulit puting dan areola selama menyusui."
+    ],
+    "references": [
+      "NIH HuBMAP Visible Human Female Left & Right Mammary Gland 3D Reference Atlas (CC BY 4.0).",
+      "Standring, S. (2020). Gray's Anatomy: The Anatomical Basis of Clinical Practice (42nd ed.). Elsevier."
+    ]
+  },
+  {
+    "id": "lymphatic",
+    "slug": "sistem-limfatik",
+    "name": "Sistem Limfatik & Imunitas",
+    "englishName": "Female Lymphatic & Immune System",
+    "latinName": "Systema Lymphoideum",
+    "defaultEnabledInFullBody": false,
+    "shortDescription": "Pertahanan imunologis & drainase limfa perempuan: sumsum tulang, timus, limpa, tonsil, KGB servikal, aksila, mediastinal, abdominal, inguinal-pelvik, pembuluh limfatik, duktus torasikus, duktus limfatikus dekster, serta drainase khusus payudara & reproduksi.",
+    "fullDescription": "Sistem limfatik dan imunitas perempuan mencakup organ limfoid primer (sumsum tulang merah dan kelenjar timus) serta organ limfoid sekunder dan jaringan pembuluh limfa di seluruh tubuh: limpa (splen), tonsila palatina kanan dan kiri, rantai kelenjar getah bening (nodus limfatikus) servikal, aksilaris, parasternalis/mediastinal, abdominal/para-aorta, serta iliaka dan inguinalis, yang dihubungkan oleh pembuluh limfatik aferen-eferen bermuara ke Duktus Torasikus di sisi kiri dan Duktus Limfatikus Dekster (Right Lymphatic Duct) di sisi kanan. Pada anatomi perempuan, sistem ini memiliki signifikansi klinis khusus pada peta drainase limfatik kelenjar payudara menuju aksila-parasternal serta drainase bertingkat organ reproduksi (ovarium-fundus ke para-aorta, serviks-korpus ke iliaka, dan vulva ke inguinalis).",
+    "functions": [
+      "Memproduksi sel punca hematopoietik-limfoid di sumsum tulang merah serta mematangkan limfosit T di kelenjar timus.",
+      "Menyaring patogen, sel abnormal, dan antigen dari cairan jaringan melalui ratusan kelenjar getah bening regional.",
+      "Menyaring aliran darah dan merombak eritrosit tua di dalam pulpa merah serta pulpa putih limpa.",
+      "Menyediakan drainase limfatik terarah bagi jaringan payudara kanan-kiri (aksila & parasternal) serta organ reproduksi internal-eksternal perempuan.",
+      "Mengembalikan cairan limfa ke sirkulasi vena melalui Duktus Torasikus dan Duktus Limfatikus Kanan."
+    ],
+    "organInteractions": [
+      {
+        "title": "Peta Drainase Limfatik Payudara Perempuan (Aksilaris & Parasternalis)",
+        "description": "Pembuluh limfa pleksus subareolar Sappey dan parenkim payudara mengalirkan >75% limfa ke 5 level KGB aksilaris (pektoral, subskapular, humeral, sentral, apikal) dan sisanya ke rantai KGB parasternal."
+      },
+      {
+        "title": "Jalur Drainase Limfatik Tiga Tingkat Organ Reproduksi Perempuan",
+        "description": "Ovarium dan tuba mengalir mengikuti vasa ovarika ke KGB lumbal/para-aorta; serviks dan korpus uteri mengalir lewat ligamentum kardinal ke KGB iliaka interna/eksterna; sedangkan vulva mengalir ke KGB inguinalis superfisialis."
+      },
+      {
+        "title": "Muara Duktus Torasikus & Right Lymphatic Duct ke Vena Subklavia",
+        "description": "Duktus torasikus mengumpulkan limfa dari ekstremitas bawah, panggul, abdomen (sisterna kili), dada kiri, dan kepala-lengan kiri, sedangkan Right Lymphatic Duct mengumpulkan limfa dari kuadran kanan atas tubuh termasuk payudara kanan medial-apikal."
+      }
+    ],
+    "modelPath": "/models/female/lymphatic-system.glb",
+    "iconName": "ShieldPlus",
+    "color": "#16A34A",
+    "badgeBg": "#DCFCE7",
+    "keyFacts": [
+      "Pemahaman peta drainase KGB aksilaris sangat vital dalam prosedur biopsi nodus limfa sentinel (sentinel lymph node biopsy) pada pemeriksaan medis payudara.",
+      "Tonsila palatina kanan dan kiri membentuk cincin limfoid Waldeyer di pintu masuk faring sebagai garda imunitas mukosa saluran napas dan cerna.",
+      "Duktus torasikus merupakan pembuluh limfatik terbesar tubuh sepanjang ~38–45 cm yang berawal dari sisterna kili di depan vertebra L1–L2."
+    ],
+    "references": [
+      "NIH HuBMAP Visible Human Female Spleen, Thymus, Palatine Tonsils & Lymph Node Reference Atlas (CC BY 4.0).",
+      "Moore, K. L., Dalley, A. F., & Agur, A. M. R. (2018). Clinically Oriented Anatomy (8th ed.). Wolters Kluwer."
+    ]
+  },
+  {
+    "id": "integumentary",
+    "slug": "sistem-integumen",
+    "name": "Sistem Integumen (Kulit)",
+    "englishName": "Female Integumentary System",
+    "latinName": "Integumentum Commune Femininum",
+    "defaultEnabledInFullBody": true,
+    "shortDescription": "Pelindung eksternal seluruh tubuh perempuan dewasa beserta potongan 3D mikro-anatomis berlapis: epidermis, dermis, hipodermis, folikel rambut, kelenjar sebasea, kelenjar keringat, kuku, pembuluh darah kulit, dan ujung saraf kulit.",
+    "fullDescription": "Sistem integumen perempuan membungkus seluruh permukaan luar tubuh perempuan dewasa dengan proporsi anatomis autentik dari kepala, wajah, leher, bahu, dada dan kontur payudara kanan-kiri, ketiak (aksila), lengan hingga seluruh 10 jari tangan berkuku, abdomen, pinggul, panggul, bokong, paha, lutut, betis, hingga telapak kaki dan seluruh 10 jari kaki. Selain model kulit tubuh utuh yang mendukung kontrol transparansi dinamis, sistem ini menyediakan tampilan potongan penampang 3D berlapis yang memperlihatkan epidermis, dermis (papilaris & retikularis), jaringan subkutan hipodermis yang dipengaruhi distribusi adiposa khas perempuan, folikel & batang rambut, kelenjar minyak (sebasea), kelenjar keringat ekrin, lempeng kuku, pleksus pembuluh darah kulit, serta ujung saraf mekanoreseptor kulit.",
+    "functions": [
+      "Membentuk sawar fisik, kimiawi, dan imunologis terluar tubuh terhadap patogen, trauma mekanis, dehidrasi, dan radiasi UV.",
+      "Mengatur suhu tubuh melalui vasodilatasi/vasokonstriksi pleksus vaskular dermis serta evaporasi keringat dari kelenjar ekrin.",
+      "Menyintesis prekursor Vitamin D3 (kolekalsiferol) di lapisan epidermis saat terpapar sinar ultraviolet B untuk kesehatan tulang perempuan.",
+      "Menyimpan cadangan energi dan bantalan termal-mekanis pada lapisan hipodermis subkutan (terutama di regio mamaria, gluteofemoral, dan mons pubis).",
+      "Mendeteksi sentuhan halus, tekanan dalam, getaran, suhu, dan nyeri melalui korpuskula taktil dan ujung saraf bebas kulit."
+    ],
+    "organInteractions": [
+      {
+        "title": "Hubungan Dermis Kulit dengan Ligamen Suspensorium Cooper Payudara",
+        "description": "Di regio toraks anterior perempuan, serabut kolagen ligamen Cooper berinsersi langsung ke lapisan dermis kulit payudara untuk menjaga bentuk anatomis jaringan mamaria."
+      },
+      {
+        "title": "Distribusi Jaringan Subkutan Hipodermis & Pengaruh Estrogen",
+        "description": "Hormon estrogen mengarahkan deposisi jaringan adiposa subkutan hipodermis perempuan secara fisiologis pada kontur pinggul, gluteal, paha, dan payudara."
+      },
+      {
+        "title": "Integrasi Mikrovaskular & Saraf Sensorik Kulit",
+        "description": "Anyaman arteri-vena subpapilaris dermis menyuplai nutrisi ke folikel rambut, matriks kuku, kelenjar sebasea, dan kelenjar keringat sekaligus diatur saraf simpatis."
+      }
+    ],
+    "modelPath": "/models/female/integumentary-system.glb",
+    "iconName": "Fingerprint",
+    "color": "#D97706",
+    "badgeBg": "#FEF3C7",
+    "keyFacts": [
+      "Kulit tubuh perempuan dewasa memiliki luas permukaan rata-rata ~1,6–1,8 m² dan terdiri atas tiga lapisan utama: epidermis berkeratin, dermis berkolagen, dan hipodermis subkutan.",
+      "Kuku jari tangan dan jari kaki (unguis) tersusun atas lempeng keratin padat yang tumbuh dari matriks kuku di bawah lipatan eponikium.",
+      "Korpuskula lamellosa Pacini di dermis dalam-hipodermis mendeteksi getaran berfrekuensi tinggi dan tekanan mekanis."
+    ],
+    "references": [
+      "NIH HuBMAP Visible Human Female Full-Body Skin Reference v1.5 (CC BY 4.0).",
+      "Open Medical Histology 3D Skin Cross-Section & Nail Bed Reference (CC0 1.0)."
+    ]
+  },
+  {
+    "id": "sensory",
+    "slug": "sistem-indra-integumen",
+    "name": "Sistem Sensorik",
+    "englishName": "Female Sensory System",
+    "latinName": "Organa Sensuum",
+    "defaultEnabledInFullBody": true,
+    "shortDescription": "Organ pengindraan khusus lengkap: mata kanan dan kiri (kornea, iris, pupil, lensa, retina, saraf optik), telinga kanan dan kiri (membran timpani, tulang pendengaran ossicles, koklea, sistem vestibular), reseptor penciuman hidung, papila pengecap lidah, dan reseptor sentuhan.",
+    "fullDescription": "Sistem sensorik perempuan menghimpun kelima modalitas indra manusia secara anatomis dan bilateral: (1) Penglihatan melalui mata kanan dan mata kiri lengkap dengan kornea transparan, iris, celah pupil, lensa kristalina, badan kaca, lapisan fotoreseptor retina (makula & fovea), dan saraf optik (CN II); (2) Pendengaran & Keseimbangan melalui telinga kanan dan telinga kiri yang memuat daun telinga, liang telinga, membran timpani, rantai tiga tulang pendengaran terkecil (ossicles: malleus, incus, stapes), rumah siput koklea, serta sistem vestibular (vestibula & tiga kanalis semisirkularis); (3) Penciuman melalui epitel & bulbus olfaktorius di atap rongga hidung (CN I); (4) Pengecapan melalui papila gustatorik lidah (CN VII, IX, X); serta (5) Perabaan somatosensorik melalui reseptor sentuhan mekanoreseptor kulit.",
+    "functions": [
+      "Memfokuskan cahaya melalui kornea, pupil, dan lensa menuju fotoreseptor sel batang serta sel kerucut retina untuk penglihatan binokular.",
+      "Mengubah getaran akustik pada membran timpani dan tulang pendengaran (malleus, incus, stapes) menjadi impuls saraf koklea.",
+      "Mendeteksi percepatan sudut rotasi kepala dan gravitasi linear melalui sistem vestibular telinga dalam untuk menjaga keseimbangan.",
+      "Mendeteksi molekul odorant udara pada reseptor penciuman epitel olfaktorius atap rongga hidung.",
+      "Mengenali lima rasa dasar kimiawi pada kuncup kecap papila lidah serta rangsang raba-getar halus pada reseptor sentuhan kulit."
+    ],
+    "organInteractions": [
+      {
+        "title": "Jalur Binokular Mata Kanan–Kiri dan Kiasma Optikum",
+        "description": "Impuls visual dari retina mata kanan dan mata kiri berjalan melalui nervus optikus (CN II), bersilang parsial di kiasma optikum tepat di atas hipofisis, lalu menuju korteks visual lobus oksipitalis."
+      },
+      {
+        "title": "Transmisi Mekanik Ossicles ke Koklea & Sistem Vestibular",
+        "description": " Kaki tulang stapes menekan jendela oval rumah siput koklea untuk menggerakkan cairan perilimfe, sementara tiga kanalis semisirkularis tegak lurus mengirim sinyal keseimbangan lewat CN VIII ke serebelum."
+      },
+      {
+        "title": "Sinergi Kemoreseptor Penciuman Hidung dan Pengecapan Lidah",
+        "description": "Persepsi cita rasa makanan di korteks gustatorik dan olfaktorik merupakan gabungan sinyal papila pengecap lidah dengan molekul volatil pada reseptor olfaktorius rongga hidung."
+      }
+    ],
+    "modelPath": "/models/female/sensory-system.glb",
+    "iconName": "Eye",
+    "color": "#EA580C",
+    "badgeBg": "#FFEDD5",
+    "keyFacts": [
+      "Ketiga tulang pendengaran (malleus, incus, stapes) di ruang telinga tengah sudah mencapai ukuran dewasa penuh sejak bayi lahir.",
+      "Fovea sentralis di tengah makula lutea retina mata kanan dan kiri memiliki kepadatan sel kerucut tertinggi untuk ketajaman baca maksimal.",
+      "Papila sirkumvalata, fungiformis, dan foliata pada dorsum lidah memuat ribuan kuncup pengecap (taste buds) yang diperbarui setiap 10–14 hari."
+    ],
+    "references": [
+      "NIH HuBMAP Visible Human Female Left & Right Eye Reference Atlas (CC BY 4.0).",
+      "Z-Anatomy Bilateral Auditory & Vestibular Sensory Atlas (CC BY-SA 4.0)."
+    ]
+  }
+]

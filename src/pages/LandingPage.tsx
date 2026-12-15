@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -15,13 +15,31 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { MainLayout } from '../components/layout/MainLayout';
+import { AnatomyModelSelectorCards } from '../components/anatomy/AnatomyModelSelectorCards';
 import { EmbeddedAnatomyViewer } from '../components/three/EmbeddedAnatomyViewer';
 import { SystemIcon } from '../components/ui/SystemIcon';
-import { ANATOMY_ORGANS, ANATOMY_SYSTEMS, getOrgansBySystem } from '../data/anatomyRepository';
+import { useAnatomyModel } from '../context/AnatomyModelContext';
+import {
+  FEMALE_ORGANS,
+  MALE_ORGANS,
+  getModelConfig,
+  getOrgansBySystem,
+  getOrgansForModel,
+  getSystemsForModel,
+} from '../data/anatomyRepository';
 import type { AnatomyOrgan } from '../types/anatomy';
 
 export function LandingPage() {
+  const { activeModel } = useAnatomyModel();
   const [previewOrgan, setPreviewOrgan] = useState<AnatomyOrgan | null>(null);
+
+  useEffect(() => {
+    setPreviewOrgan(null);
+  }, [activeModel]);
+
+  const systems = getSystemsForModel(activeModel);
+  const organs = getOrgansForModel(activeModel);
+  const fullBodyConfig = getModelConfig('full-body', activeModel);
 
   const features = [
     {
@@ -51,10 +69,10 @@ export function LandingPage() {
     {
       code: '04',
       icon: BookOpen,
-      title: 'Materi 11 Sistem & Studio Organ',
+      title: `Materi ${systems.length} Sistem & Studio Organ`,
       tag: 'Terminologia Anatomica',
       description:
-        `Mencakup ${ANATOMY_SYSTEMS.length} sistem anatomi tubuh utuh serta ${ANATOMY_ORGANS.length} Studio Organ Individual bilateral (kanan & kiri) lengkap dengan pohon hierarki internal, irisan penampang, dan exploded view.`,
+        `Mencakup ${systems.length} sistem anatomi tubuh utuh serta ${organs.length} Studio Organ Individual bilateral (kanan & kiri) pada model ${activeModel === 'female' ? 'Female Anatomy' : 'Male Anatomy'} lengkap dengan pohon hierarki internal.`,
     },
     {
       code: '05',
@@ -109,9 +127,11 @@ export function LandingPage() {
                   ANATOMY 3D – Explore The Human Body
                 </strong>{' '}
                 menghadirkan pengalaman belajar struktur anatomi manusia secara langsung melalui
-                model tiga dimensi realistis berbasis dataset ilmiah. Eksplorasi{' '}
-                {ANATOMY_SYSTEMS.length} sistem anatomi manusia, bedah struktur internal organ
-                secara individual, dan uji pemahaman Anda secara mandiri.
+                model tiga dimensi realistis berbasis dataset ilmiah dengan dua spesimen lengkap:{' '}
+                <strong className="text-white">Male Anatomy</strong> &{' '}
+                <strong className="text-white">Female Anatomy</strong>. Eksplorasi{' '}
+                {systems.length} sistem anatomi manusia, bedah struktur internal organ secara
+                individual, dan uji pemahaman Anda secara mandiri.
               </p>
 
               {/* Primary Action Buttons */}
@@ -138,13 +158,13 @@ export function LandingPage() {
               <div className="mt-9 grid grid-cols-3 gap-3 border-t border-white/10 pt-6">
                 <div className="rounded-xl border border-white/10 bg-white/4 px-3.5 py-3">
                   <p className="font-['Poppins'] text-xl sm:text-2xl font-bold text-white">
-                    {ANATOMY_SYSTEMS.length}
+                    {systems.length}
                   </p>
                   <p className="mt-0.5 text-[11px] sm:text-xs text-slate-300">Sistem Anatomi</p>
                 </div>
                 <div className="rounded-xl border border-[#60A5FA]/25 bg-[#1976D2]/15 px-3.5 py-3">
                   <p className="font-['Poppins'] text-xl sm:text-2xl font-bold text-[#60A5FA]">
-                    {ANATOMY_ORGANS.length}
+                    {organs.length}
                   </p>
                   <p className="mt-0.5 text-[11px] sm:text-xs text-slate-200">Struktur Organ 3D</p>
                 </div>
@@ -159,12 +179,13 @@ export function LandingPage() {
             <div className="lg:col-span-6">
               <div className="rounded-3xl border border-white/15 bg-white/5 p-2.5 shadow-2xl backdrop-blur-xs">
                 <EmbeddedAnatomyViewer
-                  modelPath="/models/full-body.glb"
-                  expectedFileName="full-body.glb"
-                  cameraDistance={5.8}
+                  modelPath={fullBodyConfig.path}
+                  expectedFileName={fullBodyConfig.expectedFileName}
+                  cameraDistance={fullBodyConfig.cameraDistance}
                   verticalOffset={-0.05}
                   autoRotate
-                  defaultXray
+                  defaultXray={activeModel === 'male'}
+                  skinOpacity={activeModel === 'female' ? 0.34 : undefined}
                   showXrayToggle
                   selectedOrganId={previewOrgan?.id ?? null}
                   onSelectOrgan={setPreviewOrgan}
@@ -198,8 +219,12 @@ export function LandingPage() {
                       <div className="flex items-center gap-2 text-xs text-slate-300">
                         <span className="h-2 w-2 rounded-full bg-emerald-400 shrink-0" />
                         <span>
-                          Spesimen Aktif: <strong className="text-white">Anatomi Tubuh Utuh</strong>{' '}
-                          (BodyParts3D Atlas)
+                          Spesimen Aktif:{' '}
+                          <strong className="text-white">
+                            {activeModel === 'female'
+                              ? 'Female Anatomy (NIH Visible Human Female)'
+                              : 'Male Anatomy (BodyParts3D Atlas)'}
+                          </strong>
                         </span>
                       </div>
                       <Link
@@ -215,6 +240,31 @@ export function LandingPage() {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* ==================== DUAL ANATOMY MODEL SELECTION SECTION ==================== */}
+      <section className="border-b border-slate-200/80 bg-white py-12">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#1976D2]">
+                Pemilihan Jenis Anatomi Manusia
+              </span>
+              <h2 className="mt-1 text-2xl font-bold text-[#101C2C] sm:text-3xl">
+                Dua Model Anatomi 3D Lengkap & Terpisah
+              </h2>
+              <p className="mt-1.5 max-w-2xl text-sm text-[#586A80]">
+                Pilih antara <strong>Male Anatomy</strong> dan <strong>Female Anatomy</strong>.
+                Seluruh filter sistem, pencarian organ, label 3D, kuis, dan navigasi otomatis
+                menyesuaikan model yang aktif tanpa menghapus data sebelumnya.
+              </p>
+            </div>
+          </div>
+          <AnatomyModelSelectorCards
+            maleCount={MALE_ORGANS.length}
+            femaleCount={FEMALE_ORGANS.length}
+          />
         </div>
       </section>
 
@@ -274,7 +324,7 @@ export function LandingPage() {
                 Cakupan Materi Utama
               </span>
               <h2 className="mt-2 text-2xl font-bold text-[#101C2C] sm:text-3xl">
-                {ANATOMY_SYSTEMS.length} Sistem Anatomi Tubuh Manusia
+                {systems.length} Sistem Anatomi Tubuh Manusia ({activeModel === 'female' ? 'Female Anatomy' : 'Male Anatomy'})
               </h2>
               <p className="mt-2 text-sm sm:text-base text-[#586A80]">
                 Setiap sistem dilengkapi penjelasan terstruktur, daftar organ penyusun, hubungan
@@ -292,8 +342,8 @@ export function LandingPage() {
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {ANATOMY_SYSTEMS.map((sys, idx) => {
-              const organs = getOrgansBySystem(sys.id);
+            {systems.map((sys, idx) => {
+              const sysOrgans = getOrgansBySystem(sys.id, activeModel);
               return (
                 <article
                   key={sys.id}
@@ -315,7 +365,7 @@ export function LandingPage() {
                         </div>
                       </div>
                       <span className="shrink-0 rounded-full border border-slate-200 bg-[#F4F7FA] px-2.5 py-1 text-[11px] font-semibold text-[#253448]">
-                        {organs.length} Organ 3D
+                        {sysOrgans.length} Organ 3D
                       </span>
                     </div>
 
@@ -334,7 +384,7 @@ export function LandingPage() {
                         Contoh Struktur Utama
                       </p>
                       <ul className="space-y-1.5">
-                        {organs.slice(0, 3).map((org) => (
+                        {sysOrgans.slice(0, 3).map((org) => (
                           <li
                             key={org.id}
                             className="flex items-center gap-2 text-xs font-medium text-[#253448]"
@@ -391,8 +441,8 @@ export function LandingPage() {
 
               <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
                 {[
-                  ['01', 'Pelajari Sistem', `Baca struktur & fungsi ${ANATOMY_SYSTEMS.length} sistem organ`],
-                  ['02', 'Bedah & Studio 3D', `Inspeksi internal ${ANATOMY_ORGANS.length} organ 3D`],
+                  ['01', 'Pelajari Sistem', `Baca struktur & fungsi ${systems.length} sistem organ`],
+                  ['02', 'Bedah & Studio 3D', `Inspeksi internal ${organs.length} organ 3D`],
                   ['03', 'Evaluasi Kuis', 'Kerjakan soal & tinjau pembahasan'],
                 ].map(([step, title, sub]) => (
                   <div

@@ -2,13 +2,19 @@ import systemsData from './systems.json';
 import organsData from './organs.json';
 import modelsConfigData from './modelsConfig.json';
 import quizData from './quiz.json';
+import femaleSystemsData from './femaleSystems.json';
+import femaleOrgansData from './femaleOrgans.json';
+import femaleModelsConfigData from './femaleModelsConfig.json';
+import femaleQuizData from './femaleQuiz.json';
 import { COMPARATIVE_PAIRS } from './comparativePairs';
+import { FEMALE_COMPARATIVE_PAIRS } from './femaleComparativePairs';
 import {
   runAutomatedAnatomyAudit,
   type BilateralAuditReport,
 } from '../utils/anatomyAuditEngine';
 import type {
   AnatomyHierarchyNode,
+  AnatomyModelId,
   AnatomyOrgan,
   AnatomySystem,
   ComparativePair,
@@ -16,19 +22,89 @@ import type {
   Laterality,
   LateralityFilter,
   ModelAssetConfig,
+  ModelCategory,
   QuizQuestion,
   QuizSessionResult,
   SystemId,
 } from '../types/anatomy';
 
-export const ANATOMY_SYSTEMS = systemsData as AnatomySystem[];
-export const ANATOMY_ORGANS = organsData as AnatomyOrgan[];
-export const MODEL_CONFIGS = modelsConfigData as ModelAssetConfig[];
-export const QUIZ_QUESTIONS = quizData as QuizQuestion[];
-export { COMPARATIVE_PAIRS };
+function slugifyId(raw: string): string {
+  return raw
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+}
 
-export const AUTOMATED_ANATOMY_AUDIT: BilateralAuditReport =
-  runAutomatedAnatomyAudit(ANATOMY_ORGANS);
+function normalizeMaleOrgan(raw: AnatomyOrgan): AnatomyOrgan {
+  const isMaleSpecific =
+    raw.system === 'reproductive' ||
+    raw.id === 'panggul' ||
+    raw.id === 'uretra-sfingter';
+  const modelCategory: ModelCategory = raw.model_type || (isMaleSpecific ? 'Male' : 'Shared Anatomy');
+  const isBilateral =
+    raw.laterality === 'right' ||
+    raw.laterality === 'left' ||
+    raw.laterality === 'bilateral';
+
+  return {
+    ...raw,
+    model_type: modelCategory,
+    system_id: raw.system_id || raw.system,
+    structure_name: raw.structure_name || raw.name,
+    latin_name: raw.latin_name || raw.scientificName,
+    anatomical_side: raw.anatomical_side || raw.laterality,
+    parent_structure_id: raw.parent_structure_id || slugifyId(raw.parentStructure || raw.system),
+    anatomical_position: raw.anatomical_position || raw.location,
+    mesh_reference: raw.mesh_reference || {
+      glbPath: raw.modelPath,
+      detailGlbPath: raw.detailModelPath,
+      meshNodeNames: raw.meshNames,
+      verifiedMeshCount: raw.meshNames.length,
+    },
+    visibility: raw.visibility ?? true,
+    is_bilateral: raw.is_bilateral ?? isBilateral,
+    anatomical_metadata: raw.anatomical_metadata || {
+      tissueComposition: raw.structure,
+      vascularSupply: raw.systemRelation,
+      innervation: raw.nervePathway
+        ? `${raw.nervePathway.origin} -> ${raw.nervePathway.innervationTarget}`
+        : undefined,
+      medicalEducationInfo: raw.description,
+    },
+  };
+}
+
+// Strict Section 13 separation: exclude female 'uterus-ovarium' from active Male Anatomy dataset
+const rawMaleOrgans = (organsData as AnatomyOrgan[]).filter((o) => o.id !== 'uterus-ovarium');
+
+export const MALE_SYSTEMS = systemsData as AnatomySystem[];
+export const MALE_ORGANS: AnatomyOrgan[] = rawMaleOrgans.map(normalizeMaleOrgan);
+export const MALE_MODEL_CONFIGS = modelsConfigData as ModelAssetConfig[];
+export const MALE_QUIZ_QUESTIONS = quizData as QuizQuestion[];
+
+export const FEMALE_SYSTEMS = femaleSystemsData as AnatomySystem[];
+export const FEMALE_ORGANS = femaleOrgansData as AnatomyOrgan[];
+export const FEMALE_MODEL_CONFIGS = femaleModelsConfigData as ModelAssetConfig[];
+export const FEMALE_QUIZ_QUESTIONS = femaleQuizData as QuizQuestion[];
+
+// Backward-compatible default exports pointing to Male Anatomy
+export const ANATOMY_SYSTEMS = MALE_SYSTEMS;
+export const ANATOMY_ORGANS = MALE_ORGANS;
+export const MODEL_CONFIGS = MALE_MODEL_CONFIGS;
+export const QUIZ_QUESTIONS = MALE_QUIZ_QUESTIONS;
+export { COMPARATIVE_PAIRS, FEMALE_COMPARATIVE_PAIRS };
+
+export const MALE_ANATOMY_AUDIT: BilateralAuditReport = runAutomatedAnatomyAudit(
+  MALE_ORGANS,
+  MALE_SYSTEMS,
+  'male'
+);
+export const FEMALE_ANATOMY_AUDIT: BilateralAuditReport = runAutomatedAnatomyAudit(
+  FEMALE_ORGANS,
+  FEMALE_SYSTEMS,
+  'female'
+);
+export const AUTOMATED_ANATOMY_AUDIT: BilateralAuditReport = MALE_ANATOMY_AUDIT;
 
 const SUBSTRUCTURE_TRANSLATIONS: Record<string, string> = {
   FMA7338: 'Segmen Apikal Paru Kanan (Lobus Superior)',
@@ -69,77 +145,302 @@ const SUBSTRUCTURE_TRANSLATIONS: Record<string, string> = {
   'hilum-of-kidney': 'Hilum Renalis',
   'optic-chiasm': 'Kiasma Optikum (Persilangan Jalur Visual)',
   'cauda-equina': 'Cauda Equina (Akar Lumbosakral)',
+  // Female reproductive, vulvar, mammary & integumentary sub-mesh translations
+  endometrium: 'Endometrium (Lapisan Mukosa Dalam Rahim)',
+  myometrium: 'Myometrium (Lapisan Otot Polos Rahim)',
+  perimetrium: 'Perimetrium (Lapisan Serosa Luar Rahim)',
+  'fundus-of-uterus': 'Fundus Uteri (Kubah Atas Rahim)',
+  'body-of-uterus': 'Corpus Uteri (Badan Rahim)',
+  'anterior-wall-of-uterus': 'Dinding Anterior Uterus (Facies Vesicalis)',
+  'posterior-wall-of-uterus': 'Dinding Posterior Uterus (Facies Intestinalis)',
+  'lower-uterine-segment': 'Isthmus Uteri (Segmen Bawah Rahim)',
+  cornua: 'Cornua Uteri (Tanduk Rahim Tempat Masuk Tuba)',
+  'abdominal-ostium-of-uterine-tube': 'Ostium Uterinum Tubae (Muara Tuba ke Rahim)',
+  cervix: 'Cervix Uteri (Leher Rahim)',
+  'cervical-canal': 'Kanalis Servikalis (Plicae Palmatae)',
+  'internal-cervical-os': 'Ostium Uteri Internum (Bukaan Dalam Serviks)',
+  'external-cervical-os': 'Ostium Uteri Externum (Bukaan Luar Serviks)',
+  'cervicovaginal-junction': 'Taut Servikovaginal (Porsio Vaginalis Cervicis)',
+  'uterine-arteries': 'Arteri Uterina (Suplai Darah Arteri Rahim)',
+  'uterine-veins': 'Pleksus Vena Uterina (Drainase Vena Rahim)',
+  'vaginal-canal': 'Kanalis Vagina (Rugae Vaginales)',
+  'posterior-fornix': 'Forniks Vagina Posterior (Terdekat Kavum Douglasi)',
+  'anterior-fornix': 'Forniks Vagina Anterior',
+  'lateral-fornix': 'Forniks Vagina Lateral',
+  'ovarian-follicles': 'Folikel Ovarium (Tahap Perkembangan Korteks)',
+  'graafian-follicle': 'Folikel Matang De Graaf (Siap Ovulasi)',
+  'corpus-luteum': 'Corpus Luteum (Kelenjar Endokrin Progesteron)',
+  'ovary-stroma': 'Korteks & Stroma Medula Ovarium',
+  fimbriae: 'Fimbriae Tuba Fallopi',
+  'fimbriae-of-uterine-tube': 'Fimbriae Tuba Fallopi (Rumbai Penangkap Oosit)',
+  infundibulum: 'Infundibulum Tuba Fallopi',
+  'uterine-tube-infundibulum': 'Infundibulum Tuba Fallopi (Corong Tuba)',
+  ampulla: 'Ampulla Tuba Fallopi',
+  'ampulla-of-uterine-tube': 'Ampulla Tuba Fallopi (Lokasi Utama Fertilisasi)',
+  isthmus: 'Isthmus Tuba Fallopi',
+  'isthmus-of-fallopian-tube': 'Isthmus Tuba Fallopi (Segmen Medial Berotot)',
+  'mons-pubis': 'Mons Pubis (Bantalan Adiposa Anterior Simfisis)',
+  'labium-majus': 'Labia Majora (Lipatan Pudenda Luar)',
+  'labium-minus': 'Labia Minora (Lipatan Mukosa Dalam / Nympha)',
+  'glans-clitoridis': 'Glans Clitoridis (Puncak Neurovaskular Klitoris)',
+  'prepuce-clitoridis': 'Prepuce Clitoridis (Tudung Preputium Klitoris)',
+  'corpus-clitoridis': 'Corpus Clitoridis (Batang Kavernosum Klitoris)',
+  'crus-clitoridis': 'Crus Clitoridis (Kaki Akar Klitoris pada Ramus Pubis)',
+  'vestibular-bulb': 'Bulbus Vestibuli (Jaringan Erektil Samping Vestibulum)',
+  'vestibulum-vaginae': 'Vestibulum Vaginae (Celah Mukosa Urogenital)',
+  'external-urethral-orifice': 'External Urethral Orifice (Muara Uretra Perempuan)',
+  'vaginal-orifice': 'Vaginal Orifice (Ostium Vaginae / Introitus)',
+  'bartholin-vestibular-gland': 'Kelenjar Vestibularis Mayor & Duktus (Bartholin)',
+  'vestibular-gland-bartholin': 'Kelenjar Vestibularis Mayor & Duktus (Bartholin)',
+  'skene-paraurethral-gland': 'Kelenjar Parauretra & Duktus (Skene)',
+  'paraurethral-gland-skene': 'Kelenjar Parauretra & Duktus (Skene)',
+  'broad-ligament': 'Broad Ligament (Ligamentum Latum Uteri)',
+  'round-ligament': 'Round Ligament (Ligamentum Teres Uteri)',
+  'ovarian-ligament': 'Ovarian Ligament (Ligamentum Ovarii Proprium)',
+  'suspensory-ligament': 'Suspensory Ligament of Ovary (Lig. Infundibulopelvikum)',
+  'suspensory-ligament-of-ovary': 'Suspensory Ligament of Ovary',
+  'uterosacral-ligament': 'Uterosacral Ligament (Ligamentum Uterosakral)',
+  'cardinal-ligament': 'Cardinal Ligament (Ligamentum Transversum Cervicis / Mackenrodt)',
+  'levator-ani': 'Musculus Levator Ani (Diafragma Pelvis)',
+  coccygeus: 'Musculus Coccygeus',
+  'perineal-membrane': 'Membrana Perinei',
+  'perineal-body': 'Corpus Perineale (Simpul Perineum)',
+  'breast-tissue-envelope': 'Breast Tissue (Jaringan Luar Payudara)',
+  'nipple-papilla': 'Nipple (Puting Susu / Papilla Mammaria)',
+  areola: 'Areola Mammae',
+  'areolar-tubercles': 'Kelenjar Montgomery Areola',
+  'mammary-lobes': 'Lobes of Mammary Gland (15–20 Lobus)',
+  'mammary-lobules-alveoli': 'Lobules & Alveoli Kelenjar Susu',
+  'lactiferous-ducts': 'Lactiferous Ducts (Saluran ASI)',
+  'lactiferous-sinuses': 'Lactiferous Sinuses (Sinus Laktiferus)',
+  'coopers-suspensory-ligaments': "Cooper's Suspensory Ligaments",
+  'adipose-tissue': 'Adipose Tissue (Jaringan Lemak Payudara)',
+  'retromammary-space': 'Retromammary Space (Ruang Retromamaria)',
+  'pectoralis-major-bed': 'Pectoralis Major (Landasan Otot Dada)',
+  'female-urethral-canal': 'Kanalis Uretra Perempuan (~4 cm)',
+  epidermis: 'Epidermis Kulit',
+  dermis: 'Dermis Kulit',
+  hypodermis: 'Hypodermis (Subkutis)',
 };
 
-const organByIdMap = new Map<string, AnatomyOrgan>();
-const organByMeshNameMap = new Map<string, AnatomyOrgan>();
-const systemByIdMap = new Map<SystemId, AnatomySystem>();
-const systemBySlugMap = new Map<string, AnatomySystem>();
-const modelByModeMap = new Map<ExplorerModeId, ModelAssetConfig>();
-
-for (const sys of ANATOMY_SYSTEMS) {
-  systemByIdMap.set(sys.id, sys);
-  systemBySlugMap.set(sys.slug, sys);
+interface ModelIndexMaps {
+  organById: Map<string, AnatomyOrgan>;
+  organByMeshName: Map<string, AnatomyOrgan>;
+  systemById: Map<SystemId, AnatomySystem>;
+  systemBySlug: Map<string, AnatomySystem>;
+  modelByMode: Map<ExplorerModeId, ModelAssetConfig>;
 }
 
-for (const cfg of MODEL_CONFIGS) {
-  modelByModeMap.set(cfg.id, cfg);
-}
+function buildModelIndex(
+  systems: AnatomySystem[],
+  organs: AnatomyOrgan[],
+  configs: ModelAssetConfig[]
+): ModelIndexMaps {
+  const organById = new Map<string, AnatomyOrgan>();
+  const organByMeshName = new Map<string, AnatomyOrgan>();
+  const systemById = new Map<SystemId, AnatomySystem>();
+  const systemBySlug = new Map<string, AnatomySystem>();
+  const modelByMode = new Map<ExplorerModeId, ModelAssetConfig>();
 
-for (const organ of ANATOMY_ORGANS) {
-  organByIdMap.set(organ.id, organ);
-  if (organ.legacyAliases) {
-    for (const alias of organ.legacyAliases) {
-      if (!organByIdMap.has(alias)) {
-        organByIdMap.set(alias, organ);
+  for (const sys of systems) {
+    systemById.set(sys.id, sys);
+    systemBySlug.set(sys.slug, sys);
+  }
+  for (const cfg of configs) {
+    modelByMode.set(cfg.id, cfg);
+  }
+  for (const organ of organs) {
+    organById.set(organ.id, organ);
+    if (organ.legacyAliases) {
+      for (const alias of organ.legacyAliases) {
+        if (!organById.has(alias)) {
+          organById.set(alias, organ);
+        }
+      }
+    }
+    organByMeshName.set(organ.modelNodeName, organ);
+    for (const meshName of organ.meshNames) {
+      organByMeshName.set(meshName, organ);
+    }
+    if (organ.detailMeshNames) {
+      for (const dName of organ.detailMeshNames) {
+        organByMeshName.set(dName, organ);
       }
     }
   }
-  organByMeshNameMap.set(organ.modelNodeName, organ);
-  for (const meshName of organ.meshNames) {
-    organByMeshNameMap.set(meshName, organ);
+  return { organById, organByMeshName, systemById, systemBySlug, modelByMode };
+}
+
+const maleIndex = buildModelIndex(MALE_SYSTEMS, MALE_ORGANS, MALE_MODEL_CONFIGS);
+const femaleIndex = buildModelIndex(FEMALE_SYSTEMS, FEMALE_ORGANS, FEMALE_MODEL_CONFIGS);
+// Legacy alias redirect for bookmarked '/organ/uterus-ovarium' -> Female 'f-uterus'
+const fUterus = femaleIndex.organById.get('f-uterus');
+if (fUterus) {
+  femaleIndex.organById.set('uterus-ovarium', fUterus);
+}
+
+function getIndex(model: AnatomyModelId = 'male'): ModelIndexMaps {
+  return model === 'female' ? femaleIndex : maleIndex;
+}
+
+export function getSystemsForModel(model: AnatomyModelId = 'male'): AnatomySystem[] {
+  return model === 'female' ? FEMALE_SYSTEMS : MALE_SYSTEMS;
+}
+
+export function getOrgansForModel(model: AnatomyModelId = 'male'): AnatomyOrgan[] {
+  return model === 'female' ? FEMALE_ORGANS : MALE_ORGANS;
+}
+
+export function getModelConfigsForModel(model: AnatomyModelId = 'male'): ModelAssetConfig[] {
+  return model === 'female' ? FEMALE_MODEL_CONFIGS : MALE_MODEL_CONFIGS;
+}
+
+export function getAnatomyAuditForModel(model: AnatomyModelId = 'male'): BilateralAuditReport {
+  return model === 'female' ? FEMALE_ANATOMY_AUDIT : MALE_ANATOMY_AUDIT;
+}
+
+export function inferModelForOrganId(id: string | null | undefined): AnatomyModelId | null {
+  if (!id) return null;
+  if (id === 'uterus-ovarium' || femaleIndex.organById.has(id)) return 'female';
+  if (maleIndex.organById.has(id)) return 'male';
+  return null;
+}
+
+const MALE_TO_FEMALE_ORGAN_COUNTERPARTS: Record<string, string> = {
+  tengkorak: 'f-tengkorak',
+  'tulang-belakang': 'f-vertebra-lumbal-sakrum',
+  'tulang-dada': 'f-sternum',
+  'tulang-rusuk': 'f-tulang-rusuk',
+  panggul: 'f-panggul-perempuan',
+  jantung: 'f-jantung',
+  'paru-paru-kanan': 'f-paru-kanan',
+  'paru-paru-kiri': 'f-paru-kiri',
+  trakea: 'f-laring-trakea-bronkus',
+  diafragma: 'f-diafragma',
+  lambung: 'f-lambung',
+  hati: 'f-hati-empedu',
+  pankreas: 'f-pankreas-duodenum',
+  'usus-halus': 'f-usus-halus',
+  'usus-besar': 'f-kolon-rektum-anus',
+  'ginjal-kanan': 'f-ginjal-kanan',
+  'ginjal-kiri': 'f-ginjal-kiri',
+  'ureter-kanan': 'f-ureter-kanan',
+  'ureter-kiri': 'f-ureter-kiri',
+  'kandung-kemih': 'f-kandung-kemih-perempuan',
+  'uretra-sfingter': 'f-uretra-perempuan',
+  otak: 'f-serebrum',
+  'sumsum-tulang-belakang': 'f-medula-spinalis-meninges',
+  limpa: 'f-limpa',
+  timus: 'f-timus',
+  'kelenjar-tiroid': 'f-tiroid-paratiroid',
+  'mata-kanan': 'f-mata-kanan',
+  'mata-kiri': 'f-mata-kiri',
+  'telinga-kanan': 'f-telinga-kanan',
+  'telinga-kiri': 'f-telinga-kiri',
+  'prostat-vesikula': 'f-uterus',
+  'testis-epididimis-kanan': 'f-ovarium-kanan',
+  'testis-epididimis-kiri': 'f-ovarium-kiri',
+};
+
+const FEMALE_TO_MALE_ORGAN_COUNTERPARTS: Record<string, string> = {
+  ...Object.fromEntries(
+    Object.entries(MALE_TO_FEMALE_ORGAN_COUNTERPARTS).map(([m, f]) => [f, m])
+  ),
+  'f-tuba-falopi-kanan': 'testis-epididimis-kanan',
+  'f-tuba-falopi-kiri': 'testis-epididimis-kiri',
+  'f-vagina-forniks': 'prostat-vesikula',
+  'f-klitoris': 'prostat-vesikula',
+  'f-vestibulum-orifisium-kelenjar': 'prostat-vesikula',
+  'f-labia-mayora-kanan': 'testis-epididimis-kanan',
+  'f-labia-mayora-kiri': 'testis-epididimis-kiri',
+  'f-labia-minora-kanan': 'prostat-vesikula',
+  'f-labia-minora-kiri': 'prostat-vesikula',
+  'f-mons-pubis': 'prostat-vesikula',
+  'f-ligamen-reproduksi': 'prostat-vesikula',
+  'f-otot-dasar-panggul': 'panggul',
+};
+
+export function mapOrganAcrossModels(
+  organId: string | null | undefined,
+  targetModel: AnatomyModelId
+): string | null {
+  if (!organId) return null;
+  if (targetModel === 'female') {
+    if (femaleIndex.organById.has(organId)) return organId;
+    return MALE_TO_FEMALE_ORGAN_COUNTERPARTS[organId] || null;
   }
-  if (organ.detailMeshNames) {
-    for (const dName of organ.detailMeshNames) {
-      organByMeshNameMap.set(dName, organ);
-    }
-  }
+  if (maleIndex.organById.has(organId)) return organId;
+  return FEMALE_TO_MALE_ORGAN_COUNTERPARTS[organId] || null;
 }
 
-export function getSystemById(id: SystemId): AnatomySystem | undefined {
-  return systemByIdMap.get(id);
+export function getSystemById(
+  id: SystemId,
+  model: AnatomyModelId = 'male'
+): AnatomySystem | undefined {
+  return getIndex(model).systemById.get(id) || femaleIndex.systemById.get(id);
 }
 
-export function getSystemBySlugOrId(slugOrId: string): AnatomySystem | undefined {
-  return systemBySlugMap.get(slugOrId) || systemByIdMap.get(slugOrId as SystemId);
-}
-
-export function getOrganById(id: string): AnatomyOrgan | undefined {
-  return organByIdMap.get(id);
-}
-
-export function getOrgansBySystem(systemId: SystemId): AnatomyOrgan[] {
-  return ANATOMY_ORGANS.filter((o) => o.system === systemId);
-}
-
-export function getPopularOrgans(): AnatomyOrgan[] {
-  return ANATOMY_ORGANS.filter((o) => o.isPopular);
-}
-
-export function getModelConfig(mode: ExplorerModeId): ModelAssetConfig {
-  return modelByModeMap.get(mode) || MODEL_CONFIGS[0];
-}
-
-export function getDefaultEnabledSystems(): SystemId[] {
-  return ANATOMY_SYSTEMS.filter((s) => s.defaultEnabledInFullBody !== false).map((s) => s.id);
-}
-
-export function getComparativePairsForOrgan(organId?: string | null): ComparativePair[] {
-  if (!organId) return COMPARATIVE_PAIRS;
-  const direct = COMPARATIVE_PAIRS.filter(
-    (p) => p.leftOrganId === organId || p.rightOrganId === organId
+export function getSystemBySlugOrId(
+  slugOrId: string,
+  model: AnatomyModelId = 'male'
+): AnatomySystem | undefined {
+  const idx = getIndex(model);
+  return (
+    idx.systemBySlug.get(slugOrId) ||
+    idx.systemById.get(slugOrId as SystemId) ||
+    femaleIndex.systemBySlug.get(slugOrId) ||
+    femaleIndex.systemById.get(slugOrId as SystemId)
   );
-  return direct.length > 0 ? direct : COMPARATIVE_PAIRS;
+}
+
+export function getOrganById(
+  id: string,
+  model?: AnatomyModelId
+): AnatomyOrgan | undefined {
+  if (model) {
+    return (
+      getIndex(model).organById.get(id) ||
+      maleIndex.organById.get(id) ||
+      femaleIndex.organById.get(id)
+    );
+  }
+  return maleIndex.organById.get(id) || femaleIndex.organById.get(id);
+}
+
+export function getOrgansBySystem(
+  systemId: SystemId,
+  model: AnatomyModelId = 'male'
+): AnatomyOrgan[] {
+  return getOrgansForModel(model).filter((o) => o.system === systemId);
+}
+
+export function getPopularOrgans(model: AnatomyModelId = 'male'): AnatomyOrgan[] {
+  return getOrgansForModel(model).filter((o) => o.isPopular);
+}
+
+export function getModelConfig(
+  mode: ExplorerModeId,
+  model: AnatomyModelId = 'male'
+): ModelAssetConfig {
+  const idx = getIndex(model);
+  const configs = getModelConfigsForModel(model);
+  return idx.modelByMode.get(mode) || configs[0];
+}
+
+export function getDefaultEnabledSystems(model: AnatomyModelId = 'male'): SystemId[] {
+  return getSystemsForModel(model)
+    .filter((s) => s.defaultEnabledInFullBody !== false)
+    .map((s) => s.id);
+}
+
+export function getComparativePairsForOrgan(
+  organId?: string | null,
+  model: AnatomyModelId = 'male'
+): ComparativePair[] {
+  const pairs = model === 'female' ? FEMALE_COMPARATIVE_PAIRS : COMPARATIVE_PAIRS;
+  if (!organId) return pairs;
+  const direct = pairs.filter((p) => p.leftOrganId === organId || p.rightOrganId === organId);
+  return direct.length > 0 ? direct : pairs;
 }
 
 export function matchesLateralityFilter(
@@ -164,8 +465,8 @@ export function inferSubMeshSide(
   if (organLaterality === 'unpaired' || organLaterality === 'midline') return 'midline';
   if (!rawSubKey) return 'midline';
   const s = rawSubKey.toLowerCase();
-  if (s.startsWith('right-') || s.includes('-right-')) return 'right';
-  if (s.startsWith('left-') || s.includes('-left-')) return 'left';
+  if (s.startsWith('right-') || s.includes('-right-') || s.endsWith('-right')) return 'right';
+  if (s.startsWith('left-') || s.includes('-left-') || s.endsWith('-left')) return 'left';
   return 'midline';
 }
 
@@ -205,7 +506,10 @@ export function formatSubstructureName(rawSub: string | null): string | null {
   return `${sidePrefix}${pretty}`;
 }
 
-export function resolveOrganFromNodeName(nodeName: string | null | undefined): {
+export function resolveOrganFromNodeName(
+  nodeName: string | null | undefined,
+  model?: AnatomyModelId
+): {
   organ: AnatomyOrgan | undefined;
   substructureLabel: string | null;
   rawSubKey: string | null;
@@ -223,7 +527,22 @@ export function resolveOrganFromNodeName(nodeName: string | null | undefined): {
   }
 
   const cleanName = nodeName.replace(/_\d+$/, '');
-  const direct = organByMeshNameMap.get(nodeName) || organByMeshNameMap.get(cleanName);
+  const primaryIdx =
+    model === 'female'
+      ? femaleIndex
+      : model === 'male'
+        ? maleIndex
+        : cleanName.startsWith('f-')
+          ? femaleIndex
+          : maleIndex;
+  const fallbackIdx = primaryIdx === femaleIndex ? maleIndex : femaleIndex;
+
+  const direct =
+    primaryIdx.organByMeshName.get(nodeName) ||
+    primaryIdx.organByMeshName.get(cleanName) ||
+    fallbackIdx.organByMeshName.get(nodeName) ||
+    fallbackIdx.organByMeshName.get(cleanName);
+
   const parts = cleanName.split('__');
   const rawSubKey = parts.length > 1 ? parts.slice(1).join('__') : null;
   const formattedSub = formatSubstructureName(rawSubKey);
@@ -239,7 +558,8 @@ export function resolveOrganFromNodeName(nodeName: string | null | undefined): {
   }
 
   if (parts.length > 0) {
-    const byPrefix = organByIdMap.get(parts[0]);
+    const byPrefix =
+      primaryIdx.organById.get(parts[0]) || fallbackIdx.organById.get(parts[0]);
     if (byPrefix) {
       return {
         organ: byPrefix,
@@ -290,12 +610,14 @@ export interface SubstructureSearchMatch {
 export function searchAnatomyStructures(
   query: string,
   systemFilter: SystemId | 'all' = 'all',
-  lateralityFilter: LateralityFilter = 'all'
+  lateralityFilter: LateralityFilter = 'all',
+  model: AnatomyModelId = 'male'
 ): SubstructureSearchMatch[] {
   const normalized = query.trim().toLowerCase();
   const results: SubstructureSearchMatch[] = [];
+  const dataset = getOrgansForModel(model);
 
-  for (const organ of ANATOMY_ORGANS) {
+  for (const organ of dataset) {
     if (systemFilter !== 'all' && organ.system !== systemFilter) {
       continue;
     }
@@ -337,6 +659,14 @@ export function searchAnatomyStructures(
     };
     findSub(organ.hierarchy);
 
+    const meta = organ.anatomical_metadata;
+    const hormoneText = meta?.hormones
+      ? meta.hormones.map((h) => `${h.hormone} ${h.physiologicalEffect}`).join(' ')
+      : '';
+    const muscleText = meta?.muscleDetails
+      ? `${meta.muscleDetails.origin} ${meta.muscleDetails.insertion} ${meta.muscleDetails.innervation} ${meta.muscleDetails.action}`
+      : '';
+
     const organHaystack = [
       organ.name,
       organ.englishName,
@@ -347,6 +677,11 @@ export function searchAnatomyStructures(
       organ.location,
       organ.structure,
       organ.function,
+      meta?.tissueComposition || '',
+      meta?.vascularSupply || '',
+      meta?.innervation || '',
+      hormoneText,
+      muscleText,
       ...(organ.nervePathway?.branches || []),
       ...organ.keySubstructures,
       flattenHierarchyText(organ.hierarchy),
@@ -362,13 +697,21 @@ export function searchAnatomyStructures(
   return results;
 }
 
-export function searchOrgans(query: string, systemFilter: SystemId | 'all' = 'all'): AnatomyOrgan[] {
-  return searchAnatomyStructures(query, systemFilter).map((r) => r.organ);
+export function searchOrgans(
+  query: string,
+  systemFilter: SystemId | 'all' = 'all',
+  model: AnatomyModelId = 'male'
+): AnatomyOrgan[] {
+  return searchAnatomyStructures(query, systemFilter, 'all', model).map((r) => r.organ);
 }
 
-export function getQuizQuestions(systemFilter: SystemId | 'all' = 'all'): QuizQuestion[] {
-  if (systemFilter === 'all') return QUIZ_QUESTIONS;
-  return QUIZ_QUESTIONS.filter((q) => q.system === systemFilter);
+export function getQuizQuestions(
+  systemFilter: SystemId | 'all' = 'all',
+  model: AnatomyModelId = 'male'
+): QuizQuestion[] {
+  const pool = model === 'female' ? FEMALE_QUIZ_QUESTIONS : MALE_QUIZ_QUESTIONS;
+  if (systemFilter === 'all') return pool;
+  return pool.filter((q) => q.system === systemFilter);
 }
 
 const QUIZ_RESULT_STORAGE_KEY = 'anatomy3d_latest_quiz_result_v1';

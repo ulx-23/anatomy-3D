@@ -1,9 +1,12 @@
 import { Link } from 'react-router-dom';
 import { ShieldCheck } from 'lucide-react';
 import { BrandLogo } from './Navbar';
-import { ANATOMY_SYSTEMS } from '../../data/anatomyRepository';
+import { getSystemsForModel } from '../../data/anatomyRepository';
+import { useAnatomyModel } from '../../context/AnatomyModelContext';
 
 export function Footer() {
+  const { activeModel } = useAnatomyModel();
+  const systems = getSystemsForModel(activeModel);
   return (
     <footer className="border-t border-slate-200 bg-[#101C2C] text-slate-300">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
@@ -64,9 +67,11 @@ export function Footer() {
 
           {/* Organ Systems */}
           <div>
-            <h3 className="text-sm font-semibold tracking-wide text-white uppercase">Sistem Organ</h3>
+            <h3 className="text-sm font-semibold tracking-wide text-white uppercase">
+              Sistem Organ ({activeModel === 'female' ? 'Female' : 'Male'})
+            </h3>
             <ul className="mt-4 grid grid-cols-2 gap-x-3 gap-y-2 text-xs">
-              {ANATOMY_SYSTEMS.map((sys) => (
+              {systems.map((sys) => (
                 <li key={sys.id}>
                   <Link to={`/sistem/${sys.slug}`} className="hover:text-[#60A5FA] transition-colors">
                     {sys.name}

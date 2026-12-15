@@ -1,21 +1,29 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Box, FileText, GitMerge, MapPin, Microscope, RotateCcw, Search, SearchX } from 'lucide-react';
 import { MainLayout } from '../components/layout/MainLayout';
+import { AnatomyModelSelectorCards } from '../components/anatomy/AnatomyModelSelectorCards';
 import { Breadcrumb } from '../components/ui/Breadcrumb';
 import { LateralityBadge } from '../components/ui/LateralityBadge';
 import { ScrollablePillStrip } from '../components/ui/ScrollablePillStrip';
 import { SystemBadge } from '../components/ui/SystemBadge';
 import { SystemIcon } from '../components/ui/SystemIcon';
+import { useAnatomyModel } from '../context/AnatomyModelContext';
 import {
-  ANATOMY_ORGANS,
-  ANATOMY_SYSTEMS,
+  FEMALE_ORGANS,
+  MALE_ORGANS,
   getOrgansBySystem,
+  getOrgansForModel,
+  getSystemsForModel,
   searchAnatomyStructures,
 } from '../data/anatomyRepository';
 import type { LateralityFilter, SystemId } from '../types/anatomy';
 
 export function SearchPage() {
+  const { activeModel } = useAnatomyModel();
+  const systems = getSystemsForModel(activeModel);
+  const organs = getOrgansForModel(activeModel);
+
   const [searchParams, setSearchParams] = useSearchParams();
   const initialQ = searchParams.get('q') || '';
   const initialSys = (searchParams.get('system') as SystemId | 'all') || 'all';
@@ -24,9 +32,15 @@ export function SearchPage() {
   const [systemFilter, setSystemFilter] = useState<SystemId | 'all'>(initialSys);
   const [sideFilter, setSideFilter] = useState<LateralityFilter>('all');
 
+  useEffect(() => {
+    if (systemFilter !== 'all' && !systems.some((s) => s.id === systemFilter)) {
+      setSystemFilter('all');
+    }
+  }, [activeModel, systems, systemFilter]);
+
   const results = useMemo(
-    () => searchAnatomyStructures(query, systemFilter, sideFilter),
-    [query, systemFilter, sideFilter]
+    () => searchAnatomyStructures(query, systemFilter, sideFilter, activeModel),
+    [query, systemFilter, sideFilter, activeModel]
   );
 
   const syncUrl = (nextQuery: string, nextSys: SystemId | 'all') => {
@@ -46,17 +60,31 @@ export function SearchPage() {
     syncUrl(query, sys);
   };
 
-  const sampleKeywords = [
-    'Right Eye',
-    'Left Eye',
-    'Saraf Kranial',
-    'Skiatik',
-    'Pleksus Brakialis',
-    'Piramida Renalis',
-    'Telinga Kiri',
-    'Right Hand',
-    'Trunkus Simpatikus',
-  ];
+  const sampleKeywords =
+    activeModel === 'female'
+      ? [
+          'Uterus',
+          'Endometrium',
+          'Ovarium',
+          'Tuba Fallopi',
+          'Clitoris',
+          'Payudara',
+          'Lactiferous Ducts',
+          'Pelvis Ginekoid',
+          'Uretra Perempuan',
+          'Levator Ani',
+        ]
+      : [
+          'Right Eye',
+          'Left Eye',
+          'Saraf Kranial',
+          'Skiatik',
+          'Pleksus Brakialis',
+          'Piramida Renalis',
+          'Telinga Kiri',
+          'Right Hand',
+          'Trunkus Simpatikus',
+        ];
 
   return (
     <MainLayout>
@@ -81,8 +109,16 @@ export function SearchPage() {
               </p>
             </div>
             <div className="shrink-0 rounded-xl bg-[#F4F7FA] border border-slate-200/80 px-3.5 py-2 text-xs font-semibold text-[#101C2C] self-start">
-              Total Indeks: {ANATOMY_ORGANS.length} Organ • {ANATOMY_SYSTEMS.length} Sistem
+              {activeModel === 'female' ? 'Female Anatomy' : 'Male Anatomy'}: {organs.length} Organ • {systems.length} Sistem
             </div>
+          </div>
+
+          <div className="mt-5">
+            <AnatomyModelSelectorCards
+              compact
+              maleCount={MALE_ORGANS.length}
+              femaleCount={FEMALE_ORGANS.length}
+            />
           </div>
 
           {/* Search Input */}
@@ -172,12 +208,12 @@ export function SearchPage() {
                   : 'bg-[#F4F7FA] text-[#253448] hover:bg-slate-200/70'
               }`}
             >
-              Semua Sistem ({ANATOMY_ORGANS.length})
+              Semua Sistem ({organs.length})
             </button>
 
-            {ANATOMY_SYSTEMS.map((sys) => {
+            {systems.map((sys) => {
               const active = systemFilter === sys.id;
-              const sysCount = getOrgansBySystem(sys.id).length;
+              const sysCount = getOrgansBySystem(sys.id, activeModel).length;
               return (
                 <button
                   key={sys.id}

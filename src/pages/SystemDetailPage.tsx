@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
+  ArrowLeftRight,
   ArrowRight,
   BookMarked,
   Box,
@@ -12,24 +13,85 @@ import {
   Lightbulb,
   MapPin,
 } from 'lucide-react';
+import {
+  ReproductiveExplorationWidget,
+  ReproductiveHomologyComparisonCard,
+  type ReproductivePresetAction,
+} from '../components/anatomy/OrganClinicalMetadataSection';
 import { MainLayout } from '../components/layout/MainLayout';
 import { EmbeddedAnatomyViewer } from '../components/three/EmbeddedAnatomyViewer';
 import { Breadcrumb } from '../components/ui/Breadcrumb';
 import { ScrollablePillStrip } from '../components/ui/ScrollablePillStrip';
 import { SystemIcon } from '../components/ui/SystemIcon';
+import { useAnatomyModel } from '../context/AnatomyModelContext';
 import {
-  ANATOMY_SYSTEMS,
+  FEMALE_SYSTEMS,
+  MALE_SYSTEMS,
   getModelConfig,
   getOrgansBySystem,
   getSystemBySlugOrId,
+  getSystemsForModel,
 } from '../data/anatomyRepository';
-import type { AnatomyOrgan } from '../types/anatomy';
+import type {
+  AnatomyOrgan,
+  CameraViewPreset,
+  ClipAxis,
+  ReproductiveExplorationModeId,
+} from '../types/anatomy';
 
 export function SystemDetailPage() {
   const { systemSlug } = useParams<{ systemSlug: string }>();
   const navigate = useNavigate();
-  const system = systemSlug ? getSystemBySlugOrId(systemSlug) : undefined;
+  const { activeModel, setActiveModel } = useAnatomyModel();
+  const system = systemSlug ? getSystemBySlugOrId(systemSlug, activeModel) : undefined;
   const [highlightedOrgan, setHighlightedOrgan] = useState<AnatomyOrgan | null>(null);
+  const [reproMode, setReproMode] = useState<ReproductiveExplorationModeId>(() =>
+    activeModel === 'female' ? 'complete' : 'male-complete'
+  );
+  const [presetHiddenOrganIds, setPresetHiddenOrganIds] = useState<Set<string>>(() => new Set());
+  const [presetHighlightedKeywords, setPresetHighlightedKeywords] = useState<string[]>([]);
+  const [presetHiddenKeywords, setPresetHiddenKeywords] = useState<Set<string>>(() => new Set());
+  const [presetClipAxis, setPresetClipAxis] = useState<ClipAxis | undefined>(undefined);
+  const [presetClipPos, setPresetClipPos] = useState<number | undefined>(undefined);
+  const [presetCameraView, setPresetCameraView] = useState<CameraViewPreset | undefined>(undefined);
+  const [presetShowLabels, setPresetShowLabels] = useState<boolean | undefined>(undefined);
+
+  // If user visits a female-only system slug (e.g. sistem-payudara / sistem-integumen) while Male is active, sync to Female
+  const isFemaleOnlySystem = Boolean(
+    system &&
+      !MALE_SYSTEMS.some((s) => s.id === system.id) &&
+      FEMALE_SYSTEMS.some((s) => s.id === system.id)
+  );
+  const effectiveModel = isFemaleOnlySystem ? 'female' : activeModel;
+
+  useEffect(() => {
+    setHighlightedOrgan(null);
+    setReproMode(effectiveModel === 'female' ? 'complete' : 'male-complete');
+    setPresetHiddenOrganIds(new Set());
+    setPresetHighlightedKeywords([]);
+    setPresetHiddenKeywords(new Set());
+    setPresetClipAxis(undefined);
+    setPresetClipPos(undefined);
+    setPresetCameraView(undefined);
+    setPresetShowLabels(undefined);
+    if (isFemaleOnlySystem && activeModel !== 'female') {
+      setActiveModel('female');
+    }
+  }, [systemSlug, isFemaleOnlySystem, activeModel, effectiveModel, setActiveModel]);
+
+  const handleApplyReproductivePreset = (action: ReproductivePresetAction) => {
+    setHighlightedOrgan(null);
+    setReproMode(action.mode);
+    setPresetHiddenOrganIds(new Set(action.hiddenOrganIds));
+    setPresetHighlightedKeywords(action.highlightedKeywords);
+    setPresetHiddenKeywords(new Set(action.hiddenKeywords));
+    setPresetClipAxis(action.clipAxis);
+    setPresetClipPos(action.clipPos);
+    setPresetCameraView(action.cameraPreset);
+    setPresetShowLabels(action.showLabels);
+  };
+
+  const systemsList = getSystemsForModel(effectiveModel);
 
   if (!system) {
     return (
@@ -51,8 +113,8 @@ export function SystemDetailPage() {
     );
   }
 
-  const organs = getOrgansBySystem(system.id);
-  const modelConfig = getModelConfig(system.id);
+  const organs = getOrgansBySystem(system.id, effectiveModel);
+  const modelConfig = getModelConfig(system.id, effectiveModel);
 
   return (
     <MainLayout>
@@ -64,14 +126,28 @@ export function SystemDetailPage() {
               { label: system.name },
             ]}
           />
-          <button
-            type="button"
-            onClick={() => navigate('/materi')}
-            className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 text-xs font-semibold text-[#253448] hover:border-[#1976D2] hover:text-[#1976D2] transition-colors"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            <span>Kembali ke Materi</span>
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            {!isFemaleOnlySystem && (
+              <button
+                type="button"
+                onClick={() => setActiveModel(effectiveModel === 'female' ? 'male' : 'female')}
+                className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[#1976D2]/30 bg-[#E8F2FC] px-3.5 text-xs font-semibold text-[#1976D2] hover:bg-[#1976D2] hover:text-white transition-colors"
+              >
+                <ArrowLeftRight className="h-3.5 w-3.5" />
+                <span>
+                  Beralih ke {effectiveModel === 'female' ? 'Anatomi Laki-Laki' : 'Anatomi Perempuan'}
+                </span>
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => navigate('/materi')}
+              className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 text-xs font-semibold text-[#253448] hover:border-[#1976D2] hover:text-[#1976D2] transition-colors"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              <span>Kembali ke Materi</span>
+            </button>
+          </div>
         </div>
 
         {/* Switcher Tabs across all 11 Organ Systems — Auto-centers active/clicked tab */}
@@ -81,7 +157,7 @@ export function SystemDetailPage() {
           ariaLabel="Navigasi sistem anatomi"
           className="flex items-center gap-2 pb-1 px-0.5"
         >
-          {ANATOMY_SYSTEMS.map((s) => {
+          {systemsList.map((s) => {
             const active = s.id === system.id;
             return (
               <Link
@@ -174,7 +250,15 @@ export function SystemDetailPage() {
                 highlightedOrgan?.inFullBody === false ? 5.25 : modelConfig.cameraDistance
               }
               verticalOffset={highlightedOrgan?.inFullBody === false ? 0 : -0.05}
-              autoRotate={!highlightedOrgan}
+              autoRotate={!highlightedOrgan && presetHiddenOrganIds.size === 0 && presetHighlightedKeywords.length === 0}
+              enableStudioControls={system.id === 'reproductive' || system.id === 'mammary'}
+              hiddenOrganIds={presetHiddenOrganIds}
+              highlightedSubKeywords={presetHighlightedKeywords}
+              hiddenSubKeywords={presetHiddenKeywords}
+              externalClipAxis={presetClipAxis}
+              externalClipPos={presetClipPos}
+              externalViewPreset={presetCameraView}
+              externalShowLabels={presetShowLabels}
               selectedOrganId={highlightedOrgan?.id ?? null}
               onSelectOrgan={setHighlightedOrgan}
               heightClassName="h-[440px] sm:h-[500px]"
@@ -182,6 +266,15 @@ export function SystemDetailPage() {
                 highlightedOrgan?.inFullBody === false ? highlightedOrgan.name : system.name
               } • Klik organ pada model atau panel di bawah`}
             />
+
+            {system.id === 'reproductive' && (
+              <ReproductiveExplorationWidget
+                modelId={effectiveModel}
+                activePreset={reproMode}
+                onApplyPreset={handleApplyReproductivePreset}
+                onSwitchCounterpartModel={(target) => setActiveModel(target)}
+              />
+            )}
 
             {/* Quick Organ Highlighter & Selected Organ Telemetry Card (Balances Right Column Height!) */}
             <div className="medical-card flex-1 rounded-2xl p-5 flex flex-col justify-between">
@@ -253,6 +346,14 @@ export function SystemDetailPage() {
             </div>
           </div>
         </section>
+
+        {/* ==================== MALE vs FEMALE REPRODUCTIVE HOMOLOGY COMPARISON ==================== */}
+        {system.id === 'reproductive' && (
+          <ReproductiveHomologyComparisonCard
+            activeModel={effectiveModel}
+            onSwitchModel={(target) => setActiveModel(target)}
+          />
+        )}
 
         {/* ==================== ORGAN LIST OF THIS SYSTEM ==================== */}
         <section>

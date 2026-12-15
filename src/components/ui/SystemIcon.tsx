@@ -4,6 +4,8 @@ import {
   Droplets,
   Dumbbell,
   Eye,
+  Fingerprint,
+  Flower2,
   HeartPulse,
   Layers,
   ShieldPlus,
@@ -43,6 +45,10 @@ export function SystemIcon({ iconName, ...props }: SystemIconProps) {
       return <Sparkles {...props} />;
     case 'Eye':
       return <Eye {...props} />;
+    case 'Flower2':
+      return <Flower2 {...props} />;
+    case 'Fingerprint':
+      return <Fingerprint {...props} />;
     default:
       return <Layers {...props} />;
   }

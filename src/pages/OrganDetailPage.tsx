@@ -14,30 +14,53 @@ import {
   Microscope,
 } from 'lucide-react';
 import { OrganHierarchyTree } from '../components/anatomy/OrganHierarchyTree';
+import {
+  MammaryExplorationWidget,
+  OrganClinicalMetadataSection,
+  ReproductiveHomologyComparisonCard,
+  type MammaryPresetAction,
+} from '../components/anatomy/OrganClinicalMetadataSection';
 import { QualityControlCard } from '../components/anatomy/QualityControlCard';
 import { MainLayout } from '../components/layout/MainLayout';
 import { EmbeddedAnatomyViewer } from '../components/three/EmbeddedAnatomyViewer';
 import { Breadcrumb } from '../components/ui/Breadcrumb';
 import { LateralityBadge } from '../components/ui/LateralityBadge';
 import { SystemBadge } from '../components/ui/SystemBadge';
+import { useAnatomyModel } from '../context/AnatomyModelContext';
 import {
   getOrganById,
   getOrgansBySystem,
   getSystemById,
+  inferModelForOrganId,
+  mapOrganAcrossModels,
 } from '../data/anatomyRepository';
+import type { ClipAxis, MammaryExplorationModeId } from '../types/anatomy';
 
 export function OrganDetailPage() {
   const { organId } = useParams<{ organId: string }>();
-  const organ = organId ? getOrganById(organId) : undefined;
-  const system = organ ? getSystemById(organ.system) : undefined;
+  const { activeModel, setActiveModel } = useAnatomyModel();
+
+  const inferredModel = inferModelForOrganId(organId);
+  const organModel = inferredModel || activeModel;
+  const organ = organId ? getOrganById(organId, organModel) : undefined;
+  const system = organ ? getSystemById(organ.system, organModel) : undefined;
 
   const [highlightedKeywords, setHighlightedKeywords] = useState<string[]>([]);
   const [hiddenKeywords, setHiddenKeywords] = useState<Set<string>>(() => new Set());
+  const [mammaryMode, setMammaryMode] = useState<MammaryExplorationModeId>('external');
+  const [studioClipAxis, setStudioClipAxis] = useState<ClipAxis | undefined>(undefined);
+  const [studioClipPos, setStudioClipPos] = useState<number | undefined>(undefined);
 
   useEffect(() => {
     setHighlightedKeywords([]);
     setHiddenKeywords(new Set());
-  }, [organId]);
+    setMammaryMode('external');
+    setStudioClipAxis(undefined);
+    setStudioClipPos(undefined);
+    if (inferredModel && inferredModel !== activeModel) {
+      setActiveModel(inferredModel);
+    }
+  }, [organId, inferredModel, activeModel, setActiveModel]);
 
   if (!organ || !system) {
     return (
@@ -67,10 +90,26 @@ export function OrganDetailPage() {
     );
   }
 
-  const relatedOrgans = getOrgansBySystem(organ.system).filter((o) => o.id !== organ.id);
+  const relatedOrgans = getOrgansBySystem(organ.system, organModel).filter(
+    (o) => o.id !== organ.id
+  );
   const pairedCounterpart = organ.pairedCounterpartId
-    ? getOrganById(organ.pairedCounterpartId)
+    ? getOrganById(organ.pairedCounterpartId, organModel)
     : undefined;
+  const crossModelCounterpartId = mapOrganAcrossModels(
+    organ.id,
+    organModel === 'female' ? 'male' : 'female'
+  );
+  const crossModelCounterpart = crossModelCounterpartId
+    ? getOrganById(crossModelCounterpartId, organModel === 'female' ? 'male' : 'female')
+    : undefined;
+  const handleApplyMammaryPreset = (action: MammaryPresetAction) => {
+    setMammaryMode(action.mode);
+    setHighlightedKeywords(action.highlightedKeywords);
+    setHiddenKeywords(new Set(action.hiddenKeywords));
+    setStudioClipAxis(action.clipAxis);
+    setStudioClipPos(action.clipPos);
+  };
   const modelToRender = organ.detailModelPath || organ.modelPath;
   const expectedFile = modelToRender.split('/').pop();
   const detailSubMeshCount = organ.detailMeshNames?.length || organ.meshNames.length;
@@ -126,6 +165,8 @@ export function OrganDetailPage() {
               verticalOffset={0}
               autoRotate
               enableStudioControls
+              externalClipAxis={studioClipAxis}
+              externalClipPos={studioClipPos}
               customLabels={organ.labels3d}
               highlightedSubKeywords={highlightedKeywords}
               hiddenSubKeywords={hiddenKeywords}
@@ -183,15 +224,70 @@ export function OrganDetailPage() {
                 Nomenklatur Latin: {organ.scientificName} • Induk: {organ.parentStructure}
               </p>
 
-              {pairedCounterpart && (
-                <Link
-                  to={`/organ/${pairedCounterpart.id}`}
-                  className="mt-3 inline-flex items-center gap-2 rounded-xl border border-[#1976D2]/25 bg-[#E8F2FC]/80 px-3.5 py-2 text-xs font-semibold text-[#1976D2] hover:bg-[#1976D2] hover:text-white transition-colors"
-                >
-                  <ArrowLeftRight className="h-3.5 w-3.5" />
-                  <span>Lihat Pasangan Bilateral: {pairedCounterpart.name}</span>
-                </Link>
+              {organ.system === 'mammary' && (
+                <div className="mt-4">
+                  <MammaryExplorationWidget
+                    activePreset={mammaryMode}
+                    onApplyPreset={handleApplyMammaryPreset}
+                  />
+                </div>
               )}
+
+              {organ.id === 'f-uterus' && (
+                <div className="mt-4 flex flex-wrap gap-2 rounded-2xl border border-pink-200/90 bg-pink-50/55 p-3">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setHiddenKeywords(new Set());
+                      setHighlightedKeywords([]);
+                    }}
+                    className={`rounded-xl border px-3 py-1.5 text-xs font-bold transition-colors ${
+                      hiddenKeywords.size === 0
+                        ? 'border-pink-600 bg-pink-600 text-white'
+                        : 'border-pink-200 bg-white text-[#101C2C] hover:border-pink-400'
+                    }`}
+                  >
+                    Tampilan Utuh Rahim & Pembuluh Uterina
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setHiddenKeywords(new Set(['anterior-wall-of-uterus', 'perimetrium']));
+                      setHighlightedKeywords(['endometrium', 'myometrium', 'cervical-canal']);
+                    }}
+                    className={`rounded-xl border px-3 py-1.5 text-xs font-bold transition-colors ${
+                      hiddenKeywords.has('anterior-wall-of-uterus')
+                        ? 'border-pink-600 bg-pink-600 text-white'
+                        : 'border-pink-200 bg-white text-[#101C2C] hover:border-pink-400'
+                    }`}
+                  >
+                    Bedah 3 Lapisan Rahim (Miometrium, Endometrium & Kanalis Servikalis)
+                  </button>
+                </div>
+              )}
+
+              <div className="mt-3 flex flex-wrap gap-2">
+                {pairedCounterpart && (
+                  <Link
+                    to={`/organ/${pairedCounterpart.id}`}
+                    className="inline-flex items-center gap-2 rounded-xl border border-[#1976D2]/25 bg-[#E8F2FC]/80 px-3.5 py-2 text-xs font-semibold text-[#1976D2] hover:bg-[#1976D2] hover:text-white transition-colors"
+                  >
+                    <ArrowLeftRight className="h-3.5 w-3.5" />
+                    <span>Pasangan Bilateral: {pairedCounterpart.name}</span>
+                  </Link>
+                )}
+                {crossModelCounterpart && (
+                  <Link
+                    to={`/organ/${crossModelCounterpart.id}`}
+                    className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-[#F4F7FA] px-3.5 py-2 text-xs font-semibold text-[#253448] hover:border-[#1976D2] hover:text-[#1976D2] transition-colors"
+                  >
+                    <ArrowLeftRight className="h-3.5 w-3.5 text-[#1976D2]" />
+                    <span>
+                      Bandingkan pada {organModel === 'female' ? 'Male Anatomy' : 'Female Anatomy'}
+                    </span>
+                  </Link>
+                )}
+              </div>
 
               <p className="mt-4 text-sm leading-relaxed text-[#253448]">{organ.description}</p>
 
@@ -278,6 +374,8 @@ export function OrganDetailPage() {
               </div>
             )}
 
+            <OrganClinicalMetadataSection organ={organ} />
+
             <div className="medical-card rounded-2xl p-6">
               <h2 className="text-lg font-bold text-[#101C2C]">Arsitektur & Struktur Anatomi</h2>
               <p className="mt-2.5 text-sm leading-relaxed text-[#586A80]">{organ.structure}</p>
@@ -347,6 +445,20 @@ export function OrganDetailPage() {
             </div>
           </div>
         </section>
+
+        {organ.system === 'reproductive' && (
+          <ReproductiveHomologyComparisonCard
+            activeModel={organModel}
+            onSwitchModel={(target) => {
+              setActiveModel(target);
+              if (crossModelCounterpartId) {
+                window.location.assign(`/organ/${crossModelCounterpartId}`);
+              } else {
+                window.location.assign('/sistem/sistem-reproduksi');
+              }
+            }}
+          />
+        )}
 
         {/* ==================== OTHER ORGANS IN SAME SYSTEM ==================== */}
         {relatedOrgans.length > 0 && (

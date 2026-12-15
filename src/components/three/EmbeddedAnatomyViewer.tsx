@@ -19,6 +19,12 @@ interface EmbeddedAnatomyViewerProps {
   verticalOffset?: number;
   autoRotate?: boolean;
   defaultXray?: boolean;
+  skinOpacity?: number;
+  externalClipAxis?: ClipAxis;
+  externalClipPos?: number;
+  externalViewPreset?: CameraViewPreset;
+  externalShowLabels?: boolean;
+  hiddenOrganIds?: Set<string>;
   showXrayToggle?: boolean;
   enableStudioControls?: boolean;
   customLabels?: AnatomyLabel3D[];
@@ -38,6 +44,12 @@ export function EmbeddedAnatomyViewer({
   verticalOffset = -0.05,
   autoRotate = true,
   defaultXray = false,
+  skinOpacity,
+  externalClipAxis,
+  externalClipPos,
+  externalViewPreset,
+  externalShowLabels,
+  hiddenOrganIds,
   showXrayToggle = false,
   enableStudioControls = false,
   customLabels,
@@ -69,6 +81,31 @@ export function EmbeddedAnatomyViewer({
       canvasRef.current?.focusSubstructure(highlightedSubKeywords[0]);
     }
   }, [highlightedSubKeywords]);
+
+  useEffect(() => {
+    if (externalClipAxis !== undefined) {
+      setClipAxis(externalClipAxis);
+    }
+  }, [externalClipAxis]);
+
+  useEffect(() => {
+    if (externalClipPos !== undefined) {
+      setClipPos(externalClipPos);
+    }
+  }, [externalClipPos]);
+
+  useEffect(() => {
+    if (externalViewPreset) {
+      setActivePreset(externalViewPreset === 'reset' ? 'front' : externalViewPreset);
+      canvasRef.current?.setCameraView(externalViewPreset);
+    }
+  }, [externalViewPreset]);
+
+  useEffect(() => {
+    if (externalShowLabels !== undefined) {
+      setShowLabels(externalShowLabels);
+    }
+  }, [externalShowLabels]);
 
   const activeSelectedId =
     selectedOrganId !== undefined && onSelectOrgan
@@ -123,12 +160,14 @@ export function EmbeddedAnatomyViewer({
         verticalOffset={verticalOffset}
         autoRotate={autoRotate && explodePct === 0 && clipAxis === 'none'}
         xrayOuterLayer={xray}
+        skinOpacity={skinOpacity}
         opacityLevel={opacityPct / 100}
         explodeFactor={explodePct / 100}
         clipAxis={clipAxis}
         clipOffset={clipPos / 100}
         showLabels={showLabels}
         customLabels={customLabels}
+        hiddenOrganIds={hiddenOrganIds}
         highlightedSubKeywords={highlightedSubKeywords}
         hiddenSubKeywords={hiddenSubKeywords}
         onSelectSubstructure={onSelectSubstructure}

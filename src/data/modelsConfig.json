@@ -97,15 +97,15 @@
   },
   {
     "id": "reproductive",
-    "label": "Sistem Reproduksi",
-    "englishLabel": "Reproductive System",
+    "label": "Sistem Reproduksi Laki-Laki",
+    "englishLabel": "Male Reproductive System",
     "path": "/models/reproductive-system.glb",
     "expectedFileName": "reproductive-system.glb",
-    "license": "CC BY-SA 2.1 Japan / CC BY 4.0 (NIH HRA)",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-    "source": "BodyParts3D (DBCLS) & NIH HuBMAP Female Reproductive Atlas",
+    "license": "CC BY-SA 2.1 Japan",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en",
+    "source": "BodyParts3D (DBCLS) — Foundational Model of Anatomy",
     "cameraDistance": 5.3,
-    "description": "Anatomi organ reproduksi pria (testis, epididimis, duktus deferens, vesikula seminalis, prostat) serta studio organ reproduksi wanita (uterus, tuba falopi, ovarium)."
+    "description": "Anatomi organ reproduksi laki-laki lengkap: testis kanan & kiri, epididimis kanan & kiri, duktus (vas) deferens, vesikula seminalis kanan & kiri, kelenjar prostat, korpora kavernosa, korpus spongiosum, glans penis, serta arteri dan vena dorsalis."
   },
   {
     "id": "lymphatic",

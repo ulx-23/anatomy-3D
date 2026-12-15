@@ -13,21 +13,29 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { MainLayout } from '../components/layout/MainLayout';
+import { AnatomyModelSelectorCards } from '../components/anatomy/AnatomyModelSelectorCards';
 import { SystemBadge } from '../components/ui/SystemBadge';
 import { SystemIcon } from '../components/ui/SystemIcon';
+import { useAnatomyModel } from '../context/AnatomyModelContext';
 import {
-  ANATOMY_ORGANS,
-  ANATOMY_SYSTEMS,
-  QUIZ_QUESTIONS,
+  FEMALE_ORGANS,
+  MALE_ORGANS,
   getOrgansBySystem,
+  getOrgansForModel,
   getPopularOrgans,
+  getQuizQuestions,
+  getSystemsForModel,
   loadLatestQuizResult,
 } from '../data/anatomyRepository';
 
 export function HomePage() {
   const navigate = useNavigate();
+  const { activeModel } = useAnatomyModel();
   const [quickQuery, setQuickQuery] = useState('');
-  const popularOrgans = getPopularOrgans();
+  const systems = getSystemsForModel(activeModel);
+  const organs = getOrgansForModel(activeModel);
+  const popularOrgans = getPopularOrgans(activeModel);
+  const quizQuestions = getQuizQuestions('all', activeModel);
   const latestQuiz = loadLatestQuizResult();
 
   const handleQuickSearch = (e: FormEvent) => {
@@ -55,9 +63,10 @@ export function HomePage() {
                 Eksplorasi Struktur & Fungsi Tubuh Manusia dalam Visualisasi 3D
               </h1>
               <p className="mt-3 max-w-2xl text-sm sm:text-base leading-relaxed text-slate-300">
-                Pilih salah satu dari {ANATOMY_SYSTEMS.length} sistem anatomi di bawah, cari organ
-                maupun sub-struktur internal secara spesifik, atau masuk ke ruang kerja 3D untuk
-                mengamati tubuh utuh serta studio organ individual beresolusi tinggi.
+                Pilih salah satu dari {systems.length} sistem anatomi{' '}
+                <strong>{activeModel === 'female' ? 'Female Anatomy' : 'Male Anatomy'}</strong> di
+                bawah, cari organ maupun sub-struktur internal secara spesifik, atau masuk ke ruang
+                kerja 3D untuk mengamati tubuh utuh serta studio organ individual beresolusi tinggi.
               </p>
 
               {/* Quick Search Form */}
@@ -100,12 +109,12 @@ export function HomePage() {
                   className="mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#1976D2] px-4 text-xs sm:text-sm font-semibold text-white hover:bg-[#1E88E5] transition-colors"
                 >
                   <Layers className="h-4 w-4 shrink-0" />
-                  <span>Tubuh Utuh ({ANATOMY_ORGANS.length} Struktur 3D)</span>
+                  <span>Tubuh Utuh ({organs.length} Struktur 3D)</span>
                   <ArrowRight className="h-4 w-4 shrink-0" />
                 </Link>
 
                 <div className="mt-3 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-2">
-                  {ANATOMY_SYSTEMS.map((sys) => (
+                  {systems.map((sys) => (
                     <Link
                       key={sys.id}
                       to={`/explorer?system=${sys.id}`}
@@ -124,6 +133,24 @@ export function HomePage() {
           </div>
         </section>
 
+        {/* ==================== MODEL SELECTION CARDS ==================== */}
+        <section>
+          <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#1976D2]">
+                Pemilihan Model Anatomi 3D
+              </span>
+              <h2 className="mt-1 text-xl font-bold text-[#101C2C] sm:text-2xl">
+                Pilih Spesimen Aktif: Male Anatomy atau Female Anatomy
+              </h2>
+            </div>
+          </div>
+          <AnatomyModelSelectorCards
+            maleCount={MALE_ORGANS.length}
+            femaleCount={FEMALE_ORGANS.length}
+          />
+        </section>
+
         {/* ==================== SIX ORGAN SYSTEM CATEGORIES ==================== */}
         <section>
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
@@ -132,7 +159,7 @@ export function HomePage() {
                 Kategori Utama
               </span>
               <h2 className="mt-1 text-xl font-bold text-[#101C2C] sm:text-2xl">
-                {ANATOMY_SYSTEMS.length} Sistem Anatomi Tubuh Manusia
+                {systems.length} Sistem Anatomi Tubuh ({activeModel === 'female' ? 'Female Anatomy' : 'Male Anatomy'})
               </h2>
             </div>
             <Link
@@ -145,8 +172,8 @@ export function HomePage() {
           </div>
 
           <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {ANATOMY_SYSTEMS.map((sys, idx) => {
-              const organs = getOrgansBySystem(sys.id);
+            {systems.map((sys, idx) => {
+              const sysOrgans = getOrgansBySystem(sys.id, activeModel);
               return (
                 <div
                   key={sys.id}
@@ -159,7 +186,7 @@ export function HomePage() {
                       </div>
                       <div className="flex items-center gap-2">
                         <span className="rounded-full border border-slate-200 bg-[#F4F7FA] px-3 py-1 text-xs font-semibold text-[#253448]">
-                          {organs.length} Organ
+                          {sysOrgans.length} Organ
                         </span>
                         <span className="font-['Poppins'] text-xs font-bold text-slate-300">
                           {String(idx + 1).padStart(2, '0')}
@@ -214,7 +241,7 @@ export function HomePage() {
               to="/pencarian"
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1976D2] hover:underline"
             >
-              <span>Jelajahi Semua {ANATOMY_ORGANS.length} Organ</span>
+              <span>Jelajahi Semua {organs.length} Organ</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
@@ -284,21 +311,21 @@ export function HomePage() {
                 Uji Pemahaman Anda dengan Kuis Anatomi Interaktif
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-[#586A80]">
-                Tersedia {QUIZ_QUESTIONS.length} soal pilihan ganda terkurasi yang mencakup seluruh{' '}
-                {ANATOMY_SYSTEMS.length} sistem anatomi manusia, lengkap dengan penilaian otomatis
+                Tersedia {quizQuestions.length} soal pilihan ganda terkurasi yang mencakup seluruh{' '}
+                {systems.length} sistem anatomi manusia, lengkap dengan penilaian otomatis
                 dan pembahasan ilmiah pada akhir sesi.
               </p>
 
               <div className="mt-4 grid grid-cols-3 gap-2.5">
                 <div className="rounded-xl bg-[#F4F7FA] px-3 py-2.5">
                   <p className="font-['Poppins'] text-base font-bold text-[#101C2C]">
-                    {QUIZ_QUESTIONS.length} Soal
+                    {quizQuestions.length} Soal
                   </p>
                   <p className="text-[11px] text-[#586A80]">Pilihan Ganda</p>
                 </div>
                 <div className="rounded-xl bg-[#F4F7FA] px-3 py-2.5">
                   <p className="font-['Poppins'] text-base font-bold text-[#101C2C]">
-                    {ANATOMY_SYSTEMS.length} Sistem
+                    {systems.length} Sistem
                   </p>
                   <p className="text-[11px] text-[#586A80]">Filter Kategori</p>
                 </div>

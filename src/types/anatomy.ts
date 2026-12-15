@@ -1,3 +1,7 @@
+export type AnatomyModelId = 'male' | 'female';
+
+export type ModelCategory = 'Male' | 'Female' | 'Shared Anatomy';
+
 export type SystemId =
   | 'skeletal'
   | 'muscular'
@@ -7,8 +11,10 @@ export type SystemId =
   | 'nervous'
   | 'urinary'
   | 'reproductive'
+  | 'mammary'
   | 'lymphatic'
   | 'endocrine'
+  | 'integumentary'
   | 'sensory';
 
 export type ExplorerModeId = 'full-body' | SystemId;
@@ -43,8 +49,38 @@ export type AnatomyViewModeId =
   | 'nervous-system'
   | 'muscular-system'
   | 'skeletal-system'
+  | 'reproductive-system'
+  | 'mammary-system'
+  | 'integumentary-system'
   | 'internal-anatomy'
   | 'comparative';
+
+export type MammaryExplorationModeId =
+  | 'external'
+  | 'cross-section'
+  | 'glandular'
+  | 'lactiferous-ducts'
+  | 'adipose'
+  | 'pectoral-relation';
+
+export type ReproductiveExplorationModeId =
+  | 'complete'
+  | 'internal-tract'
+  | 'uterine-layers'
+  | 'external-vulva'
+  | 'clitoris-glands-deep'
+  | 'support-pelvic-floor'
+  | 'male-complete'
+  | 'male-gonad-ducts'
+  | 'male-accessory-glands'
+  | 'male-erectile-vascular';
+
+export type AuditCompletenessStatus =
+  | 'Complete'
+  | 'Incomplete'
+  | 'Missing Mesh'
+  | 'Missing Metadata'
+  | 'Requires Verification';
 
 export type ClipAxis = 'none' | 'x' | 'y' | 'z';
 
@@ -120,8 +156,67 @@ export interface AnatomyReferenceDiagram {
   coordinateFrame: string;
 }
 
+export interface MuscleAnatomicalDetails {
+  origin: string;
+  insertion: string;
+  innervation: string;
+  action: string;
+  medicalNote: string;
+}
+
+export interface EndocrineHormoneInfo {
+  hormone: string;
+  chemicalClass?: string;
+  targetTissue: string;
+  physiologicalEffect: string;
+}
+
+export interface FemaleReproductivePhysiologyInfo {
+  category:
+    | 'internal-reproductive'
+    | 'external-vulva'
+    | 'reproductive-support'
+    | 'mammary-lactation';
+  physiologicalFunction: string;
+  hormonalCycleRole?: string;
+  pelvicOrThoracicRelation: string;
+  lymphaticDrainage?: string;
+}
+
+export interface AnatomicalMetadata {
+  tissueComposition?: string;
+  vascularSupply?: string;
+  innervation?: string;
+  medicalEducationInfo?: string;
+  muscleDetails?: MuscleAnatomicalDetails;
+  hormones?: EndocrineHormoneInfo[];
+  reproductivePhysiology?: FemaleReproductivePhysiologyInfo;
+}
+
+export interface MeshReferenceInfo {
+  glbPath: string;
+  detailGlbPath?: string;
+  meshNodeNames: string[];
+  verifiedMeshCount?: number;
+  verifiedVertexCount?: number;
+}
+
 export interface AnatomyOrgan {
   id: string;
+  // Canonical Section 13 fields (auto-normalized for both Male & Female datasets)
+  model_type?: ModelCategory;
+  system_id?: SystemId;
+  structure_name?: string;
+  latin_name?: string;
+  anatomical_side?: Laterality;
+  parent_structure_id?: string;
+  anatomical_position?: string;
+  mesh_reference?: MeshReferenceInfo;
+  visibility?: boolean;
+  is_bilateral?: boolean;
+  anatomical_metadata?: AnatomicalMetadata;
+
+  // Existing platform fields (preserved for 100% Male Anatomy compatibility)
   name: string;
   latinName?: string;
   englishName: string;
@@ -171,7 +266,9 @@ export type SystemIconName =
   | 'Users'
   | 'ShieldPlus'
   | 'Sparkles'
-  | 'Eye';
+  | 'Eye'
+  | 'Flower2'
+  | 'Fingerprint';
 
 export interface AnatomySystem {
   id: SystemId;

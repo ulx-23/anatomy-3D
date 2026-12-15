@@ -9,9 +9,10 @@ import {
   useState,
 } from 'react';
 import { Canvas, useFrame, useLoader, useThree } from '@react-three/fiber';
-import { Html, OrbitControls, useProgress } from '@react-three/drei';
+import { ContactShadows, Html, OrbitControls, useProgress } from '@react-three/drei';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 import { Loader2 } from 'lucide-react';
@@ -25,6 +26,10 @@ import type {
   SystemId,
 } from '../../types/anatomy';
 import { ModelErrorBoundary } from './ModelErrorBoundary';
+import {
+  createCalibratedPhysicalMaterial,
+  ensureSeamlessAnatomicalUVs,
+} from './anatomicalMaterials';
 
 export interface PickedMeshMetadata {
   nodeName: string;
@@ -53,6 +58,7 @@ export interface AnatomyCanvasProps {
   lateralityFilter?: LateralityFilter;
   isolatedOrganId?: string | null;
   xrayOuterLayer?: boolean;
+  skinOpacity?: number;
   opacityLevel?: number;
   explodeFactor?: number;
   clipAxis?: ClipAxis;
@@ -79,6 +85,28 @@ const OUTER_SHELL_ORGANS = new Set<string>([
   'otot-punggung',
   'otot-bahu-lengan',
   'otot-pinggul-paha',
+  // Female outer shell structures
+  'f-kulit-tubuh-perempuan',
+  'f-tengkorak',
+  'f-tulang-rusuk',
+  'f-sternum',
+  'f-gelang-bahu',
+  'f-otot-wajah-kepala-kanan',
+  'f-otot-wajah-kepala-kiri',
+  'f-otot-leher-kanan',
+  'f-otot-leher-kiri',
+  'f-otot-pektoralis-serratus-kanan',
+  'f-otot-pektoralis-serratus-kiri',
+  'f-otot-abdomen-kanan',
+  'f-otot-abdomen-kiri',
+  'f-otot-trapezius-latissimus-kanan',
+  'f-otot-trapezius-latissimus-kiri',
+  'f-otot-deltoid-lengan-atas-kanan',
+  'f-otot-deltoid-lengan-atas-kiri',
+  'f-otot-gluteal-iliopsoas-kanan',
+  'f-otot-gluteal-iliopsoas-kiri',
+  'f-otot-paha-kanan',
+  'f-otot-paha-kiri',
 ]);
 
 interface StoredMaterialBase {
@@ -121,46 +149,6 @@ interface ComputedPin3D {
   meshKeyword?: string;
 }
 
-function calibrateBiologicalTissueMaterial(
-  mat: THREE.MeshStandardMaterial,
-  organ: AnatomyOrgan | undefined,
-  rawSubKey: string | null
-) {
-  if (rawSubKey === 'cornea') {
-    mat.roughness = 0.1;
-    mat.metalness = 0.02;
-    mat.opacity = Math.min(mat.opacity, 0.36);
-    mat.transparent = true;
-    return;
-  }
-  if (rawSubKey === 'kidney-capsule') {
-    mat.roughness = 0.32;
-    mat.metalness = 0.03;
-    return;
-  }
-  const sys = organ?.system;
-  if (sys === 'skeletal') {
-    mat.roughness = 0.6;
-    mat.metalness = 0.03;
-  } else if (sys === 'muscular') {
-    mat.roughness = 0.46;
-    mat.metalness = 0.04;
-  } else if (
-    sys === 'circulatory' ||
-    sys === 'digestive' ||
-    sys === 'urinary' ||
-    sys === 'reproductive' ||
-    sys === 'lymphatic' ||
-    sys === 'endocrine'
-  ) {
-    mat.roughness = 0.35;
-    mat.metalness = 0.05;
-  } else if (sys === 'nervous' || sys === 'respiratory' || sys === 'sensory') {
-    mat.roughness = 0.41;
-    mat.metalness = 0.04;
-  }
-}
-
 function LoadingOverlay() {
   const { active, progress } = useProgress();
   if (!active) return null;
@@ -195,6 +183,7 @@ interface SceneContentProps {
   lateralityFilter: LateralityFilter;
   isolatedOrganId: string | null;
   xrayOuterLayer: boolean;
+  skinOpacity?: number;
   opacityLevel: number;
   explodeFactor: number;
   clipAxis: ClipAxis;
@@ -211,6 +200,8 @@ interface SceneContentProps {
   onSceneOrgansDetected?: (organIds: string[]) => void;
   controlsRef: React.RefObject<OrbitControlsImpl | null>;
   cameraGoalRef: React.MutableRefObject<CameraGoal>;
+  calibratedDistanceRef: React.MutableRefObject<number>;
+  calibratedCenterRef: React.MutableRefObject<THREE.Vector3>;
   organBoxesRef: React.MutableRefObject<Map<string, THREE.Box3>>;
   meshEntriesRef: React.MutableRefObject<MeshEntry[]>;
 }
@@ -225,6 +216,7 @@ function SceneContent({
   lateralityFilter,
   isolatedOrganId,
   xrayOuterLayer,
+  skinOpacity,
   opacityLevel,
   explodeFactor,
   clipAxis,
@@ -241,10 +233,14 @@ function SceneContent({
   onSceneOrgansDetected,
   controlsRef,
   cameraGoalRef,
+  calibratedDistanceRef,
+  calibratedCenterRef,
   organBoxesRef,
   meshEntriesRef,
 }: SceneContentProps) {
-  const gltf = useLoader(GLTFLoader, modelPath);
+  const gltf = useLoader(GLTFLoader, modelPath, (loader) => {
+    loader.setMeshoptDecoder(MeshoptDecoder);
+  });
   const { camera, gl, scene, events } = useThree();
   const [hoveredOrganId, setHoveredOrganId] = useState<string | null>(null);
 
@@ -260,7 +256,7 @@ function SceneContent({
     const roomEnv = new RoomEnvironment();
     const envRT = pmrem.fromScene(roomEnv, 0.04);
     scene.environment = envRT.texture;
-    (scene as THREE.Scene & { environmentIntensity?: number }).environmentIntensity = 0.4;
+    (scene as THREE.Scene & { environmentIntensity?: number }).environmentIntensity = 0.28;
 
     return () => {
       scene.environment = null;
@@ -310,20 +306,12 @@ function SceneContent({
       const organId =
         organ?.id || (candidateName.includes('__') ? candidateName.split('__')[0] : null);
 
+      ensureSeamlessAnatomicalUVs(mesh.geometry);
       const origMat = Array.isArray(mesh.material) ? mesh.material[0] : mesh.material;
-      let stdMat: THREE.MeshStandardMaterial;
-      if (origMat && (origMat as THREE.MeshStandardMaterial).isMeshStandardMaterial) {
-        stdMat = (origMat as THREE.MeshStandardMaterial).clone();
-      } else {
-        stdMat = new THREE.MeshStandardMaterial({
-          color: '#D6CFC7',
-          roughness: 0.48,
-          metalness: 0.05,
-        });
-      }
-      stdMat.side = THREE.DoubleSide;
-      calibrateBiologicalTissueMaterial(stdMat, organ, rawSubKey);
+      const stdMat = createCalibratedPhysicalMaterial(origMat, organ, rawSubKey);
       mesh.material = stdMat;
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
 
       mesh.userData.organId = organId;
       mesh.userData.nodeName = candidateName;
@@ -433,9 +421,6 @@ function SceneContent({
     onSceneOrgansDetected?.(detectedOrgans);
   }, [detectedOrgans, onSceneOrgansDetected]);
 
-  const calibratedDistanceRef = useRef<number>(cameraDistance);
-  const calibratedCenterRef = useRef<THREE.Vector3>(new THREE.Vector3(0, verticalOffset, 0));
-
   useEffect(() => {
     camera.up.set(0, 1, 0);
     let dist = cameraDistance;
@@ -446,22 +431,36 @@ function SceneContent({
       const ctr = sceneBox.getCenter(new THREE.Vector3());
       const halfFovRad = (40 * Math.PI) / 360;
       const neededForHeight = (sz.y * 0.5) / Math.tan(halfFovRad);
-      const neededForWidth = (Math.max(sz.x, sz.z) * 0.55) / Math.tan(halfFovRad);
-      dist = Math.max(cameraDistance, Math.max(neededForHeight, neededForWidth) * 1.32);
-      target.set(ctr.x, ctr.y + verticalOffset * 0.5, ctr.z);
+      const neededForWidth = (Math.max(sz.x, sz.z) * 0.52) / Math.tan(halfFovRad);
+      const maxSpan = Math.max(sz.x, sz.y, sz.z);
+      const fitDist = Math.max(neededForHeight, neededForWidth) * 1.30;
+      dist = maxSpan < 2.2 ? Math.max(0.85, fitDist) : Math.max(cameraDistance * 0.85, fitDist);
+      const scaledVOffset = verticalOffset * 0.5 * Math.min(1, maxSpan / 3.0);
+      target.set(ctr.x, ctr.y + scaledVOffset, ctr.z);
     }
 
     calibratedDistanceRef.current = dist;
     calibratedCenterRef.current.copy(target);
 
+    const elev = 0.08 * Math.min(1, dist / 4.5);
     cameraGoalRef.current = {
-      position: new THREE.Vector3(target.x, target.y + 0.08, target.z + dist),
+      position: new THREE.Vector3(target.x, target.y + elev, target.z + dist),
       target,
       active: true,
     };
     setHoveredOrganId(null);
     onHoverChange(null);
-  }, [modelPath, cameraDistance, verticalOffset, sceneBox, camera, cameraGoalRef, onHoverChange]);
+  }, [
+    modelPath,
+    cameraDistance,
+    verticalOffset,
+    sceneBox,
+    camera,
+    cameraGoalRef,
+    calibratedDistanceRef,
+    calibratedCenterRef,
+    onHoverChange,
+  ]);
 
   // Apply Exploded Anatomy radial displacement smoothly & update matrices for accurate Raycaster picking
   useEffect(() => {
@@ -525,8 +524,20 @@ function SceneContent({
           (kw) => (rawSubKey && rawSubKey.includes(kw)) || nodeName.includes(kw)
         );
       const isIsolatedOut = isolatedOrganId !== null && organId !== isolatedOrganId;
+      const isFemaleSkinEnvelope =
+        organId === 'f-kulit-tubuh-perempuan' &&
+        !(rawSubKey && rawSubKey.includes('nail')) &&
+        detectedOrgans.length > 1;
+      const effectiveSkinOpacity =
+        isFemaleSkinEnvelope && skinOpacity !== undefined ? skinOpacity : undefined;
+
       const visible =
-        !isSystemOff && !isHidden && !isSideFilteredOut && !isHiddenSub && !isIsolatedOut;
+        !isSystemOff &&
+        !isHidden &&
+        !isSideFilteredOut &&
+        !isHiddenSub &&
+        !isIsolatedOut &&
+        !(effectiveSkinOpacity !== undefined && effectiveSkinOpacity <= 0.01);
 
       mesh.visible = visible;
       if (!visible) continue;
@@ -551,9 +562,32 @@ function SceneContent({
 
       const globalFade = opacityLevel < 0.99;
 
-      if (!isOuterGhost && organ) {
+      // Allow raycasting right through semi-transparent female skin envelope in multi-system full-body view
+      const skinBlocksPicking =
+        !isFemaleSkinEnvelope ||
+        detectedOrgans.length <= 2 ||
+        (effectiveSkinOpacity !== undefined ? effectiveSkinOpacity >= 0.78 : base.opacity >= 0.78);
+
+      if (!isOuterGhost && skinBlocksPicking && organ) {
         nextPickables.push(mesh);
       }
+
+      if (effectiveSkinOpacity !== undefined && !isSelected && !isSubMatched) {
+        const finalSkinOp = isOuterGhost ? Math.min(0.14, effectiveSkinOpacity) : effectiveSkinOpacity;
+        mesh.castShadow = finalSkinOp > 0.72;
+        mesh.receiveShadow = finalSkinOp > 0.45;
+        material.color.copy(base.color);
+        material.emissive.copy(base.emissive);
+        material.emissiveIntensity = 0;
+        material.opacity = finalSkinOp;
+        material.transparent = finalSkinOp < 0.99;
+        material.depthWrite = finalSkinOp > 0.75;
+        material.needsUpdate = true;
+        continue;
+      }
+
+      mesh.castShadow = !isOuterGhost && opacityLevel > 0.45;
+      mesh.receiveShadow = !isOuterGhost;
 
       if (isSubMatched) {
         material.color.copy(base.color).lerp(new THREE.Color('#E0F2FE'), 0.3);
@@ -623,6 +657,7 @@ function SceneContent({
     lateralityFilter,
     isolatedOrganId,
     xrayOuterLayer,
+    skinOpacity,
     opacityLevel,
     activeClipPlane,
     highlightedSubKeywords,
@@ -638,6 +673,10 @@ function SceneContent({
       const modelCenter = sceneBox.isEmpty()
         ? new THREE.Vector3()
         : sceneBox.getCenter(new THREE.Vector3());
+      const sceneSize = sceneBox.isEmpty()
+        ? new THREE.Vector3(2, 2, 2)
+        : sceneBox.getSize(new THREE.Vector3());
+      const pinScale = Math.min(1, Math.max(0.14, (sceneSize.length() * 0.5) / 1.8));
       const pins: ComputedPin3D[] = [];
 
       customLabels.forEach((lbl, idx) => {
@@ -667,13 +706,13 @@ function SceneContent({
 
         // Gently push pin outward toward organ surface so labels don't pile up on the midline
         const outward = pos.clone().sub(modelCenter);
-        if (outward.lengthSq() > 0.001) {
+        if (outward.lengthSq() > 0.0001) {
           outward.normalize();
-          pos.addScaledVector(outward, 0.22);
+          pos.addScaledVector(outward, 0.22 * pinScale);
         }
-        // Subtle alternating X spread if pin sits near X=0 midline
-        if (Math.abs(pos.x) < 0.28) {
-          pos.x += (idx % 2 === 0 ? 1 : -1) * 0.34;
+        // Subtle alternating X spread if pin sits near midline
+        if (Math.abs(pos.x - modelCenter.x) < 0.28 * pinScale) {
+          pos.x += (idx % 2 === 0 ? 1 : -1) * 0.34 * pinScale;
         }
 
         const org = chosenMesh.organ;
@@ -761,6 +800,7 @@ function SceneContent({
       const hits = raycaster.intersectObjects(pickableMeshesRef.current, false);
       const clipPlane = activeClipPlaneRef.current;
 
+      let sheerFallback: MeshEntry | null = null;
       for (const hit of hits) {
         // Skip geometry sliced away by the active cross-section plane so internal structures can be clicked!
         if (clipPlane && clipPlane.distanceToPoint(hit.point) < -0.0005) {
@@ -768,10 +808,16 @@ function SceneContent({
         }
         const entry = meshEntryByUuidRef.current.get(hit.object.uuid);
         if (entry && entry.organ) {
+          // Allow clicking through ultra-sheer serous membranes (e.g. perimetrium, broad ligament veil) onto solid organs beneath,
+          // while still selecting the membrane itself if nothing solid lies behind it!
+          if (entry.base.opacity < 0.35) {
+            if (!sheerFallback) sheerFallback = entry;
+            continue;
+          }
           return entry;
         }
       }
-      return null;
+      return sheerFallback;
     },
     [camera, gl]
   );
@@ -942,7 +988,7 @@ function SceneContent({
         rotateSpeed={0.85}
         zoomSpeed={0.95}
         panSpeed={0.75}
-        minDistance={0.65}
+        minDistance={0.16}
         maxDistance={12.5}
         touches={{
           ONE: THREE.TOUCH.ROTATE,
@@ -955,14 +1001,41 @@ function SceneContent({
         }}
       />
 
-      {/* Medical Atlas Studio Multi-Directional Soft Lighting */}
-      <hemisphereLight args={['#F8FAFC', '#1E293B', 0.78]} />
-      <ambientLight intensity={0.38} />
-      <directionalLight position={[4.5, 6.5, 6]} intensity={1.25} color="#FFFDF9" />
-      <directionalLight position={[-5, 3, -4]} intensity={0.65} color="#BAE6FD" />
-      <directionalLight position={[0, -4.5, 3]} intensity={0.32} color="#E2E8F0" />
+      {/* Professional Medical 3D Studio 3-Point Soft Shadow Lighting */}
+      <hemisphereLight args={['#FFF8F0', '#182436', 0.48]} />
+      <ambientLight intensity={0.18} color="#F8FAFC" />
+      <directionalLight
+        castShadow
+        position={[3.8, 5.4, 5.2]}
+        intensity={1.52}
+        color="#FFF9F2"
+        shadow-mapSize-width={2048}
+        shadow-mapSize-height={2048}
+        shadow-camera-near={0.5}
+        shadow-camera-far={18}
+        shadow-camera-left={-2.4}
+        shadow-camera-right={2.4}
+        shadow-camera-top={2.4}
+        shadow-camera-bottom={-2.4}
+        shadow-bias={-0.00035}
+        shadow-normalBias={0.012}
+      />
+      <directionalLight position={[-4.8, 2.2, 3.4]} intensity={0.56} color="#D8EAFE" />
+      <directionalLight position={[0.6, 3.8, -5.4]} intensity={0.66} color="#E2E8F0" />
+      <directionalLight position={[0, -4.6, 2.4]} intensity={0.26} color="#CBD5E1" />
 
       <primitive object={clonedScene} />
+
+      <ContactShadows
+        position={[0, sceneBox.isEmpty() ? -1.82 : sceneBox.min.y - 0.025, 0]}
+        opacity={0.44}
+        scale={4.2}
+        blur={2.4}
+        far={2.5}
+        resolution={256}
+        frames={1}
+        color="#040A12"
+      />
 
       {/* 3D Spatial Anatomy Callout Pins */}
       {computedPins.map((pin) => {
@@ -1025,6 +1098,7 @@ export const AnatomyCanvas = forwardRef<AnatomyCanvasHandle, AnatomyCanvasProps>
       lateralityFilter = 'all',
       isolatedOrganId = null,
       xrayOuterLayer = false,
+      skinOpacity,
       opacityLevel = 1,
       explodeFactor = 0,
       clipAxis = 'none',
@@ -1052,6 +1126,8 @@ export const AnatomyCanvas = forwardRef<AnatomyCanvasHandle, AnatomyCanvasProps>
     const controlsRef = useRef<OrbitControlsImpl | null>(null);
     const organBoxesRef = useRef<Map<string, THREE.Box3>>(new Map());
     const meshEntriesRef = useRef<MeshEntry[]>([]);
+    const calibratedDistanceRef = useRef<number>(cameraDistance);
+    const calibratedCenterRef = useRef<THREE.Vector3>(new THREE.Vector3(0, verticalOffset, 0));
     const cameraGoalRef = useRef<CameraGoal>({
       position: new THREE.Vector3(0, verticalOffset + 0.1, cameraDistance),
       target: new THREE.Vector3(0, verticalOffset, 0),
@@ -1073,8 +1149,8 @@ export const AnatomyCanvas = forwardRef<AnatomyCanvasHandle, AnatomyCanvasProps>
             controls.object.up.set(0, 1, 0);
           }
 
-          let target = new THREE.Vector3(0, verticalOffset, 0);
-          let dist = cameraDistance;
+          let target = calibratedCenterRef.current.clone();
+          let dist = calibratedDistanceRef.current || cameraDistance;
 
           if (preset !== 'reset' && isolatedOrganId) {
             const isoBox = organBoxesRef.current.get(isolatedOrganId);
@@ -1082,27 +1158,45 @@ export const AnatomyCanvas = forwardRef<AnatomyCanvasHandle, AnatomyCanvasProps>
               target = isoBox.getCenter(new THREE.Vector3());
               const sz = isoBox.getSize(new THREE.Vector3());
               const maxDim = Math.max(sz.x, sz.y, sz.z);
-              dist = Math.min(cameraDistance, Math.max(1.85, maxDim * 2.55));
+              dist = Math.min(dist, Math.max(0.28, maxDim * 2.45));
+            }
+          } else if (activeHidden.size > 0) {
+            // Frame currently visible organs snugly when a guided learning mode hides other organs!
+            const visBox = new THREE.Box3();
+            for (const [oid, box] of organBoxesRef.current.entries()) {
+              if (!activeHidden.has(oid) && !box.isEmpty()) {
+                visBox.union(box);
+              }
+            }
+            if (!visBox.isEmpty()) {
+              target = visBox.getCenter(new THREE.Vector3());
+              const sz = visBox.getSize(new THREE.Vector3());
+              const halfFovRad = (40 * Math.PI) / 360;
+              const needH = (sz.y * 0.5) / Math.tan(halfFovRad);
+              const needW = (Math.max(sz.x, sz.z) * 0.54) / Math.tan(halfFovRad);
+              const maxSpan = Math.max(sz.x, sz.y, sz.z);
+              dist = Math.max(0.32, Math.max(needH, needW, maxSpan * 1.15) * 1.32);
             }
           }
 
+          const elev = 0.08 * Math.min(1, dist / 4.5);
           let pos: THREE.Vector3;
           if (preset === 'front') {
-            pos = new THREE.Vector3(target.x, target.y + 0.08, target.z + dist);
+            pos = new THREE.Vector3(target.x, target.y + elev, target.z + dist);
           } else if (preset === 'back') {
-            pos = new THREE.Vector3(target.x, target.y + 0.08, target.z - dist);
+            pos = new THREE.Vector3(target.x, target.y + elev, target.z - dist);
           } else if (preset === 'left') {
-            pos = new THREE.Vector3(target.x - dist, target.y + 0.08, target.z);
+            pos = new THREE.Vector3(target.x - dist, target.y + elev, target.z);
           } else if (preset === 'right') {
-            pos = new THREE.Vector3(target.x + dist, target.y + 0.08, target.z);
+            pos = new THREE.Vector3(target.x + dist, target.y + elev, target.z);
           } else if (preset === 'top') {
             // Slight Z epsilon avoids OrbitControls polar singularity at straight-down angle
-            pos = new THREE.Vector3(target.x, target.y + dist, target.z + 0.015);
+            pos = new THREE.Vector3(target.x, target.y + dist, target.z + 0.015 * Math.min(1, dist));
           } else if (preset === 'bottom') {
-            pos = new THREE.Vector3(target.x, target.y - dist, target.z + 0.015);
+            pos = new THREE.Vector3(target.x, target.y - dist, target.z + 0.015 * Math.min(1, dist));
           } else {
-            target = new THREE.Vector3(0, verticalOffset, 0);
-            pos = new THREE.Vector3(0, verticalOffset + 0.1, cameraDistance);
+            target = calibratedCenterRef.current.clone();
+            pos = new THREE.Vector3(target.x, target.y + elev, target.z + dist);
           }
 
           cameraGoalRef.current = { position: pos, target, active: true };
@@ -1119,7 +1213,7 @@ export const AnatomyCanvas = forwardRef<AnatomyCanvasHandle, AnatomyCanvasProps>
 
           const offset = basePos.sub(baseTarget);
           if (offset.lengthSq() < 0.0001) offset.set(0, 0.1, cameraDistance);
-          const nextLen = Math.max(0.7, offset.length() * 0.78);
+          const nextLen = Math.max(0.18, offset.length() * 0.76);
           offset.setLength(nextLen);
 
           cameraGoalRef.current = {
@@ -1157,7 +1251,8 @@ export const AnatomyCanvas = forwardRef<AnatomyCanvasHandle, AnatomyCanvasProps>
           const center = box.getCenter(new THREE.Vector3());
           const size = box.getSize(new THREE.Vector3());
           const maxDim = Math.max(size.x, size.y, size.z);
-          const desiredDist = Math.min(cameraDistance, Math.max(1.8, maxDim * 2.5));
+          const maxCap = calibratedDistanceRef.current || cameraDistance;
+          const desiredDist = Math.min(maxCap, Math.max(0.26, maxDim * 2.35));
 
           const cam = controls.object;
           const dir = cam.position.clone().sub(controls.target);
@@ -1187,7 +1282,8 @@ export const AnatomyCanvas = forwardRef<AnatomyCanvasHandle, AnatomyCanvasProps>
           const center = subBox.getCenter(new THREE.Vector3());
           const size = subBox.getSize(new THREE.Vector3());
           const maxDim = Math.max(size.x, size.y, size.z);
-          const desiredDist = Math.min(cameraDistance, Math.max(1.65, maxDim * 2.9));
+          const maxCap = calibratedDistanceRef.current || cameraDistance;
+          const desiredDist = Math.min(maxCap, Math.max(0.22, maxDim * 2.65));
 
           const cam = controls.object;
           const dir = cam.position.clone().sub(controls.target);
@@ -1201,7 +1297,7 @@ export const AnatomyCanvas = forwardRef<AnatomyCanvasHandle, AnatomyCanvasProps>
           };
         },
       }),
-      [cameraDistance, verticalOffset, isolatedOrganId]
+      [cameraDistance, isolatedOrganId, activeHidden]
     );
 
     return (
@@ -1263,11 +1359,17 @@ export const AnatomyCanvas = forwardRef<AnatomyCanvasHandle, AnatomyCanvasProps>
         >
           <LoadingOverlay />
           <Canvas
+            shadows
             dpr={[1, 2]}
+            gl={{
+              antialias: true,
+              toneMapping: THREE.ACESFilmicToneMapping,
+              toneMappingExposure: 0.98,
+            }}
             camera={{
               position: [0, verticalOffset + 0.1, cameraDistance],
               fov: 40,
-              near: 0.05,
+              near: 0.015,
               far: 60,
             }}
           >
@@ -1282,6 +1384,7 @@ export const AnatomyCanvas = forwardRef<AnatomyCanvasHandle, AnatomyCanvasProps>
                 lateralityFilter={lateralityFilter}
                 isolatedOrganId={isolatedOrganId}
                 xrayOuterLayer={xrayOuterLayer}
+                skinOpacity={skinOpacity}
                 opacityLevel={opacityLevel}
                 explodeFactor={explodeFactor}
                 clipAxis={clipAxis}
@@ -1298,6 +1401,8 @@ export const AnatomyCanvas = forwardRef<AnatomyCanvasHandle, AnatomyCanvasProps>
                 onSceneOrgansDetected={onSceneOrgansDetected}
                 controlsRef={controlsRef}
                 cameraGoalRef={cameraGoalRef}
+                calibratedDistanceRef={calibratedDistanceRef}
+                calibratedCenterRef={calibratedCenterRef}
                 organBoxesRef={organBoxesRef}
                 meshEntriesRef={meshEntriesRef}
               />

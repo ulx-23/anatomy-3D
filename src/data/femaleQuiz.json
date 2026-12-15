@@ -1,0 +1,370 @@
+[
+  {
+    "id": "fq-skeletal-1",
+    "number": 1,
+    "system": "skeletal",
+    "systemName": "Sistem Rangka",
+    "question": "Karakteristik anatomis utama yang membedakan panggul perempuan (pelvis ginekoid) dari panggul laki-laki (pelvis android) adalah...",
+    "options": [
+      "Sudut subpubik sempit (<70°) dan pintu atas panggul berbentuk hati sempit",
+      "Sudut subpubik lebar (>80°–90°), pintu atas panggul bundar-oval luas, serta sakrum lebih pendek dan lebar",
+      "Spina iskiadika menonjol tajam ke tengah rongga panggul",
+      "Asetabulum menghadap lurus ke posterior dengan tulang ilium lebih tinggi dan curam"
+    ],
+    "correctIndex": 1,
+    "explanation": "Pelvis perempuan bertipe ginekoid memiliki lengkung arkus pubis (sudut subpubik) lebar >80°–90°, sayap ilium lebih terbuka, sakrum lebih pendek-lebar, dan pintu atas panggul oval luas sebagai adaptasi anatomis untuk menampung organ reproduksi dan jalan lahir.",
+    "relatedOrganId": "f-panggul-perempuan"
+  },
+  {
+    "id": "fq-skeletal-2",
+    "number": 2,
+    "system": "skeletal",
+    "systemName": "Sistem Rangka",
+    "question": "Mengapa sudut Q (Q-angle) antara tulang femur dan patela pada tungkai perempuan dewasa umumnya lebih besar dibanding laki-laki?",
+    "options": [
+      "Karena jumlah tulang tarsal kaki perempuan lebih banyak",
+      "Karena tibia dan fibula menyatu di bagian proksimal",
+      "Karena lebar jarak antar-asetabulum panggul ginekoid perempuan relatif lebih besar terhadap panjang femur",
+      "Karena tidak adanya tulang patela pada sendi lutut"
+    ],
+    "correctIndex": 2,
+    "explanation": "Panggul ginekoid perempuan yang lebih lebar menempatkan kedua sendi panggul (asetabulum) lebih lateral, sehingga batang tulang femur turun lebih miring (oblik) ke arah medial menuju sendi lutut dan menghasilkan sudut Q rata-rata ~15°–18°.",
+    "relatedOrganId": "f-tulang-tungkai-atas-kanan"
+  },
+  {
+    "id": "fq-muscular-1",
+    "number": 3,
+    "system": "muscular",
+    "systemName": "Sistem Otot",
+    "question": "Otot dinding dada manakah yang terletak tepat di bawah ruang retromamaria (Retromammary Space) dan menjadi landasan bagi ~2/3 bagian medial payudara perempuan?",
+    "options": [
+      "Musculus Latissimus Dorsi",
+      "Musculus Pectoralis Major",
+      "Musculus Rectus Abdominis",
+      "Musculus Trapezius"
+    ],
+    "correctIndex": 1,
+    "explanation": "Dua pertiga bagian medial dasar kelenjar payudara perempuan bertumpu langsung di atas fasia pektoralis yang membungkus M. pektoralis mayor (sedangkan sepertiga inferolateralnya berada di atas M. serratus anterior), dipisahkan oleh jaringan ikat longgar ruang retromamaria.",
+    "relatedOrganId": "f-otot-dada-kanan"
+  },
+  {
+    "id": "fq-muscular-2",
+    "number": 4,
+    "system": "muscular",
+    "systemName": "Sistem Otot",
+    "question": "Pasangan otot utama pembentuk diafragma pelvis (otot dasar panggul perempuan) yang menyangga kandung kemih, uterus, vagina, dan rektum adalah...",
+    "options": [
+      "M. Levator Ani dan M. Coccygeus",
+      "M. Sartorius dan M. Gracilis",
+      "M. Gastrocnemius dan M. Soleus",
+      "M. Biceps Brachii dan M. Brachialis"
+    ],
+    "correctIndex": 0,
+    "explanation": "Diafragma pelvis dibentuk secara bilateral oleh M. levator ani (puborektalis, pubokoksigeus, iliokoksigeus) dan M. koksigeus yang membentuk ayunan otot aktif di pintu bawah panggul perempuan serta ditembus oleh uretra, vagina, dan kanalis analis.",
+    "relatedOrganId": "f-otot-dasar-panggul"
+  },
+  {
+    "id": "fq-reproductive-1",
+    "number": 5,
+    "system": "reproductive",
+    "systemName": "Sistem Reproduksi Perempuan",
+    "question": "Lapisan terdalam dinding uterus (rahim) yang kaya kelenjar mukosa, menebal setiap siklus menstruasi untuk tempat implantasi embrio, dan meluruh saat haid adalah...",
+    "options": [
+      "Perimetrium",
+      "Myometrium",
+      "Endometrium",
+      "Parametrium"
+    ],
+    "correctIndex": 2,
+    "explanation": "Dinding uterus tersusun atas tiga lapisan dari dalam ke luar: Endometrium (lapisan mukosa dalam yang responsif terhadap estrogen & progesteron), Myometrium (lapisan otot polos tebal untuk kontraksi persalinan), dan Perimetrium (lapisan serosa peritoneum luar).",
+    "relatedOrganId": "f-uterus"
+  },
+  {
+    "id": "fq-reproductive-2",
+    "number": 6,
+    "system": "reproductive",
+    "systemName": "Sistem Reproduksi Perempuan",
+    "question": "Pada segmen manakah dari Tuba Fallopi (tuba uterina) proses pembuahan (fertilisasi) oosit oleh spermatozoa secara fisiologis paling sering terjadi?",
+    "options": [
+      "Isthmus",
+      "Ampulla",
+      "Kanalis servikalis",
+      "Forniks vagina anterior"
+    ],
+    "correctIndex": 1,
+    "explanation": "Tuba Fallopi terbagi menjadi Infundibulum (berujung Fimbriae penangkap oosit), Ampulla (segmen terlebar dan berkelok tempat fertilisasi normal terjadi), Isthmus (segmen sempit berotot dekat rahim), dan Pars Uterina.",
+    "relatedOrganId": "f-tuba-fallopi-kanan"
+  },
+  {
+    "id": "fq-reproductive-3",
+    "number": 7,
+    "system": "reproductive",
+    "systemName": "Sistem Reproduksi Perempuan",
+    "question": "Di dalam ruang Vestibulum Vaginae pada anatomi eksternal perempuan (vulva), bagaimana urutan posisi muara saluran dari arah depan (anterior) ke belakang (posterior)?",
+    "options": [
+      "Vaginal Orifice di depan, kemudian External Urethral Orifice di belakangnya",
+      "Saluran kemih dan vagina menyatu menjadi satu muara tunggal",
+      "Glans Clitoridis di puncak depan, lalu External Urethral Orifice (muara uretra), kemudian Vaginal Orifice (muara vagina) di belakangnya",
+      "Anus di depan, lalu muara uretra di bagian tengah"
+    ],
+    "correctIndex": 2,
+    "explanation": "Pada anatomi vulva perempuan, saluran urinaria dan reproduksi terpisah sepenuhnya: di belakang Glans Clitoridis terdapat External Urethral Orifice (ostium uretra eksternum), dan tepat di belakangnya bermuara Vaginal Orifice (ostium vaginae) yang diapit muara kelenjar vestibularis Bartholin.",
+    "relatedOrganId": "f-vestibulum-orifisium-kelenjar"
+  },
+  {
+    "id": "fq-reproductive-4",
+    "number": 8,
+    "system": "reproductive",
+    "systemName": "Sistem Reproduksi Perempuan",
+    "question": "Struktur anatomis lengkap Klitoris terdiri atas bagian eksternal dan akar jaringan erektil internal yang memeluk uretra serta vestibulum, yaitu...",
+    "options": [
+      "Hanya sebatas titik kecil kulit tanpa jaringan internal",
+      "Glans Clitoridis, Prepuce Clitoridis, Corpus Clitoridis, sepasang Crura Clitoridis pada ramus iskiopubikus, dan sepasang Bulbus Vestibuli",
+      "Forniks anterior, isthmus, dan fimbriae",
+      "Ligamentum latum dan ligamentum uterosakral"
+    ],
+    "correctIndex": 1,
+    "explanation": "Pemetaan anatomi medis menunjukkan bahwa klitoris merupakan kompleks organ neurovaskular utuh yang mencakup Glans Clitoridis yang dinaungi Prepuce Clitoridis di luar, batang Corpus Clitoridis, serta akar bilateral Crura Clitoridis dan Bulbus Vestibuli di bagian dalam.",
+    "relatedOrganId": "f-klitoris"
+  },
+  {
+    "id": "fq-reproductive-5",
+    "number": 9,
+    "system": "reproductive",
+    "systemName": "Sistem Reproduksi Perempuan",
+    "question": "Ligamen penyangga serviks uteri terkuat di dasar ligamentum latum yang membentang ke dinding lateral panggul dan dilalui oleh Arteri Uterina adalah...",
+    "options": [
+      "Cardinal Ligament (Ligamentum Transversum Cervicis / Mackenrodt)",
+      "Cooper's Suspensory Ligament",
+      "Ligamentum Patellae",
+      "Ligamentum Flavum"
+    ],
+    "correctIndex": 0,
+    "explanation": "Cardinal Ligament (ligamen Mackenrodt) bersama Uterosacral Ligament merupakan penyangga pasif utama (Level I) leher rahim dan vagina atas untuk mencegah prolaps uteri, sedangkan Round Ligament menjaga posisi anteversi fundus uteri.",
+    "relatedOrganId": "f-ligamen-reproduksi"
+  },
+  {
+    "id": "fq-mammary-1",
+    "number": 10,
+    "system": "mammary",
+    "systemName": "Sistem Payudara (Kelenjar Susu)",
+    "question": "Urutan aliran Air Susu Ibu (ASI) yang benar dari unit sekretorik terdalam di dalam kelenjar payudara menuju ke luar adalah...",
+    "options": [
+      "Adipose Tissue -> Cooper's Ligaments -> Retromammary Space -> Areola",
+      "Alveoli di dalam Lobules (Lobulus) -> Lobes -> Lactiferous Ducts -> Lactiferous Sinuses -> Muara pada Nipple (Puting Susu)",
+      "Pectoralis Major -> Sinus Laktiferus -> Alveoli -> Kelenjar Aksila",
+      "Kelenjar Montgomery -> Ruang Retromamaria -> Duktus Torasikus"
+    ],
+    "correctIndex": 1,
+    "explanation": "ASI disintesis oleh sel epitel sekretorik Alveoli di dalam Lobulus (15–20 Lobus kelenjar susu), dipompa oleh kontraksi sel mioepitel menuju Lactiferous Ducts, melebar di Lactiferous Sinuses tepat di bawah areola, lalu bermuara keluar melalui pori-pori pada Nipple (papilla mammaria).",
+    "relatedOrganId": "f-payudara-kanan"
+  },
+  {
+    "id": "fq-mammary-2",
+    "number": 11,
+    "system": "mammary",
+    "systemName": "Sistem Payudara (Kelenjar Susu)",
+    "question": "Pita-pita jaringan ikat fibrosa yang menembus jaringan lemak dan lobus kelenjar payudara dari fasia dalam menuju dermis kulit untuk menyangga bentuk payudara disebut...",
+    "options": [
+      "Ligamentum Teres Uteri",
+      "Cooper's Suspensory Ligaments (Ligamenta Suspensoria Mammaria)",
+      "Tendon Kalkaneus",
+      "Forniks Vaginae"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ligamen penggantung Cooper (Cooper's ligaments) membentuk sekat penyangga tiga dimensi di antara lobus kelenjar susu dan jaringan adiposa payudara, menghubungkan fasia pektoralis dalam dengan dermis kulit payudara.",
+    "relatedOrganId": "f-payudara-kiri"
+  },
+  {
+    "id": "fq-urinary-1",
+    "number": 12,
+    "system": "urinary",
+    "systemName": "Sistem Urinaria",
+    "question": "Bagaimanakah ukuran panjang normal dan posisi anatomis Uretra Perempuan dibandingkan organ panggul di sekitarnya?",
+    "options": [
+      "Panjang ~20 cm melewati kelenjar prostat",
+      "Panjang ~3,5–4 cm, tertanam menyatu di depan dinding anterior vagina dan bermuara di vestibulum tepat di depan ostium vaginae",
+      "Panjang ~25 cm menghubungkan ginjal dengan kandung kemih",
+      "Bermuara di belakang rektum sepanjang 12 cm"
+    ],
+    "correctIndex": 1,
+    "explanation": "Uretra perempuan berukuran pendek (~3,5–4 cm), berjalan turun di belakang simfisis pubis menempel pada dinding depan vagina, dikelilingi sfingter uretra internus dan rabdosfingter eksternus, hingga bermuara pada ostium uretra eksternum di vestibulum.",
+    "relatedOrganId": "f-uretra-perempuan"
+  },
+  {
+    "id": "fq-urinary-2",
+    "number": 13,
+    "system": "urinary",
+    "systemName": "Sistem Urinaria",
+    "question": "Hubungan anatomis klasik 'air di bawah jembatan' (water under the bridge) di dalam rongga panggul perempuan merujuk pada...",
+    "options": [
+      "Ureter perempuan berjalan tepat di bawah persilangan Arteri Uterina sekitar 1,5–2 cm lateral dari serviks uteri",
+      "Trakea berjalan di bawah arkus aorta",
+      "Vena kava inferior berjalan di bawah hati",
+      "Uretra berjalan di bawah klitoris"
+    ],
+    "correctIndex": 0,
+    "explanation": "Di dasar ligamentum latum perempuan, Ureter (pembawa 'air'/urine) melintas tepat di bawah Arteri Uterina ('jembatan' pembuluh darah rahim) dekat serviks—penanda anatomis vital agar ureter tidak terikat saat operasi ginekologi.",
+    "relatedOrganId": "f-ureter-kanan"
+  },
+  {
+    "id": "fq-endocrine-1",
+    "number": 14,
+    "system": "endocrine",
+    "systemName": "Sistem Endokrin",
+    "question": "Pasangan hormon utama yang diproduksi oleh folikel ovarium dan Corpus Luteum pada sistem endokrin perempuan untuk mengatur siklus endometrium adalah...",
+    "options": [
+      "Insulin dan Glukagon",
+      "Tiroksin (T4) dan Kalsitonin",
+      "Estradiol (Estrogen) serta Progesteron (beserta Inhibin dan Relaksin)",
+      "Adrenalin dan Aldosteron"
+    ],
+    "correctIndex": 2,
+    "explanation": "Sel granulosa-teka folikel ovarium menyekresikan Estradiol (E2) untuk proliferasi endometrium, sedangkan pasca-ovulasi Corpus Luteum menyekresikan Progesteron tinggi untuk mematangkan fase sekretorik endometrium dan mempertahankan awal kehamilan.",
+    "relatedOrganId": "f-ovarium-endokrin-kanan"
+  },
+  {
+    "id": "fq-endocrine-2",
+    "number": 15,
+    "system": "endocrine",
+    "systemName": "Sistem Endokrin",
+    "question": "Dua hormon kelenjar Hipofisis (Pituitari) yang bekerja sinergis pada kelenjar payudara perempuan—satu memicu produksi ASI di alveoli dan satu lagi memicu ejeksi ASI (let-down reflex)—adalah...",
+    "options": [
+      "Prolaktin (hipofisis anterior) dan Oksitosin (hipofisis posterior)",
+      "ACTH dan TSH",
+      "Melatonin dan Parathormon (PTH)",
+      "GH dan ADH"
+    ],
+    "correctIndex": 0,
+    "explanation": "Prolaktin dari adenohipofisis merangsang sel epitel alveoli kelenjar susu menyintesis ASI, sedangkan Oksitosin yang disintesis hipotalamus dan dilepaskan neurohipofisis merangsang kontraksi sel mioepitel untuk memompa ASI keluar melalui duktus laktiferus.",
+    "relatedOrganId": "f-hipotalamus-hipofisis-pineal"
+  },
+  {
+    "id": "fq-lymphatic-1",
+    "number": 16,
+    "system": "lymphatic",
+    "systemName": "Sistem Limfatik & Imunitas",
+    "question": "Ke kelompok kelenjar getah bening manakah lebih dari 75% aliran cairan limfa dari kelenjar payudara perempuan mengalir?",
+    "options": [
+      "Kelenjar Getah Bening Inguinalis di lipat paha",
+      "Kelenjar Getah Bening Aksilaris (ketiak) ipsilateral melalui pleksus subareolar dan ekor aksila Spence",
+      "Kelenjar Tonsil Palatina di tenggorokan",
+      "Limpa (Spleen) di kuadran kiri atas perut"
+    ],
+    "correctIndex": 1,
+    "explanation": "Lebih dari 75% drainase limfatik payudara perempuan mengalir menuju Kelenjar Getah Bening Aksilaris (Level I, II, III) di ketiak sisi yang sama, sedangkan ~20–25% sisanya (terutama kuadran medial) mengalir ke KGB Parasternalis (mamaria interna).",
+    "relatedOrganId": "f-kgb-aksila-drainase-payudara-kanan"
+  },
+  {
+    "id": "fq-lymphatic-2",
+    "number": 17,
+    "system": "lymphatic",
+    "systemName": "Sistem Limfatik & Imunitas",
+    "question": "Berbeda dari vulva yang mengalir ke KGB Inguinalis Superfisialis, cairan limfa dari Ovarium perempuan mengalir langsung naik mengikuti vasa ovarika menuju...",
+    "options": [
+      "Kelenjar Getah Bening Aksilaris",
+      "Kelenjar Getah Bening Servikalis di leher",
+      "Kelenjar Getah Bening Lumbalis / Para-Aorta setinggi ginjal",
+      "Kelenjar Getah Bening Poplitea di belakang lutut"
+    ],
+    "correctIndex": 2,
+    "explanation": "Sesuai asal embriologis gonad di abdomen atas, pembuluh limfatik ovarium naik di dalam ligamentum suspensorium ovarii bersama pembuluh ovarika langsung ke KGB Para-Aorta (lumbalis), sementara serviks-korpus uteri mengalir terutama ke KGB Iliaka dan vulva ke KGB Inguinalis.",
+    "relatedOrganId": "f-kgb-abdominal-inguinal-reproduksi"
+  },
+  {
+    "id": "fq-nervous-1",
+    "number": 18,
+    "system": "nervous",
+    "systemName": "Sistem Saraf",
+    "question": "Saraf somatik utama dari pleksus sakralis (S2–S4) yang melewati spina iskiadika untuk mempersarafi otot dasar panggul eksternal, sfingter uretra eksternus, perineum, dan klitoris adalah...",
+    "options": [
+      "Nervus Medianus",
+      "Nervus Pudendus",
+      "Nervus Frenikus",
+      "Nervus Radialis"
+    ],
+    "correctIndex": 1,
+    "explanation": "Nervus Pudendus (S2–S4) merupakan saraf sensorik dan motorik utama perineum perempuan yang mempercabangkan N. rektalis inferior, N. perinealis, dan N. dorsalis klitoridis.",
+    "relatedOrganId": "f-pleksus-lumbosakral-panggul"
+  },
+  {
+    "id": "fq-circulatory-1",
+    "number": 19,
+    "system": "circulatory",
+    "systemName": "Sistem Peredaran Darah",
+    "question": "Katup jantung atrioventrikular berdaun dua yang mencegah aliran balik darah kaya oksigen dari ventrikel kiri ke atrium kiri saat sistol adalah...",
+    "options": [
+      "Katup Trikuspidalis",
+      "Katup Mitral (Bikuspidalis)",
+      "Katup Pulmonalis",
+      "Vena Kava Superior"
+    ],
+    "correctIndex": 1,
+    "explanation": "Jantung memiliki empat katup: katup Trikuspidalis (antara atrium-ventrikel kanan), katup Pulmonalis, katup Mitral/Bikuspidalis (antara atrium-ventrikel kiri), dan katup Aorta menuju sirkulasi sistemik.",
+    "relatedOrganId": "f-jantung"
+  },
+  {
+    "id": "fq-respiratory-1",
+    "number": 20,
+    "system": "respiratory",
+    "systemName": "Sistem Pernapasan",
+    "question": "Perbedaan anatomis jumlah lobus antara paru-paru kanan dan paru-paru kiri manusia adalah...",
+    "options": [
+      "Paru kanan memiliki 2 lobus, sedangkan paru kiri memiliki 3 lobus",
+      "Paru kanan memiliki 3 lobus (superior, medius, inferior), sedangkan paru kiri memiliki 2 lobus (superior ber-lingula dan inferior) karena adanya takik jantung",
+      "Kedua paru sama-sama memiliki 4 lobus simetris",
+      "Paru kiri tidak memiliki pembungkus pleura"
+    ],
+    "correctIndex": 1,
+    "explanation": "Paru kanan terbagi atas tiga lobus oleh fisura oblik dan horizontal, sedangkan paru kiri terbagi atas dua lobus oleh fisura oblik karena ruang mediastinum kiri ditempati apeks jantung (cardiac notch).",
+    "relatedOrganId": "f-paru-kanan"
+  },
+  {
+    "id": "fq-digestive-1",
+    "number": 21,
+    "system": "digestive",
+    "systemName": "Sistem Pencernaan",
+    "question": "Pada panggul perempuan, kantong peritoneum terdalam yang terletak tepat di antara dinding posterior uterus/forniks vagina posterior dan dinding anterior rektum disebut...",
+    "options": [
+      "Bursa Omentalis",
+      "Ekskavasio Rektouterina (Kavum Douglas / Pouch of Douglas)",
+      "Hiatus Esofageus",
+      "Duktus Koledokus"
+    ],
+    "correctIndex": 1,
+    "explanation": "Pada perempuan, uterus dan vagina terletak di antara kandung kemih (di depan) dan rektum (di belakang), membentuk dua lipatan peritoneum: ekskavasio vesikouterina di depan dan ekskavasio rektouterina (Kavum Douglas) sebagai titik terendah rongga peritoneum.",
+    "relatedOrganId": "f-kolon-rektum-anus"
+  },
+  {
+    "id": "fq-integumentary-1",
+    "number": 22,
+    "system": "integumentary",
+    "systemName": "Sistem Integumen (Kulit)",
+    "question": "Urutan tiga lapisan utama kulit dari permukaan paling luar ke jaringan terdalam pada potongan 3D sistem integumen adalah...",
+    "options": [
+      "Dermis -> Epidermis -> Hypodermis",
+      "Epidermis -> Dermis -> Hypodermis (Subkutis Adiposa)",
+      "Hypodermis -> Dermis -> Perimetrium",
+      "Pleura -> Epidermis -> Endometrium"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sistem integumen tersusun dari luar ke dalam atas Epidermis (epitel berlapis berkeratin pelindung), Dermis (jaringan kolagen-elastin tempat folikel rambut, kelenjar keringat, kelenjar sebasea, kapiler & korpuskula saraf), serta Hypodermis/subkutis berisi jaringan lemak.",
+    "relatedOrganId": "f-penampang-kulit-3d"
+  },
+  {
+    "id": "fq-sensory-1",
+    "number": 23,
+    "system": "sensory",
+    "systemName": "Sistem Sensorik",
+    "question": "Di telinga bagian dalam, organ berbentuk rumah siput yang mengubah getaran cairan menjadi impuls saraf pendengaran serta struktur yang mendeteksi keseimbangan adalah...",
+    "options": [
+      "Kornea dan Retina",
+      "Koklea (pendengaran) dan Vestibular System / Kanalis Semisirkularis (keseimbangan)",
+      "Membran timpani dan daun telinga luar saja",
+      "Papila sirkumvalata dan bulbus olfaktorius"
+    ],
+    "correctIndex": 1,
+    "explanation": "Getaran dari membran timpani diteruskan melalui tiga tulang pendengaran (maleus, inkus, stapes) menuju Koklea untuk pendengaran, sementara labirin Vestibular System (utrikulus, sakulus, dan tiga kanalis semisirkularis) mengatur keseimbangan.",
+    "relatedOrganId": "f-telinga-kanan"
+  }
+]

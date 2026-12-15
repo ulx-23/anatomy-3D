@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -16,10 +16,10 @@ import { ScrollablePillStrip } from '../components/ui/ScrollablePillStrip';
 import { SystemBadge } from '../components/ui/SystemBadge';
 import { SystemIcon } from '../components/ui/SystemIcon';
 import { useToast } from '../components/ui/ToastContext';
+import { useAnatomyModel } from '../context/AnatomyModelContext';
 import {
-  ANATOMY_SYSTEMS,
-  QUIZ_QUESTIONS,
   getQuizQuestions,
+  getSystemsForModel,
   saveLatestQuizResult,
 } from '../data/anatomyRepository';
 import type { QuizSessionResult, SystemId } from '../types/anatomy';
@@ -30,6 +30,12 @@ export function QuizPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
   const { notify } = useToast();
+  const { activeModel } = useAnatomyModel();
+  const systems = getSystemsForModel(activeModel);
+  const allModelQuestions = useMemo(
+    () => getQuizQuestions('all', activeModel),
+    [activeModel]
+  );
 
   const initialSys = (searchParams.get('system') as SystemId | 'all') || 'all';
   const [systemFilter, setSystemFilter] = useState<SystemId | 'all'>(initialSys);
@@ -41,8 +47,23 @@ export function QuizPage() {
   const [pendingFilterSwitch, setPendingFilterSwitch] = useState<SystemId | 'all' | null>(null);
   const [confirmSubmitOpen, setConfirmSubmitOpen] = useState(false);
 
-  const questions = useMemo(() => getQuizQuestions(systemFilter), [systemFilter]);
+  const questions = useMemo(
+    () => getQuizQuestions(systemFilter, activeModel),
+    [systemFilter, activeModel]
+  );
   const currentQuestion = questions[currentIdx] || questions[0];
+
+  const prevModelRef = useRef(activeModel);
+  useEffect(() => {
+    if (prevModelRef.current !== activeModel) {
+      prevModelRef.current = activeModel;
+      setAnswers({});
+      setCurrentIdx(0);
+    }
+    if (systemFilter !== 'all' && !systems.some((s) => s.id === systemFilter)) {
+      setSystemFilter('all');
+    }
+  }, [activeModel, systemFilter, systems]);
 
   const answeredCount = useMemo(
     () => questions.filter((q) => answers[q.id] !== undefined).length,
@@ -210,9 +231,9 @@ export function QuizPage() {
                 : 'bg-white border border-slate-200 text-[#253448] hover:border-[#1976D2]'
             }`}
           >
-            Semua {ANATOMY_SYSTEMS.length} Sistem ({QUIZ_QUESTIONS.length} Soal)
+            Semua {systems.length} Sistem ({allModelQuestions.length} Soal)
           </button>
-          {ANATOMY_SYSTEMS.map((sys) => {
+          {systems.map((sys) => {
             const active = systemFilter === sys.id;
             return (
               <button

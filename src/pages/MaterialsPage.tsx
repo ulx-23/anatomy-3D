@@ -1,28 +1,43 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen, Box, CheckCircle2, Eye, Layers } from 'lucide-react';
 import { MainLayout } from '../components/layout/MainLayout';
+import { AnatomyModelSelectorCards } from '../components/anatomy/AnatomyModelSelectorCards';
 import { EmbeddedAnatomyViewer } from '../components/three/EmbeddedAnatomyViewer';
 import { Breadcrumb } from '../components/ui/Breadcrumb';
 import { ScrollablePillStrip } from '../components/ui/ScrollablePillStrip';
 import { SystemBadge } from '../components/ui/SystemBadge';
 import { SystemIcon } from '../components/ui/SystemIcon';
+import { useAnatomyModel } from '../context/AnatomyModelContext';
 import {
-  ANATOMY_ORGANS,
-  ANATOMY_SYSTEMS,
+  FEMALE_ORGANS,
+  MALE_ORGANS,
   getModelConfig,
   getOrgansBySystem,
+  getOrgansForModel,
   getSystemById,
+  getSystemsForModel,
 } from '../data/anatomyRepository';
 import type { AnatomyOrgan, SystemId } from '../types/anatomy';
 
 export function MaterialsPage() {
+  const { activeModel } = useAnatomyModel();
+  const systems = getSystemsForModel(activeModel);
+  const allOrgans = getOrgansForModel(activeModel);
+
   const [previewSystemId, setPreviewSystemId] = useState<SystemId>('skeletal');
   const [previewOrgan, setPreviewOrgan] = useState<AnatomyOrgan | null>(null);
 
-  const activePreviewSystem = getSystemById(previewSystemId) || ANATOMY_SYSTEMS[0];
-  const activePreviewConfig = getModelConfig(previewSystemId);
-  const activePreviewOrgans = getOrgansBySystem(previewSystemId);
+  useEffect(() => {
+    setPreviewOrgan(null);
+    if (!systems.some((s) => s.id === previewSystemId)) {
+      setPreviewSystemId('skeletal');
+    }
+  }, [activeModel, systems, previewSystemId]);
+
+  const activePreviewSystem = getSystemById(previewSystemId, activeModel) || systems[0];
+  const activePreviewConfig = getModelConfig(activePreviewSystem.id, activeModel);
+  const activePreviewOrgans = getOrgansBySystem(activePreviewSystem.id, activeModel);
 
   return (
     <MainLayout>
@@ -36,10 +51,10 @@ export function MaterialsPage() {
               Kurikulum Pembelajaran
             </span>
             <h1 className="mt-1.5 text-2xl font-bold text-[#101C2C] sm:text-3xl">
-              Materi Anatomi Tubuh Manusia
+              Materi Anatomi Tubuh Manusia ({activeModel === 'female' ? 'Female Anatomy' : 'Male Anatomy'})
             </h1>
             <p className="mt-2 text-sm sm:text-base leading-relaxed text-[#586A80]">
-              Pelajari sebelas sistem anatomi tubuh manusia secara sistematis. Setiap kategori memuat
+              Pelajari {systems.length} sistem anatomi tubuh manusia secara sistematis. Setiap kategori memuat
               pratinjau model 3D langsung, deskripsi ilmiah, daftar organ beserta sub-struktur
               internalnya, serta fungsi fisiologis utamanya.
             </p>
@@ -52,6 +67,13 @@ export function MaterialsPage() {
             <Box className="h-4 w-4 text-[#60A5FA]" />
             <span>Buka Full 3D Explorer</span>
           </Link>
+        </div>
+
+        <div className="mt-6">
+          <AnatomyModelSelectorCards
+            maleCount={MALE_ORGANS.length}
+            femaleCount={FEMALE_ORGANS.length}
+          />
         </div>
 
         {/* ==================== BALANCED INTERACTIVE 3D SPECIMEN CONSOLE ==================== */}
@@ -84,8 +106,8 @@ export function MaterialsPage() {
               ariaLabel="Pilih sistem organ untuk pratinjau 3D"
               className="flex items-center gap-1.5 py-0.5 px-0.5"
             >
-              {ANATOMY_SYSTEMS.map((sys) => {
-                const isSelected = sys.id === previewSystemId;
+              {systems.map((sys) => {
+                const isSelected = sys.id === activePreviewSystem.id;
                 return (
                   <button
                     key={sys.id}
@@ -241,17 +263,17 @@ export function MaterialsPage() {
         <section className="mt-12 space-y-6">
           <div className="flex items-center justify-between">
             <h2 className="text-xl font-bold text-[#101C2C] sm:text-2xl">
-              Daftar Lengkap {ANATOMY_SYSTEMS.length} Sistem Anatomi Manusia
+              Daftar Lengkap {systems.length} Sistem Anatomi ({activeModel === 'female' ? 'Female' : 'Male'})
             </h2>
             <span className="hidden sm:inline-block text-xs font-medium text-[#586A80]">
-              {ANATOMY_SYSTEMS.length} Sistem • {ANATOMY_ORGANS.length} Struktur Organ 3D Bilateral
+              {systems.length} Sistem • {allOrgans.length} Struktur Organ 3D Bilateral
             </span>
           </div>
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            {ANATOMY_SYSTEMS.map((sys, idx) => {
-              const organs = getOrgansBySystem(sys.id);
-              const isCurrentlyPreviewed = previewSystemId === sys.id;
+            {systems.map((sys, idx) => {
+              const organs = getOrgansBySystem(sys.id, activeModel);
+              const isCurrentlyPreviewed = activePreviewSystem.id === sys.id;
 
               return (
                 <article

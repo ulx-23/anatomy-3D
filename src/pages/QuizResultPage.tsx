@@ -15,7 +15,8 @@ import { Breadcrumb } from '../components/ui/Breadcrumb';
 import { ConfirmModal } from '../components/ui/ConfirmModal';
 import { SystemBadge } from '../components/ui/SystemBadge';
 import {
-  QUIZ_QUESTIONS,
+  FEMALE_QUIZ_QUESTIONS,
+  MALE_QUIZ_QUESTIONS,
   getOrganById,
   getSystemById,
   loadLatestQuizResult,
@@ -63,9 +64,13 @@ export function QuizResultPage() {
     );
   }
 
-  const sessionQuestions = QUIZ_QUESTIONS.filter((q) => result.questionIds.includes(q.id));
+  const combinedQuizPool = [...MALE_QUIZ_QUESTIONS, ...FEMALE_QUIZ_QUESTIONS];
+  const sessionQuestions = combinedQuizPool.filter((q) => result.questionIds.includes(q.id));
+  const isFemaleSession = result.questionIds.some((id) => id.startsWith('fq-'));
   const systemObj =
-    result.systemFilter !== 'all' ? getSystemById(result.systemFilter) : undefined;
+    result.systemFilter !== 'all'
+      ? getSystemById(result.systemFilter, isFemaleSession ? 'female' : 'male')
+      : undefined;
 
   const gradeBadge =
     result.scorePercentage >= 85
@@ -111,7 +116,11 @@ export function QuizResultPage() {
               <p className="mt-2 text-sm sm:text-base text-slate-300">
                 Cakupan Materi:{' '}
                 <strong className="text-white">
-                  {systemObj ? systemObj.name : 'Seluruh 6 Sistem Organ Manusia'}
+                  {systemObj
+                    ? systemObj.name
+                    : isFemaleSession
+                      ? 'Seluruh 13 Sistem Female Anatomy'
+                      : 'Seluruh 11 Sistem Male Anatomy'}
                 </strong>
               </p>
 

@@ -12,13 +12,21 @@ import {
 } from 'lucide-react';
 import { MainLayout } from '../components/layout/MainLayout';
 import { Breadcrumb } from '../components/ui/Breadcrumb';
-import { ANATOMY_ORGANS, ANATOMY_SYSTEMS, MODEL_CONFIGS } from '../data/anatomyRepository';
+import { useAnatomyModel } from '../context/AnatomyModelContext';
+import {
+  FEMALE_ORGANS,
+  MALE_ORGANS,
+  getModelConfigsForModel,
+} from '../data/anatomyRepository';
 
 export function AboutPage() {
+  const { activeModel } = useAnatomyModel();
+  const modelConfigs = getModelConfigsForModel(activeModel);
+
   // Balanced 8-item 4x2 / 2x4 grid (zero empty orphan slot!)
   const techStack = [
     { name: 'React.js 19', role: 'Arsitektur komponen antarmuka modern yang reaktif dan deklaratif.' },
-    { name: 'TypeScript', role: `Keamanan tipe data statis untuk pemetaan ${ANATOMY_SYSTEMS.length} sistem, ${ANATOMY_ORGANS.length} organ bilateral, dan hierarki GLB.` },
+    { name: 'TypeScript', role: `Keamanan tipe data statis untuk pemetaan Male (${MALE_ORGANS.length} organ) & Female (${FEMALE_ORGANS.length} organ) terpisah.` },
     { name: 'Vite 6', role: 'Sistem bundling berkecepatan tinggi dengan pemisahan chunk optimal.' },
     { name: 'Three.js (WebGL 2.0)', role: 'Mesin grafik tiga dimensi, pencahayaan PBR, dan deteksi Raycasting.' },
     { name: 'React Three Fiber', role: 'Integrasi scene graph Three.js terstruktur ke dalam ekosistem React.' },
@@ -171,8 +179,9 @@ export function AboutPage() {
             </div>
             <p className="mt-3 text-sm leading-relaxed text-[#586A80]">
               Seluruh model anatomi tiga dimensi berformat <code>.glb</code> di dalam folder{' '}
-              <code>public/models/</code> (12 model tubuh/sistem & {ANATOMY_ORGANS.length} model organ individual bilateral)
-              bersumber dari dataset anatomi ilmiah terbuka:{' '}
+              <code>public/models/</code> (Male Anatomy: 12 model sistem & {MALE_ORGANS.length} organ;
+              Female Anatomy: 14 mode sistem & {FEMALE_ORGANS.length} organ pada{' '}
+              <code>public/models/female/</code>) bersumber dari dataset anatomi ilmiah terbuka:{' '}
               <strong className="text-[#101C2C]">
                 BodyParts3D (DBCLS, CC BY-SA 2.1 Japan)
               </strong>
@@ -197,7 +206,7 @@ export function AboutPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 text-[#586A80]">
-                  {MODEL_CONFIGS.map((cfg) => (
+                  {modelConfigs.map((cfg) => (
                     <tr key={cfg.id}>
                       <td className="py-2.5 px-3.5 font-semibold text-[#253448]">{cfg.label}</td>
                       <td className="py-2.5 px-3.5">

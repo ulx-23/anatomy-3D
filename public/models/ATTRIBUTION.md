@@ -63,8 +63,26 @@ Digunakan untuk model **Penampang Tiga Lapisan Kulit (`organs/kulit-integumen.gl
 11. `endocrine-system.glb` — Sistem Endokrin (*Systema Endocrinum*)
 12. `sensory-system.glb` — Sistem Indra & Integumen (*Organa Sensuum & Integumentum*)
 
-### B. Model Studio Organ Individual (`public/models/organs/*.glb`)
+### B. Model Studio Organ Individual Male (`public/models/organs/*.glb`)
 73 berkas `.glb` organ individual kanonik (+ 4 berkas alias kompatibilitas mundur) terpusat (*origin-centered*) dengan sub-mesh bernama `{organId}__{right-|left-|midline-}{substruktur}` untuk eksplorasi struktur internal, *filter sisi kanan/kiri*, *exploded view*, *cross-section clipping*, dan penandaan tiga dimensi.
+
+### C. Model Anatomi Manusia Perempuan (`public/models/female/*.glb` & `public/models/female/organs/*.glb`)
+Dikompilasi khusus pada kerangka koordinat ko-registrasi **NIH Common Fund HuBMAP Human Reference Atlas v1.8 — NLM Visible Human Female (`#VHFemale`, `CC BY 4.0`)**, dilengkapi ko-registrasi landmark kerangka apendikular-otot-saraf dari **BodyParts3D (`CC BY-SA 2.1 JP`)** & **Z-Anatomy (`CC BY-SA 4.0`)** serta pemodelan anatomis sub-struktur vulva, ligamen penyangga reproduksi, kelenjar susu internal, dan penampang kulit 3D sesuai *Gray's Anatomy* & *Terminologia Anatomica*:
+1. `female/full-body.glb` — Tubuh perempuan dewasa utuh (1.418 sub-mesh ko-teregistrasi, kulit perempuan dinamis, pelvis ginekoid, 13 sistem biologis).
+2. `female/skeletal-system.glb` — Sistem Rangka Perempuan (254 sub-mesh termasuk Pelvis Ginekoid Visible Human Female).
+3. `female/muscular-system.glb` — Sistem Otot Perempuan Bilateral (346 sub-mesh kanan & kiri).
+4. `female/nervous-system.glb` — Sistem Saraf Pusat & Perifer Perempuan (135 sub-mesh, Allen Female Brain Reference + CN I–XII + Pleksus + Saraf Perifer).
+5. `female/circulatory-system.glb` — Sistem Peredaran Darah Perempuan (171 sub-mesh, Jantung 4 Ruang & Katup + Arteri Merah & Vena Biru + Vasa Uterina/Ovarika).
+6. `female/respiratory-system.glb` — Sistem Pernapasan Perempuan (66 sub-mesh, Paru Kanan 3 Lobus vs Paru Kiri 2 Lobus + Laring-Trakea-Bronkus-Pleura-Diafragma).
+7. `female/digestive-system.glb` — Sistem Pencernaan Perempuan (97 sub-mesh, Rongga Mulut hingga Rektum-Anus berelasi Kavum Douglas).
+8. `female/urinary-system.glb` — Sistem Urinaria Perempuan (92 sub-mesh, Ginjal Kanan-Kiri Internal, Ureter, Kandung Kemih Perempuan & Uretra Perempuan ~4 cm).
+9. `female/endocrine-system.glb` — Sistem Endokrin Perempuan (38 sub-mesh termasuk Hipotalamus-Hipofisis-Pineal, Tiroid-Paratiroid, Timus, Adrenal, Pankreas & Ovarium).
+10. `female/reproductive-system.glb` — Sistem Reproduksi Perempuan Lengkap (77 sub-mesh terpusat & ternormalisasi untuk pembelajaran jelas: Ovarium Almon, Folikel Multi-Tahap & Graaf, Corpus Luteum, Tuba Fallopi 4 Segmen, Uterus 3 Lapis + Arteri & Vena Uterina NIH HuBMAP, Vagina & 4 Forniks NIH HuBMAP, Vulva-Klitoris-Vestibulum Eksternal Lengkap dengan Kelenjar Bartholin & Skene + Duktus, 6 Pasang Ligamen NIH HuBMAP & Levator Ani-Coccygeus-Perineum).
+11. `female/mammary-system.glb` — Sistem Payudara & Kelenjar Susu Bilateral (24 sub-mesh: Breast Tissue, Nipple, Areola, Lobes, Lobules-Alveoli, Lactiferous Ducts & Sinuses, Cooper's Ligaments, Adipose, Retromammary Space & Pectoralis Major Base).
+12. `female/lymphatic-system.glb` — Sistem Limfatik & Imunitas Perempuan (27 sub-mesh termasuk Drainase Aksila Payudara & Drainase Pelvik-Inguinal Reproduksi).
+13. `female/integumentary-system.glb` — Sistem Integumen Perempuan & Potongan 3D Kulit.
+14. `female/sensory-system.glb` — Sistem Sensorik Perempuan (86 sub-mesh: Mata Kanan-Kiri, Telinga Kanan-Kiri, Penciuman, Pengecap & Taktil).
+15. `female/organs/*.glb` — 109 model Studio Organ Individual Perempuan terpusat (*origin-centered*) dan terkompresi `EXT_meshopt_compression` + `KHR_mesh_quantization`.
 
 ---
 

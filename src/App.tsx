@@ -1,6 +1,9 @@
 import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
 import { ScrollToTop, MainLayout } from './components/layout/MainLayout';
 import { ToastProvider } from './components/ui/ToastContext';
+import { AnatomyModelProvider } from './context/AnatomyModelContext';
+import { AnatomyModelPickerModal } from './components/anatomy/AnatomyModelSelectorCards';
+import { MALE_ORGANS, FEMALE_ORGANS } from './data/anatomyRepository';
 import { LandingPage } from './pages/LandingPage';
 import { HomePage } from './pages/HomePage';
 import { MaterialsPage } from './pages/MaterialsPage';
@@ -44,20 +47,26 @@ export default function App() {
   return (
     <BrowserRouter>
       <ToastProvider>
-        <ScrollToTop />
-        <Routes>
-          <Route path="/" element={<LandingPage />} />
-          <Route path="/beranda" element={<HomePage />} />
-          <Route path="/materi" element={<MaterialsPage />} />
-          <Route path="/explorer" element={<ExplorerPage />} />
-          <Route path="/organ/:organId" element={<OrganDetailPage />} />
-          <Route path="/sistem/:systemSlug" element={<SystemDetailPage />} />
-          <Route path="/pencarian" element={<SearchPage />} />
-          <Route path="/kuis" element={<QuizPage />} />
-          <Route path="/kuis/hasil" element={<QuizResultPage />} />
-          <Route path="/tentang" element={<AboutPage />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
+        <AnatomyModelProvider>
+          <ScrollToTop />
+          <AnatomyModelPickerModal
+            maleCount={MALE_ORGANS.length}
+            femaleCount={FEMALE_ORGANS.length}
+          />
+          <Routes>
+            <Route path="/" element={<LandingPage />} />
+            <Route path="/beranda" element={<HomePage />} />
+            <Route path="/materi" element={<MaterialsPage />} />
+            <Route path="/explorer" element={<ExplorerPage />} />
+            <Route path="/organ/:organId" element={<OrganDetailPage />} />
+            <Route path="/sistem/:systemSlug" element={<SystemDetailPage />} />
+            <Route path="/pencarian" element={<SearchPage />} />
+            <Route path="/kuis" element={<QuizPage />} />
+            <Route path="/kuis/hasil" element={<QuizResultPage />} />
+            <Route path="/tentang" element={<AboutPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </AnatomyModelProvider>
       </ToastProvider>
     </BrowserRouter>
   );

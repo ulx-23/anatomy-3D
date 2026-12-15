@@ -310,30 +310,30 @@
   {
     "id": "reproductive",
     "slug": "sistem-reproduksi",
-    "name": "Sistem Reproduksi",
-    "englishName": "Reproductive System",
-    "latinName": "Systema Genitale",
+    "name": "Sistem Reproduksi Laki-Laki",
+    "englishName": "Male Reproductive System",
+    "latinName": "Systema Genitale Masculinum",
     "defaultEnabledInFullBody": false,
-    "shortDescription": "Sistem organ penghasil sel gamet (spermatozoa dan oosit) serta hormon seks steroid yang mendukung fungsi reproduksi dan kelangsungan generasi manusia.",
-    "fullDescription": "Sistem reproduksi manusia memiliki diferensiasi anatomis antara pria dan wanita yang bekerja di bawah regulasi poros hipotalamus-hipofisis-gonad. Sistem reproduksi pria mencakup gonad testis, saluran pematangan epididimis, duktus deferens, serta kelenjar aksesori vesikula seminalis dan prostat. Sistem reproduksi wanita berpusat pada sepasang ovarium penghasil oosit, tuba falopi (tuba uterina) berfimbria, serta rahim (uterus) berdinding miometrium dan endometrium di dalam rongga panggul.",
+    "shortDescription": "Sistem organ reproduksi laki-laki penghasil spermatozoa dan hormon testosteron, meliputi testis kanan-kiri, epididimis, vas deferens, vesikula seminalis, kelenjar prostat, serta struktur erektil penis.",
+    "fullDescription": "Sistem reproduksi laki-laki tersusun atas organ internal dan eksternal yang bekerja secara sinergis di bawah regulasi poros hipotalamus-hipofisis-testis (GnRH, FSH, dan LH). Sepasang gonad testis di luar rongga abdomen menjalankan spermatogenesis di dalam tubulus seminiferus serta menyekresikan testosteron melalui sel Leydig. Spermatozoa dimatangkan di dalam saluran berkelok epididimis, dialirkan ke atas melalui duktus (vas) deferens kanan dan kiri melewati kanalis inguinalis menuju dasar kandung kemih, lalu bercampur dengan cairan kaya fruktosa dari vesikula seminalis dan sekret enzimatik-sitrat dari kelenjar prostat sebelum disalurkan melalui uretra di dalam korpus spongiosum hingga bermuara pada glans penis.",
     "functions": [
-      "Memproduksi sel kelamin haploid melalui proses meiosis: spermatogenesis di testis pria dan oogenesis di ovarium wanita.",
-      "Menyekresikan hormon seks utama yaitu testosteron pada pria serta estrogen dan progesteron pada wanita.",
-      "Menyediakan saluran transportasi dan nutrisi pelindung bagi sel gamet melalui kelenjar aksesori maupun tuba falopi.",
-      "Menyediakan lingkungan implantasi, plasentasi, dan perkembangan embrio-janin di dalam kavum uteri wanita."
+      "Menjalankan spermatogenesis secara berkesinambungan di dalam tubulus seminiferus testis kanan dan kiri dengan dukungan sel Sertoli.",
+      "Menyekresikan hormon androgen utama yaitu testosteron dari sel interstisial Leydig untuk pematangan sel kelamin dan karakteristik seks sekunder.",
+      "Mematangkan motilitas spermatozoa di epididimis serta menyalurkannya melalui kontraksi peristaltik otot polos duktus (vas) deferens.",
+      "Menghasilkan plasma seminalis bernutrisi dan bersifat basa dari vesikula seminalis (~65–70%) serta kelenjar prostat (~25–30%) untuk melindungi spermatozoa."
     ],
     "organInteractions": [
       {
-        "title": "Jalur Transportasi Epididimis ke Kelenjar Prostat",
-        "description": "Spermatozoa dari testis dimatangkan di epididimis, disalurkan lewat duktus deferens, lalu bercampur dengan cairan fruktosa dari vesikula seminalis dan sekret sitrat-enzim dari kelenjar prostat."
+        "title": "Jalur Kontinu Testis → Epididimis → Duktus Deferens → Duktus Ejakulatorius",
+        "description": "Spermatozoa dari rete testis masuk ke kaput, korpus, dan kauda epididimis untuk pematangan motilitas, kemudian didorong lewat vas deferens yang melengkung di atas ureter menuju ampula duktus deferens."
       },
       {
-        "title": "Penangkapan Oosit oleh Fimbriae Tuba Falopi Menuju Uterus",
-        "description": "Saat ovulasi dari ovarium, rumbai fimbriae pada ujung infundibulum tuba falopi menyapu oosit masuk ke ampula tuba dan mengarahkannya menuju rongga rahim (uterus)."
+        "title": "Sinergi Vesikula Seminalis dan Kelenjar Prostat pada Uretra Pars Prostatika",
+        "description": " Pertemuan ampula vas deferens dengan saluran vesikula seminalis membentuk duktus ejakulatorius yang menembus kelenjar prostat untuk bermuara ke uretra pars prostatika."
       },
       {
-        "title": "Regulasi Hormonal Endokrin-Gonad",
-        "description": "Siklus pematangan folikel ovarium dan penebalan lapisan endometrium uterus dikendalikan secara presisi oleh umpan balik hormon FSH, LH, estrogen, dan progesteron."
+        "title": "Mekanisme Hemodinamik Jaringan Erektil & Pembuluh Dorsalis",
+        "description": "Sepasang korpora kavernosa kanan-kiri, korpus spongiosum pelindung uretra, dan glans penis menerima suplai neurovaskular melalui arteri dorsalis (merah) serta drainase vena dorsalis profunda (biru)."
       }
     ],
     "modelPath": "/models/reproductive-system.glb",
@@ -341,13 +341,14 @@
     "color": "#DB2777",
     "badgeBg": "#FCE7F3",
     "keyFacts": [
-      "Prostat mengelilingi uretra pars prostatika tepat di bawah leher kandung kemih pria, menyumbang sekitar 25–30% volume plasma seminalis.",
-      "Dinding rahim (uterus) tersusun atas tiga lapisan: perimetrium luar, miometrium tengah (otot polos terkuat yang mampu meregang saat kehamilan), dan endometrium dalam.",
-      "Ovarium dan uterus disangga di dalam rongga pelvis oleh jaringan ligamen termasuk ligamentum ovarii proprium dan ligamentum latum uteri."
+      "Posisi testis di luar rongga panggul menjaga suhu sekitar 2–3 °C lebih rendah dari suhu inti tubuh (37 °C), syarat fisiologis mutlak bagi keberhasilan spermatogenesis.",
+      "Kelenjar prostat mengelilingi uretra pars prostatika tepat di bawah leher kandung kemih pria dan menghasilkan enzim PSA (Prostate-Specific Antigen) pengencer koagulum semen.",
+      "Secara embriologis, korpora kavernosa, korpus spongiosum, glans penis, dan prostat pada laki-laki merupakan struktur homolog dengan krura-korpus klitoridis, bulbus vestibuli, glans klitoridis, dan kelenjar Skene pada perempuan."
     ],
     "references": [
       "Moore, K. L., Dalley, A. F., & Agur, A. M. R. (2018). Clinically Oriented Anatomy (8th ed.). Wolters Kluwer.",
-      "NIH HuBMAP Female Reproductive Reference Atlas (Visible Human Female, CC BY 4.0)."
+      "Standring, S. (2020). Gray's Anatomy: The Anatomical Basis of Clinical Practice (42nd ed.). Elsevier.",
+      "DBCLS BodyParts3D / Foundational Model of Anatomy (CC BY-SA 2.1 JP)."
     ]
   },
   {

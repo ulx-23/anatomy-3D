@@ -12,6 +12,7 @@ import {
   Expand,
   Eye,
   EyeOff,
+  Fingerprint,
   Focus,
   HelpCircle,
   Info,
@@ -33,7 +34,15 @@ import {
   ZoomIn,
   ZoomOut,
 } from 'lucide-react';
-import { BilateralAuditModal } from '../components/anatomy/BilateralAuditModal';
+import { AnatomyModelSelectorCards } from '../components/anatomy/AnatomyModelSelectorCards';
+import { AuditStatusBadge, BilateralAuditModal } from '../components/anatomy/BilateralAuditModal';
+import {
+  MammaryExplorationWidget,
+  OrganClinicalMetadataSection,
+  ReproductiveExplorationWidget,
+  type MammaryPresetAction,
+  type ReproductivePresetAction,
+} from '../components/anatomy/OrganClinicalMetadataSection';
 import { OrganHierarchyTree } from '../components/anatomy/OrganHierarchyTree';
 import { QualityControlCard } from '../components/anatomy/QualityControlCard';
 import { MainLayout } from '../components/layout/MainLayout';
@@ -48,25 +57,34 @@ import { ScrollablePillStrip } from '../components/ui/ScrollablePillStrip';
 import { SystemBadge } from '../components/ui/SystemBadge';
 import { SystemIcon } from '../components/ui/SystemIcon';
 import { useToast } from '../components/ui/ToastContext';
+import { useAnatomyModel } from '../context/AnatomyModelContext';
 import {
-  ANATOMY_ORGANS,
-  ANATOMY_SYSTEMS,
-  AUTOMATED_ANATOMY_AUDIT,
   COMPARATIVE_PAIRS,
+  FEMALE_COMPARATIVE_PAIRS,
+  FEMALE_ORGANS,
+  MALE_ORGANS,
+  getAnatomyAuditForModel,
   getComparativePairsForOrgan,
   getDefaultEnabledSystems,
   getModelConfig,
   getOrganById,
+  getOrgansForModel,
   getSystemById,
+  getSystemsForModel,
+  inferModelForOrganId,
+  mapOrganAcrossModels,
   matchesLateralityFilter,
 } from '../data/anatomyRepository';
 import type {
+  AnatomyModelId,
   AnatomyOrgan,
   AnatomyViewModeId,
   CameraViewPreset,
   ClipAxis,
   ExplorerModeId,
   LateralityFilter,
+  MammaryExplorationModeId,
+  ReproductiveExplorationModeId,
   SystemId,
 } from '../types/anatomy';
 
@@ -80,13 +98,33 @@ const VALID_MODES = new Set<ExplorerModeId>([
   'nervous',
   'urinary',
   'reproductive',
+  'mammary',
   'lymphatic',
   'endocrine',
+  'integumentary',
   'sensory',
 ]);
 
-// All 10 Required Anatomy Display Modes (Section 10)
-const ANATOMY_VIEW_MODES: Array<{ id: AnatomyViewModeId; label: string; hint: string }> = [
+// Section 10: All 14 Required 3D Visualization Modes for Female Anatomy
+const FEMALE_14_MODES: Array<{ id: ExplorerModeId; label: string; hint: string }> = [
+  { id: 'full-body', label: 'Full Body', hint: 'Seluruh tubuh perempuan utuh (13 sistem + kulit transparan)' },
+  { id: 'skeletal', label: 'Skeleton', hint: 'Sistem rangka perempuan lengkap termasuk pelvis ginekoid' },
+  { id: 'muscular', label: 'Muscular', hint: 'Seluruh kelompok otot bilateral perempuan kanan dan kiri' },
+  { id: 'nervous', label: 'Nervous', hint: 'Otak besar, limbik, medula spinalis, CN I–XII, pleksus & saraf perifer' },
+  { id: 'circulatory', label: 'Circulatory', hint: 'Jantung 4 ruang & katup beserta jalur arteri merah dan vena biru' },
+  { id: 'respiratory', label: 'Respiratory', hint: 'Saluran napas atas-bawah, paru kanan 3 lobus & paru kiri 2 lobus' },
+  { id: 'digestive', label: 'Digestive', hint: 'Rongga mulut, lambung, hati, pankreas, usus hingga rektum-anus' },
+  { id: 'urinary', label: 'Urinary', hint: 'Ginjal internal, ureter, kandung kemih & uretra perempuan (~4 cm)' },
+  { id: 'endocrine', label: 'Endocrine', hint: 'Hipotalamus-hipofisis, tiroid, timus, adrenal, pankreas & ovarium' },
+  { id: 'reproductive', label: 'Reproductive', hint: 'Sistem reproduksi internal, vulva eksternal & penyangga dasar panggul' },
+  { id: 'mammary', label: 'Mammary', hint: 'Sistem payudara & kelenjar susu internal kanan-kiri lengkap' },
+  { id: 'lymphatic', label: 'Lymphatic', hint: 'Sistem limfatik termasuk drainase aksila payudara & pelvik reproduksi' },
+  { id: 'integumentary', label: 'Integumentary', hint: 'Kulit tubuh perempuan, kuku & potongan lapisan kulit 3D' },
+  { id: 'sensory', label: 'Sensory', hint: 'Mata kanan-kiri, telinga kanan-kiri, penciuman, pengecap & taktil' },
+];
+
+// Preserved Male Anatomy 10 View Modes
+const MALE_VIEW_MODES: Array<{ id: AnatomyViewModeId; label: string; hint: string }> = [
   { id: 'full-body', label: 'Full Body', hint: 'Menampilkan seluruh tubuh manusia utuh (Kanan, Kiri & Midline)' },
   { id: 'right-side', label: 'Right Side', hint: 'Menampilkan seluruh struktur anatomi sisi kanan (Dexter)' },
   { id: 'left-side', label: 'Left Side', hint: 'Menampilkan seluruh struktur anatomi sisi kiri (Sinister)' },
@@ -110,6 +148,13 @@ const SIDE_FILTER_OPTIONS: Array<{ id: LateralityFilter; label: string }> = [
 export function ExplorerPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const { notify } = useToast();
+  const {
+    activeModel,
+    setActiveModel,
+    setModelPickerOpen,
+    saveModelSession,
+    getModelSession,
+  } = useAnatomyModel();
 
   const workspaceRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<AnatomyCanvasHandle>(null);
@@ -122,20 +167,44 @@ export function ExplorerPage() {
   const initialSubParam = searchParams.get('sub');
   const initialSideParam = (searchParams.get('side') as LateralityFilter | null) || 'all';
 
+  // Detect if URL explicitly targets a Female or Male organ/system on initial mount
+  const urlImpliedModel: AnatomyModelId = useMemo(() => {
+    const byOrgan = inferModelForOrganId(initialOrganParam);
+    if (byOrgan) return byOrgan;
+    if (initialSystemParam === 'mammary' || initialSystemParam === 'integumentary') {
+      return 'female';
+    }
+    return activeModel;
+  }, [initialOrganParam, initialSystemParam, activeModel]);
+
+  const systems = useMemo(() => getSystemsForModel(activeModel), [activeModel]);
+  const organs = useMemo(() => getOrgansForModel(activeModel), [activeModel]);
+  const auditReport = useMemo(() => getAnatomyAuditForModel(activeModel), [activeModel]);
+  const comparativePairs = useMemo(
+    () => (activeModel === 'female' ? FEMALE_COMPARATIVE_PAIRS : COMPARATIVE_PAIRS),
+    [activeModel]
+  );
+
   const initialOrganObj = useMemo(
-    () => (initialOrganParam ? getOrganById(initialOrganParam) ?? null : null),
-    [initialOrganParam]
+    () => (initialOrganParam ? getOrganById(initialOrganParam, urlImpliedModel) ?? null : null),
+    [initialOrganParam, urlImpliedModel]
   );
 
   const initialMode: ExplorerModeId = useMemo(() => {
     if (initialSystemParam && VALID_MODES.has(initialSystemParam)) {
+      if (
+        urlImpliedModel === 'male' &&
+        (initialSystemParam === 'mammary' || initialSystemParam === 'integumentary')
+      ) {
+        return 'full-body';
+      }
       return initialSystemParam;
     }
     if (initialOrganObj && !initialViewParam) {
       return initialOrganObj.system;
     }
     return 'full-body';
-  }, [initialSystemParam, initialOrganObj, initialViewParam]);
+  }, [initialSystemParam, initialOrganObj, initialViewParam, urlImpliedModel]);
 
   const [mode, setMode] = useState<ExplorerModeId>(initialMode);
   const [organStudioMode, setOrganStudioMode] = useState<boolean>(() =>
@@ -163,16 +232,22 @@ export function ExplorerPage() {
     return 'full-body';
   });
 
-  // Independent 11-System Visibility toggles when viewing Full Human Anatomy
   const [enabledSystems, setEnabledSystems] = useState<Set<SystemId>>(
-    () => new Set(getDefaultEnabledSystems())
+    () => new Set(getDefaultEnabledSystems(urlImpliedModel))
   );
 
   const [selectedOrgan, setSelectedOrgan] = useState<AnatomyOrgan | null>(initialOrganObj);
   const [pickedMeshMeta, setPickedMeshMeta] = useState<PickedMeshMetadata | null>(null);
   const [hiddenOrganIds, setHiddenOrganIds] = useState<Set<string>>(() => new Set());
   const [isolatedOrganId, setIsolatedOrganId] = useState<string | null>(null);
-  const [xrayOuterLayer, setXrayOuterLayer] = useState<boolean>(initialMode === 'full-body');
+  const [xrayOuterLayer, setXrayOuterLayer] = useState<boolean>(
+    urlImpliedModel === 'male' && initialMode === 'full-body'
+  );
+  const [skinOpacityPct, setSkinOpacityPct] = useState<number>(38);
+  const [mammaryMode, setMammaryMode] = useState<MammaryExplorationModeId>('external');
+  const [reproMode, setReproMode] = useState<ReproductiveExplorationModeId>(() =>
+    urlImpliedModel === 'female' ? 'complete' : 'male-complete'
+  );
   const [organFilterQuery, setOrganFilterQuery] = useState('');
   const [activePreset, setActivePreset] = useState<CameraViewPreset>('front');
 
@@ -190,7 +265,7 @@ export function ExplorerPage() {
   const [auditModalOpen, setAuditModalOpen] = useState(false);
 
   // Comparative Anatomy state
-  const [activePairId, setActivePairId] = useState<string>(COMPARATIVE_PAIRS[0].id);
+  const [activePairId, setActivePairId] = useState<string>(comparativePairs[0].id);
 
   // Desktop & Mobile open/close panel controls
   const [leftSidebarOpen, setLeftSidebarOpen] = useState(true);
@@ -201,6 +276,123 @@ export function ExplorerPage() {
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [guideOpen, setGuideOpen] = useState(false);
 
+  // Sync activeModel if initial URL explicitly targeted an organ/system of the other model
+  useEffect(() => {
+    if (urlImpliedModel !== activeModel && (initialOrganParam || initialSystemParam)) {
+      setActiveModel(urlImpliedModel);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Keep a ref of current Explorer state so switching Male <-> Female preserves the previous model's session non-destructively
+  const prevModelRef = useRef<AnatomyModelId>(activeModel);
+  const latestSessionSnapshotRef = useRef({
+    mode,
+    viewMode,
+    selectedOrganId: selectedOrgan?.id ?? null,
+    organStudioMode,
+    lateralityFilter,
+    enabledSystems: Array.from(enabledSystems),
+    hiddenOrganIds: Array.from(hiddenOrganIds),
+    xrayOuterLayer,
+    skinOpacityPct,
+    opacityPct,
+    explodePct,
+    clipAxis,
+    clipPos,
+  });
+
+  useEffect(() => {
+    latestSessionSnapshotRef.current = {
+      mode,
+      viewMode,
+      selectedOrganId: selectedOrgan?.id ?? null,
+      organStudioMode,
+      lateralityFilter,
+      enabledSystems: Array.from(enabledSystems),
+      hiddenOrganIds: Array.from(hiddenOrganIds),
+      xrayOuterLayer,
+      skinOpacityPct,
+      opacityPct,
+      explodePct,
+      clipAxis,
+      clipPos,
+    };
+  });
+
+  // Seamless non-destructive transition when activeModel changes (Male <-> Female)
+  useEffect(() => {
+    const prevModel = prevModelRef.current;
+    if (prevModel === activeModel) return;
+
+    // 1. Save outgoing model's session state
+    saveModelSession(prevModel, latestSessionSnapshotRef.current);
+    prevModelRef.current = activeModel;
+
+    // 2. Restore saved session for incoming model if available, otherwise adapt smoothly
+    const saved = getModelSession(activeModel);
+    const nextPairs = activeModel === 'female' ? FEMALE_COMPARATIVE_PAIRS : COMPARATIVE_PAIRS;
+    setActivePairId(nextPairs[0].id);
+    setPickedMeshMeta(null);
+    setHighlightedSubKeywords([]);
+    setHiddenSubKeywords(new Set());
+    setMammaryMode('external');
+    setReproMode(activeModel === 'female' ? 'complete' : 'male-complete');
+
+    if (saved) {
+      setMode(saved.mode);
+      setViewMode(saved.viewMode);
+      const restoredOrg = saved.selectedOrganId
+        ? getOrganById(saved.selectedOrganId, activeModel) ?? null
+        : null;
+      setSelectedOrgan(restoredOrg);
+      setOrganStudioMode(saved.organStudioMode && Boolean(restoredOrg));
+      setLateralityFilter(saved.lateralityFilter);
+      setEnabledSystems(new Set(saved.enabledSystems));
+      setHiddenOrganIds(new Set(saved.hiddenOrganIds));
+      setXrayOuterLayer(saved.xrayOuterLayer);
+      setSkinOpacityPct(saved.skinOpacityPct);
+      setOpacityPct(saved.opacityPct);
+      setExplodePct(saved.explodePct);
+      setClipAxis(saved.clipAxis);
+      setClipPos(saved.clipPos);
+      const nextParams = new URLSearchParams();
+      if (saved.mode !== 'full-body') nextParams.set('system', saved.mode);
+      if (restoredOrg) nextParams.set('organ', restoredOrg.id);
+      if (saved.organStudioMode && restoredOrg) nextParams.set('view', 'isolated');
+      setSearchParams(nextParams, { replace: true });
+      return;
+    }
+
+    // First-time switch to this model in current session
+    const validSystemIds = new Set(getSystemsForModel(activeModel).map((s) => s.id));
+    const nextMode: ExplorerModeId =
+      mode === 'full-body' || validSystemIds.has(mode as SystemId) ? mode : 'full-body';
+    const mappedOrganId = mapOrganAcrossModels(selectedOrgan?.id, activeModel);
+    const nextOrgan = mappedOrganId ? getOrganById(mappedOrganId, activeModel) ?? null : null;
+
+    setMode(nextMode);
+    setEnabledSystems(new Set(getDefaultEnabledSystems(activeModel)));
+    setHiddenOrganIds(new Set());
+    setIsolatedOrganId(null);
+    setSelectedOrgan(nextOrgan);
+    setOrganStudioMode(Boolean(organStudioMode && nextOrgan));
+    setViewMode(organStudioMode && nextOrgan ? 'individual-organ' : 'full-body');
+    setXrayOuterLayer(activeModel === 'male' && nextMode === 'full-body');
+    setSkinOpacityPct(38);
+    setExplodePct(0);
+    setOpacityPct(100);
+    setClipAxis('none');
+    setClipPos(15);
+
+    const nextParams = new URLSearchParams();
+    if (nextMode !== 'full-body') nextParams.set('system', nextMode);
+    if (nextOrgan) nextParams.set('organ', nextOrgan.id);
+    if (organStudioMode && nextOrgan) nextParams.set('view', 'isolated');
+    setSearchParams(nextParams, { replace: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeModel]);
+
   const isOrganStudioActive =
     Boolean(selectedOrgan) &&
     (organStudioMode ||
@@ -208,7 +400,10 @@ export function ExplorerPage() {
       viewMode === 'comparative' ||
       selectedOrgan?.inFullBody === false);
 
-  const baseModelConfig = useMemo(() => getModelConfig(mode), [mode]);
+  const baseModelConfig = useMemo(
+    () => getModelConfig(mode, activeModel),
+    [mode, activeModel]
+  );
 
   const active3DAsset = useMemo(() => {
     if (isOrganStudioActive && selectedOrgan) {
@@ -235,8 +430,8 @@ export function ExplorerPage() {
   const availableOrgans = useMemo(() => {
     let list =
       mode === 'full-body'
-        ? ANATOMY_ORGANS
-        : ANATOMY_ORGANS.filter((o) => o.system === (mode as SystemId));
+        ? organs
+        : organs.filter((o) => o.system === (mode as SystemId));
 
     list = list.filter((o) => matchesLateralityFilter(o.laterality, lateralityFilter));
 
@@ -254,7 +449,7 @@ export function ExplorerPage() {
         o.laterality.toLowerCase().includes(q) ||
         o.keySubstructures.some((s) => s.toLowerCase().includes(q))
     );
-  }, [mode, lateralityFilter, onlyPairedFilter, organFilterQuery]);
+  }, [organs, mode, lateralityFilter, onlyPairedFilter, organFilterQuery]);
 
   // Sync URL query parameters
   useEffect(() => {
@@ -263,15 +458,13 @@ export function ExplorerPage() {
     const viewParam = searchParams.get('view') || searchParams.get('mode');
     const subParam = searchParams.get('sub');
 
-    if (sysParam && VALID_MODES.has(sysParam) && sysParam !== mode) {
-      setMode(sysParam);
-      setHiddenOrganIds(new Set());
-      setIsolatedOrganId(null);
-      setActivePreset('front');
-      setXrayOuterLayer(sysParam === 'full-body');
-    }
     if (orgParam) {
-      const found = getOrganById(orgParam);
+      const targetModel = inferModelForOrganId(orgParam);
+      if (targetModel && targetModel !== activeModel) {
+        setActiveModel(targetModel);
+        return;
+      }
+      const found = getOrganById(orgParam, activeModel);
       if (found) {
         setSelectedOrgan(found);
         setRightPanelOpen(true);
@@ -282,6 +475,22 @@ export function ExplorerPage() {
         }
       }
     }
+
+    if (sysParam && VALID_MODES.has(sysParam) && sysParam !== mode) {
+      if (
+        (sysParam === 'mammary' || sysParam === 'integumentary') &&
+        activeModel !== 'female'
+      ) {
+        setActiveModel('female');
+        return;
+      }
+      setMode(sysParam);
+      setHiddenOrganIds(new Set());
+      setIsolatedOrganId(null);
+      setActivePreset('front');
+      setXrayOuterLayer(activeModel === 'male' && sysParam === 'full-body');
+    }
+
     if (subParam) {
       setHighlightedSubKeywords([subParam]);
       setShowLabels(true);
@@ -297,7 +506,6 @@ export function ExplorerPage() {
     return () => document.removeEventListener('fullscreenchange', onFsChange);
   }, []);
 
-  // Ensure active system & active organ rows in vertical left-sidebar lists are fully visible when clicked/selected
   useEffect(() => {
     const container = systemListRef.current;
     if (!container || mode === 'full-body') return;
@@ -346,7 +554,43 @@ export function ExplorerPage() {
     setClipPos(15);
     setHighlightedSubKeywords([]);
     setHiddenSubKeywords(new Set());
+    setMammaryMode('external');
+    setReproMode(activeModel === 'female' ? 'complete' : 'male-complete');
   };
+
+  const handleApplyReproductivePreset = useCallback(
+    (action: ReproductivePresetAction) => {
+      setReproMode(action.mode);
+      setHighlightedSubKeywords(action.highlightedKeywords);
+      setHiddenSubKeywords(new Set(action.hiddenKeywords));
+      if (!isOrganStudioActive) {
+        setHiddenOrganIds(new Set(action.hiddenOrganIds));
+      }
+      setClipAxis(action.clipAxis);
+      setClipPos(action.clipPos);
+      if (action.showLabels !== undefined) {
+        setShowLabels(action.showLabels);
+      }
+      setActivePreset(action.cameraPreset === 'reset' ? 'front' : action.cameraPreset);
+      requestAnimationFrame(() => {
+        canvasRef.current?.setCameraView(action.cameraPreset);
+      });
+      notify(`Mode Pembelajaran Reproduksi: ${action.label}`, 'info');
+    },
+    [isOrganStudioActive, notify]
+  );
+
+  const handleApplyMammaryPreset = useCallback(
+    (action: MammaryPresetAction) => {
+      setMammaryMode(action.mode);
+      setHighlightedSubKeywords(action.highlightedKeywords);
+      setHiddenSubKeywords(new Set(action.hiddenKeywords));
+      setClipAxis(action.clipAxis);
+      setClipPos(action.clipPos);
+      notify(`Eksplorasi Payudara: ${action.mode.replace('-', ' ')}`, 'info');
+    },
+    [notify]
+  );
 
   const handleModeChange = (nextMode: ExplorerModeId) => {
     setMode(nextMode);
@@ -356,11 +600,14 @@ export function ExplorerPage() {
     setPickedMeshMeta(null);
     resetDissectionState();
     setActivePreset('front');
-    setXrayOuterLayer(nextMode === 'full-body');
+    setXrayOuterLayer(activeModel === 'male' && nextMode === 'full-body');
 
     if (nextMode === 'nervous') setViewMode('nervous-system');
     else if (nextMode === 'muscular') setViewMode('muscular-system');
     else if (nextMode === 'skeletal') setViewMode('skeletal-system');
+    else if (nextMode === 'reproductive') setViewMode('reproductive-system');
+    else if (nextMode === 'mammary') setViewMode('mammary-system');
+    else if (nextMode === 'integumentary') setViewMode('integumentary-system');
     else if (lateralityFilter === 'right') setViewMode('right-side');
     else if (lateralityFilter === 'left') setViewMode('left-side');
     else if (lateralityFilter === 'both') setViewMode('bilateral');
@@ -373,7 +620,7 @@ export function ExplorerPage() {
       setMobilePanelOpen(false);
     }
     updateUrlParams(nextMode, nextSelected?.id ?? null, false);
-    const cfg = getModelConfig(nextMode);
+    const cfg = getModelConfig(nextMode, activeModel);
     notify(`Menampilkan model 3D: ${cfg.label}`, 'info');
   };
 
@@ -408,7 +655,6 @@ export function ExplorerPage() {
     });
   };
 
-  // Unified handler for all 10 Required View Modes (Section 10)
   const handleViewModeSelect = (nextVm: AnatomyViewModeId) => {
     setViewMode(nextVm);
 
@@ -416,10 +662,10 @@ export function ExplorerPage() {
       setOrganStudioMode(false);
       setMode('full-body');
       setLateralityFilter('all');
-      setXrayOuterLayer(true);
+      setXrayOuterLayer(activeModel === 'male');
       resetDissectionState();
       updateUrlParams('full-body', selectedOrgan?.id ?? null, false);
-      notify('Full Body Mode: Seluruh tubuh manusia utuh (Kanan, Kiri & Midline)', 'info');
+      notify('Full Body Mode: Seluruh tubuh utuh', 'info');
       return;
     }
 
@@ -448,8 +694,9 @@ export function ExplorerPage() {
     }
 
     if (nextVm === 'individual-organ') {
+      const defaultOrgId = activeModel === 'female' ? 'f-uterus' : 'mata-kanan';
       const targetOrg =
-        selectedOrgan || availableOrgans[0] || getOrganById('mata-kanan') || ANATOMY_ORGANS[0];
+        selectedOrgan || availableOrgans[0] || getOrganById(defaultOrgId, activeModel) || organs[0];
       setSelectedOrgan(targetOrg);
       setOrganStudioMode(true);
       setLateralityFilter('all');
@@ -461,37 +708,34 @@ export function ExplorerPage() {
     }
 
     if (nextVm === 'nervous-system') {
-      setOrganStudioMode(false);
-      setMode('nervous');
-      setLateralityFilter('all');
-      resetDissectionState();
-      updateUrlParams('nervous', null, false);
-      notify('Nervous System Mode: Seluruh jaringan saraf pusat, kranial, spinal, pleksus & perifer kanan-kiri', 'info');
+      handleModeChange('nervous');
       return;
     }
-
     if (nextVm === 'muscular-system') {
-      setOrganStudioMode(false);
-      setMode('muscular');
-      setLateralityFilter('all');
-      resetDissectionState();
-      updateUrlParams('muscular', null, false);
-      notify('Muscular System Mode: Seluruh kelompok otot kanan dan kiri', 'info');
+      handleModeChange('muscular');
       return;
     }
-
     if (nextVm === 'skeletal-system') {
-      setOrganStudioMode(false);
-      setMode('skeletal');
-      setLateralityFilter('all');
-      resetDissectionState();
-      updateUrlParams('skeletal', null, false);
-      notify('Skeletal System Mode: Seluruh sistem rangka kanan, kiri & aksial', 'info');
+      handleModeChange('skeletal');
+      return;
+    }
+    if (nextVm === 'reproductive-system') {
+      handleModeChange('reproductive');
+      return;
+    }
+    if (nextVm === 'mammary-system' && activeModel === 'female') {
+      handleModeChange('mammary');
+      return;
+    }
+    if (nextVm === 'integumentary-system' && activeModel === 'female') {
+      handleModeChange('integumentary');
       return;
     }
 
     if (nextVm === 'internal-anatomy') {
-      const targetOrg = selectedOrgan || getOrganById('ginjal-kiri') || ANATOMY_ORGANS[0];
+      const defaultInternal = activeModel === 'female' ? 'f-uterus' : 'ginjal-kiri';
+      const targetOrg =
+        selectedOrgan || getOrganById(defaultInternal, activeModel) || organs[0];
       if (!selectedOrgan && targetOrg) {
         setSelectedOrgan(targetOrg);
       }
@@ -503,12 +747,12 @@ export function ExplorerPage() {
     }
 
     if (nextVm === 'comparative') {
-      const relevantPairs = getComparativePairsForOrgan(selectedOrgan?.id);
-      const chosenPair = relevantPairs[0] || COMPARATIVE_PAIRS[0];
+      const relevantPairs = getComparativePairsForOrgan(selectedOrgan?.id, activeModel);
+      const chosenPair = relevantPairs[0] || comparativePairs[0];
       setActivePairId(chosenPair.id);
       setOrganStudioMode(true);
       setLateralityFilter('all');
-      const leftOrg = getOrganById(chosenPair.leftOrganId);
+      const leftOrg = getOrganById(chosenPair.leftOrganId, activeModel);
       if (
         leftOrg &&
         (!selectedOrgan ||
@@ -542,6 +786,7 @@ export function ExplorerPage() {
         setRightPanelOpen(true);
         setMobilePanelOpen(true);
         setHiddenSubKeywords(new Set());
+        setMammaryMode('external');
 
         if (isOrganStudioActive && meshMeta?.rawSubKey) {
           setHighlightedSubKeywords([meshMeta.rawSubKey]);
@@ -558,7 +803,6 @@ export function ExplorerPage() {
           });
         }
 
-        // If user clicks an organ whose side was currently filtered out, reset side filter to 'all' so it's visible
         if (!matchesLateralityFilter(organ.laterality, lateralityFilter)) {
           setLateralityFilter('all');
         }
@@ -675,6 +919,7 @@ export function ExplorerPage() {
     setHiddenOrganIds(new Set());
     setIsolatedOrganId(null);
     setLateralityFilter('all');
+    setSkinOpacityPct(38);
     resetDissectionState();
     setShowLabels(false);
     if (isOrganStudioActive) {
@@ -709,16 +954,30 @@ export function ExplorerPage() {
     }
   };
 
-  const selectedSystem = selectedOrgan ? getSystemById(selectedOrgan.system) : undefined;
-  const pairedCounterpart =
-    selectedOrgan?.pairedCounterpartId
-      ? getOrganById(selectedOrgan.pairedCounterpartId)
-      : undefined;
+  const selectedSystem = selectedOrgan
+    ? getSystemById(selectedOrgan.system, activeModel)
+    : undefined;
+  const pairedCounterpart = selectedOrgan?.pairedCounterpartId
+    ? getOrganById(selectedOrgan.pairedCounterpartId, activeModel)
+    : undefined;
   const isSelectedHidden = selectedOrgan ? hiddenOrganIds.has(selectedOrgan.id) : false;
   const activeComparativePair =
-    COMPARATIVE_PAIRS.find((p) => p.id === activePairId) || COMPARATIVE_PAIRS[0];
-  const leftCompOrgan = getOrganById(activeComparativePair.leftOrganId);
-  const rightCompOrgan = getOrganById(activeComparativePair.rightOrganId);
+    comparativePairs.find((p) => p.id === activePairId) || comparativePairs[0];
+  const leftCompOrgan = getOrganById(activeComparativePair.leftOrganId, activeModel);
+  const rightCompOrgan = getOrganById(activeComparativePair.rightOrganId, activeModel);
+
+  const showSkinTransparencyControl =
+    activeModel === 'female' &&
+    !isOrganStudioActive &&
+    (mode === 'full-body' || mode === 'integumentary');
+
+  const showMammaryWidget =
+    activeModel === 'female' &&
+    (mode === 'mammary' || selectedOrgan?.system === 'mammary');
+
+  const showReproductiveWidget =
+    !isOrganStudioActive &&
+    (mode === 'reproductive' || (mode === 'full-body' && selectedOrgan?.system === 'reproductive'));
 
   const hasActiveDissection =
     explodePct > 0 ||
@@ -734,7 +993,7 @@ export function ExplorerPage() {
         ref={workspaceRef}
         className="relative flex h-full w-full flex-col lg:flex-row overflow-hidden bg-[#0D1724]"
       >
-        {/* ==================== MOBILE / TABLET TOP BAR (SYSTEMS + 10 VIEW MODES) ==================== */}
+        {/* ==================== MOBILE / TABLET TOP BAR ==================== */}
         <div className="flex flex-col border-b border-white/10 bg-[#101C2C] px-3 py-2 lg:hidden z-30 gap-1.5">
           <div className="flex items-center justify-between gap-1.5">
             <ScrollablePillStrip
@@ -752,9 +1011,9 @@ export function ExplorerPage() {
                 }`}
               >
                 <Layers className="h-3.5 w-3.5" />
-                <span>Tubuh Utuh</span>
+                <span>Full Body</span>
               </button>
-              {ANATOMY_SYSTEMS.map((sys) => (
+              {systems.map((sys) => (
                 <button
                   key={sys.id}
                   type="button"
@@ -800,27 +1059,74 @@ export function ExplorerPage() {
             </div>
           </div>
 
-          {/* Mobile 10 Anatomy View Modes Strip */}
-          <ScrollablePillStrip
-            activeKey={viewMode}
-            className="flex items-center gap-1"
-          >
-            {ANATOMY_VIEW_MODES.map((vm) => (
+          {/* Mobile Modes & Tools Strip */}
+          {activeModel === 'female' ? (
+            <ScrollablePillStrip
+              activeKey={isOrganStudioActive ? viewMode : mode}
+              className="flex items-center gap-1"
+            >
+              {FEMALE_14_MODES.map((fm) => {
+                const active = !isOrganStudioActive && mode === fm.id;
+                return (
+                  <button
+                    key={fm.id}
+                    type="button"
+                    data-pill-active={active ? 'true' : undefined}
+                    onClick={() => handleModeChange(fm.id)}
+                    className={`shrink-0 rounded-md px-2 py-1 text-[11px] font-semibold transition-colors ${
+                      active
+                        ? 'bg-[#38BDF8]/25 text-[#93C5FD] border border-[#38BDF8]/50'
+                        : 'text-slate-400 hover:text-white'
+                    }`}
+                  >
+                    {fm.label}
+                  </button>
+                );
+              })}
               <button
-                key={vm.id}
                 type="button"
-                data-pill-active={viewMode === vm.id ? 'true' : undefined}
-                onClick={() => handleViewModeSelect(vm.id)}
+                data-pill-active={viewMode === 'individual-organ' ? 'true' : undefined}
+                onClick={() => handleViewModeSelect('individual-organ')}
                 className={`shrink-0 rounded-md px-2 py-1 text-[11px] font-semibold transition-colors ${
-                  viewMode === vm.id
+                  viewMode === 'individual-organ'
                     ? 'bg-[#38BDF8]/25 text-[#93C5FD] border border-[#38BDF8]/50'
                     : 'text-slate-400 hover:text-white'
                 }`}
               >
-                {vm.label}
+                Organ Studio
               </button>
-            ))}
-          </ScrollablePillStrip>
+              <button
+                type="button"
+                data-pill-active={viewMode === 'comparative' ? 'true' : undefined}
+                onClick={() => handleViewModeSelect('comparative')}
+                className={`shrink-0 rounded-md px-2 py-1 text-[11px] font-semibold transition-colors ${
+                  viewMode === 'comparative'
+                    ? 'bg-[#38BDF8]/25 text-[#93C5FD] border border-[#38BDF8]/50'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                Comparative
+              </button>
+            </ScrollablePillStrip>
+          ) : (
+            <ScrollablePillStrip activeKey={viewMode} className="flex items-center gap-1">
+              {MALE_VIEW_MODES.map((vm) => (
+                <button
+                  key={vm.id}
+                  type="button"
+                  data-pill-active={viewMode === vm.id ? 'true' : undefined}
+                  onClick={() => handleViewModeSelect(vm.id)}
+                  className={`shrink-0 rounded-md px-2 py-1 text-[11px] font-semibold transition-colors ${
+                    viewMode === vm.id
+                      ? 'bg-[#38BDF8]/25 text-[#93C5FD] border border-[#38BDF8]/50'
+                      : 'text-slate-400 hover:text-white'
+                  }`}
+                >
+                  {vm.label}
+                </button>
+              ))}
+            </ScrollablePillStrip>
+          )}
         </div>
 
         {/* ==================== MOBILE ORGAN DRAWER ==================== */}
@@ -843,7 +1149,16 @@ export function ExplorerPage() {
               </button>
             </div>
 
-            {/* Mobile Right / Left / Both Filter */}
+            {/* Mobile Male / Female Cards inside Drawer */}
+            <div className="mt-3">
+              <AnatomyModelSelectorCards
+                compact
+                darkSurface
+                maleCount={MALE_ORGANS.length}
+                femaleCount={FEMALE_ORGANS.length}
+              />
+            </div>
+
             <div className="mt-3 grid grid-cols-5 gap-1 rounded-xl bg-white/6 p-1">
               {SIDE_FILTER_OPTIONS.map((opt) => (
                 <button
@@ -927,50 +1242,71 @@ export function ExplorerPage() {
           </div>
         )}
 
-        {/* ==================== DESKTOP LEFT PANEL (SYSTEMS, BILATERAL FILTER, AUDIT & ORGAN TREE) ==================== */}
+        {/* ==================== DESKTOP LEFT PANEL (MODEL SELECTOR, SYSTEMS, AUDIT & ORGAN TREE) ==================== */}
         <aside
           aria-label="Kategori Sistem Organ dan Daftar Organ"
           className={`hidden lg:flex flex-col border-r border-slate-200 bg-white text-[#253448] transition-all duration-200 shrink-0 ${
-            leftSidebarOpen ? 'w-80' : 'w-0 overflow-hidden border-r-0'
+            leftSidebarOpen ? 'w-82' : 'w-0 overflow-hidden border-r-0'
           }`}
         >
-          <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3">
+          <div className="flex items-center justify-between border-b border-slate-100 px-4 py-2.5">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#1976D2]">
-                11 Sistem • Anatomi Bilateral
+              <p className="text-[10px] font-bold uppercase tracking-wider text-[#1976D2]">
+                {activeModel === 'female'
+                  ? 'Female Anatomy • 14 Mode 3D'
+                  : 'Male Anatomy • 11 Sistem 3D'}
               </p>
               <h1 className="text-sm font-bold text-[#101C2C]">Atlas Anatomi 3D Ilmiah</h1>
             </div>
-            <button
-              type="button"
-              onClick={() => setLeftSidebarOpen(false)}
-              title="Ciutkan sidebar kiri"
-              aria-label="Ciutkan sidebar kiri"
-              className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-[#101C2C] transition-colors"
-            >
-              <PanelLeftClose className="h-4 w-4" />
-            </button>
+            <div className="flex items-center gap-1">
+              <button
+                type="button"
+                onClick={() => setModelPickerOpen(true)}
+                title="Buka kartu detail pemilihan model"
+                className="rounded-lg bg-[#E8F2FC] px-2 py-1 text-[10px] font-bold text-[#1976D2] hover:bg-[#1976D2] hover:text-white transition-colors"
+              >
+                Info Model
+              </button>
+              <button
+                type="button"
+                onClick={() => setLeftSidebarOpen(false)}
+                title="Ciutkan sidebar kiri"
+                aria-label="Ciutkan sidebar kiri"
+                className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-[#101C2C] transition-colors"
+              >
+                <PanelLeftClose className="h-4 w-4" />
+              </button>
+            </div>
           </div>
 
-          {/* Automated Model Completeness Audit Status Bar (Section 8 & 9) */}
-          <div className="border-b border-slate-100 px-3 py-2 bg-emerald-50/55">
+          {/* Section 2: Dual 3D-Illustrated Model Selection Cards */}
+          <div className="border-b border-slate-100 px-3 py-2.5 bg-[#F4F7FA]/65">
+            <AnatomyModelSelectorCards
+              compact
+              maleCount={MALE_ORGANS.length}
+              femaleCount={FEMALE_ORGANS.length}
+            />
+          </div>
+
+          {/* Section 14: Anatomy Completeness Audit Status Bar */}
+          <div className="border-b border-slate-100 px-3 py-1.5 bg-emerald-50/45">
             <button
               type="button"
               onClick={() => setAuditModalOpen(true)}
-              className="flex w-full items-center justify-between rounded-xl border border-emerald-200/90 bg-white px-2.5 py-1.5 text-left text-[11px] hover:border-emerald-400 transition-colors"
+              className="flex w-full items-center justify-between rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-left text-[11px] hover:border-[#1976D2] transition-colors"
             >
-              <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-800">
+              <span className="inline-flex items-center gap-1.5 font-semibold text-[#101C2C] min-w-0">
                 <ShieldCheck className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
-                <span>
-                  Status Model: {AUTOMATED_ANATOMY_AUDIT.totalOrgans} Struktur (R/L Lengkap)
+                <span className="truncate">
+                  Audit: {auditReport.totalOrgans} Organ ({auditReport.totalSubMeshes} Mesh)
                 </span>
               </span>
-              <span className="font-bold text-[#1976D2]">Audit →</span>
+              <span className="shrink-0 font-bold text-[#1976D2]">Detail →</span>
             </button>
           </div>
 
           {/* Dual Paradigm Switcher: Full Body / Systems vs Individual Organ */}
-          <div className="border-b border-slate-100 p-3 space-y-2">
+          <div className="border-b border-slate-100 p-2.5 space-y-2">
             <div className="grid grid-cols-2 gap-1 rounded-xl bg-[#F4F7FA] p-1">
               <button
                 type="button"
@@ -1006,7 +1342,7 @@ export function ExplorerPage() {
               <button
                 type="button"
                 onClick={() => handleModeChange('full-body')}
-                className={`flex flex-1 items-center justify-between rounded-xl px-3 py-2 text-left text-xs font-semibold transition-colors ${
+                className={`flex flex-1 items-center justify-between rounded-xl px-3 py-1.5 text-left text-xs font-semibold transition-colors ${
                   mode === 'full-body' && !isOrganStudioActive
                     ? 'bg-[#101C2C] text-white shadow-xs'
                     : 'bg-[#F4F7FA] text-[#253448] hover:bg-slate-200/70'
@@ -1020,7 +1356,9 @@ export function ExplorerPage() {
                         : 'text-[#1976D2]'
                     }`}
                   />
-                  <span>Tubuh Manusia Utuh</span>
+                  <span>
+                    {activeModel === 'female' ? 'Full Body Perempuan' : 'Tubuh Manusia Utuh'}
+                  </span>
                 </span>
                 <span
                   className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
@@ -1029,7 +1367,7 @@ export function ExplorerPage() {
                       : 'bg-white text-slate-600'
                   }`}
                 >
-                  {enabledSystems.size}/11
+                  {enabledSystems.size}/{systems.length}
                 </span>
               </button>
 
@@ -1037,33 +1375,35 @@ export function ExplorerPage() {
                 <button
                   type="button"
                   onClick={() => {
-                    const allOn = enabledSystems.size === ANATOMY_SYSTEMS.length;
+                    const allOn = enabledSystems.size === systems.length;
                     setEnabledSystems(
                       new Set(
-                        allOn ? getDefaultEnabledSystems() : ANATOMY_SYSTEMS.map((s) => s.id)
+                        allOn
+                          ? getDefaultEnabledSystems(activeModel)
+                          : systems.map((s) => s.id)
                       )
                     );
                     notify(
                       allOn
                         ? 'Preset visibilitas default diaktifkan'
-                        : 'Seluruh 11 sistem anatomi diaktifkan bersamaan',
+                        : `Seluruh ${systems.length} sistem anatomi diaktifkan bersamaan`,
                       'info'
                     );
                   }}
-                  title="Aktifkan seluruh 11 sistem atau kembali ke preset default"
-                  className="rounded-xl border border-slate-200 bg-[#F4F7FA] px-2.5 py-2 text-[10px] font-bold text-[#1976D2] hover:bg-[#E8F2FC]"
+                  title="Aktifkan seluruh sistem atau kembali ke preset default"
+                  className="rounded-xl border border-slate-200 bg-[#F4F7FA] px-2.5 py-1.5 text-[10px] font-bold text-[#1976D2] hover:bg-[#E8F2FC]"
                 >
-                  {enabledSystems.size === ANATOMY_SYSTEMS.length ? 'Default' : 'Semua'}
+                  {enabledSystems.size === systems.length ? 'Default' : 'Semua'}
                 </button>
               )}
             </div>
 
-            {/* 11 Body Systems List */}
+            {/* Body Systems List (13 for Female, 11 for Male) */}
             <div
               ref={systemListRef}
-              className="max-h-40 overflow-y-auto pr-0.5 space-y-1 custom-scrollbar"
+              className="max-h-36 overflow-y-auto pr-0.5 space-y-1 custom-scrollbar"
             >
-              {ANATOMY_SYSTEMS.map((sys) => {
+              {systems.map((sys) => {
                 const isSingleActive = mode === sys.id && !isOrganStudioActive;
                 const isCheckedInFull = enabledSystems.has(sys.id);
 
@@ -1111,8 +1451,8 @@ export function ExplorerPage() {
             </div>
           </div>
 
-          {/* Search + Right / Left / Both Filter + Paired Individual Organ Filter (Section 9) */}
-          <div className="px-3 pt-2.5 pb-2 space-y-2 border-b border-slate-100">
+          {/* Search + Right / Left / Both Filter */}
+          <div className="px-3 pt-2 pb-2 space-y-1.5 border-b border-slate-100">
             <div className="grid grid-cols-5 gap-1 rounded-xl bg-[#F4F7FA] p-1">
               {SIDE_FILTER_OPTIONS.map((opt) => (
                 <button
@@ -1137,7 +1477,7 @@ export function ExplorerPage() {
                 type="search"
                 value={organFilterQuery}
                 onChange={(e) => setOrganFilterQuery(e.target.value)}
-                placeholder="Cari organ (Right / Left / Latin)..."
+                placeholder="Cari organ (Indonesia / Latin / Inggris)..."
                 className="w-full rounded-xl border border-slate-200 bg-[#F4F7FA] py-1.5 pr-3 pl-8 text-xs text-[#253448] placeholder:text-slate-400 focus:border-[#1976D2] focus:bg-white focus:outline-none"
               />
             </div>
@@ -1250,7 +1590,7 @@ export function ExplorerPage() {
           aria-label="Area Visualisasi Model Anatomi 3D"
           className="relative flex-1 min-w-0 min-h-0 flex flex-col"
         >
-          {/* Floating Top Controls + 10 Anatomy View Modes Bar */}
+          {/* Floating Top Controls + Visualization Modes Bar */}
           <div className="pointer-events-none absolute top-3 right-3 left-3 z-20 flex flex-col gap-2">
             <div className="flex items-start justify-between gap-2">
               <div className="pointer-events-auto flex flex-wrap items-center gap-2">
@@ -1270,7 +1610,11 @@ export function ExplorerPage() {
                 <div className="hidden sm:flex items-center gap-2 rounded-xl border border-white/12 bg-[#101C2C]/88 px-3 py-2 text-xs text-white backdrop-blur-md shadow-md">
                   <span
                     className={`h-2 w-2 rounded-full ${
-                      isOrganStudioActive ? 'bg-[#38BDF8]' : 'bg-emerald-400'
+                      isOrganStudioActive
+                        ? 'bg-[#38BDF8]'
+                        : activeModel === 'female'
+                          ? 'bg-pink-400'
+                          : 'bg-emerald-400'
                     }`}
                   />
                   <span className="font-semibold">{active3DAsset.label}</span>
@@ -1342,7 +1686,7 @@ export function ExplorerPage() {
                   type="button"
                   onClick={() => setDissectionPopoverOpen((v) => !v)}
                   aria-label="Bedah 3D"
-                  title="Kontrol Bedah 3D: Exploded View, Cross-Section, dan Transparansi"
+                  title="Kontrol Bedah 3D: Transparansi Kulit, Exploded View, Cross-Section, dan Opasitas"
                   className={`inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-2 text-xs font-semibold shadow-md backdrop-blur-md transition-colors ${
                     dissectionPopoverOpen || hasActiveDissection
                       ? 'border-[#60A5FA]/50 bg-[#1976D2] text-white'
@@ -1352,6 +1696,33 @@ export function ExplorerPage() {
                   <Scissors className="h-3.5 w-3.5" />
                   <span className="hidden sm:inline">Bedah 3D</span>
                 </button>
+
+                {showSkinTransparencyControl && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const next = skinOpacityPct > 0 ? 0 : 38;
+                      setSkinOpacityPct(next);
+                      notify(
+                        next === 0
+                          ? 'Lapisan kulit disembunyikan (0%)'
+                          : 'Transparansi kulit aktif (38%)',
+                        'info'
+                      );
+                    }}
+                    title="Tampilkan atau sembunyikan transparansi kulit perempuan"
+                    className={`inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-2 text-xs font-semibold shadow-md backdrop-blur-md transition-colors ${
+                      skinOpacityPct > 0
+                        ? 'border-pink-400/50 bg-pink-600/85 text-white'
+                        : 'border-white/15 bg-[#101C2C]/88 text-slate-200 hover:bg-white/10'
+                    }`}
+                  >
+                    <Fingerprint className="h-3.5 w-3.5" />
+                    <span className="hidden md:inline">
+                      Kulit {skinOpacityPct}%
+                    </span>
+                  </button>
+                )}
 
                 {mode === 'full-body' && !isOrganStudioActive && (
                   <button
@@ -1424,35 +1795,89 @@ export function ExplorerPage() {
               </div>
             </div>
 
-            {/* Desktop 10 Anatomy Display Modes Bar (Section 10) */}
+            {/* Desktop Visualization Modes Bar: 14 Modes for Female Anatomy, 10 Modes for Male Anatomy */}
             <div className="hidden lg:flex items-center justify-center">
-              <ScrollablePillStrip
-                activeKey={viewMode}
-                className="pointer-events-auto flex max-w-full items-center gap-0.5 rounded-2xl border border-white/12 bg-[#101C2C]/88 p-1 shadow-lg backdrop-blur-md"
-              >
-                {ANATOMY_VIEW_MODES.map((vm) => (
+              {activeModel === 'female' ? (
+                <ScrollablePillStrip
+                  activeKey={isOrganStudioActive ? viewMode : mode}
+                  className="pointer-events-auto flex max-w-full items-center gap-0.5 rounded-2xl border border-white/12 bg-[#101C2C]/88 p-1 shadow-lg backdrop-blur-md"
+                >
+                  {FEMALE_14_MODES.map((fm) => {
+                    const active = !isOrganStudioActive && mode === fm.id;
+                    return (
+                      <button
+                        key={fm.id}
+                        type="button"
+                        data-pill-active={active ? 'true' : undefined}
+                        title={fm.hint}
+                        onClick={() => handleModeChange(fm.id)}
+                        className={`shrink-0 rounded-xl px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                          active
+                            ? 'bg-[#1976D2] text-white shadow-xs'
+                            : 'text-slate-300 hover:bg-white/10 hover:text-white'
+                        }`}
+                      >
+                        {fm.label}
+                      </button>
+                    );
+                  })}
+                  <span className="mx-1 h-3.5 w-px bg-white/15" aria-hidden="true" />
                   <button
-                    key={vm.id}
                     type="button"
-                    data-pill-active={viewMode === vm.id ? 'true' : undefined}
-                    title={vm.hint}
-                    onClick={() => handleViewModeSelect(vm.id)}
+                    data-pill-active={viewMode === 'individual-organ' ? 'true' : undefined}
+                    title="Studio Organ Individual Beresolusi Tinggi"
+                    onClick={() => handleViewModeSelect('individual-organ')}
                     className={`shrink-0 rounded-xl px-2.5 py-1 text-[11px] font-semibold transition-colors ${
-                      viewMode === vm.id
-                        ? 'bg-[#1976D2] text-white shadow-xs'
-                        : 'text-slate-300 hover:bg-white/10 hover:text-white'
+                      viewMode === 'individual-organ'
+                        ? 'bg-[#DB2777] text-white shadow-xs'
+                        : 'text-pink-200 hover:bg-white/10 hover:text-white'
                     }`}
                   >
-                    {vm.label}
+                    Organ Studio
                   </button>
-                ))}
-              </ScrollablePillStrip>
+                  <button
+                    type="button"
+                    data-pill-active={viewMode === 'comparative' ? 'true' : undefined}
+                    title="Perbandingan Anatomi Kanan vs Kiri"
+                    onClick={() => handleViewModeSelect('comparative')}
+                    className={`shrink-0 rounded-xl px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                      viewMode === 'comparative'
+                        ? 'bg-[#DB2777] text-white shadow-xs'
+                        : 'text-pink-200 hover:bg-white/10 hover:text-white'
+                    }`}
+                  >
+                    Comparative
+                  </button>
+                </ScrollablePillStrip>
+              ) : (
+                <ScrollablePillStrip
+                  activeKey={viewMode}
+                  className="pointer-events-auto flex max-w-full items-center gap-0.5 rounded-2xl border border-white/12 bg-[#101C2C]/88 p-1 shadow-lg backdrop-blur-md"
+                >
+                  {MALE_VIEW_MODES.map((vm) => (
+                    <button
+                      key={vm.id}
+                      type="button"
+                      data-pill-active={viewMode === vm.id ? 'true' : undefined}
+                      title={vm.hint}
+                      onClick={() => handleViewModeSelect(vm.id)}
+                      className={`shrink-0 rounded-xl px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                        viewMode === vm.id
+                          ? 'bg-[#1976D2] text-white shadow-xs'
+                          : 'text-slate-300 hover:bg-white/10 hover:text-white'
+                      }`}
+                    >
+                      {vm.label}
+                    </button>
+                  ))}
+                </ScrollablePillStrip>
+              )}
             </div>
           </div>
 
           {/* Interactive 3D Dissection Popover */}
           {dissectionPopoverOpen && (
-            <div className="pointer-events-auto absolute top-24 right-3 z-30 w-76 rounded-2xl border border-white/15 bg-[#101C2C]/95 p-4 text-white shadow-2xl backdrop-blur-md space-y-3.5">
+            <div className="pointer-events-auto absolute top-24 right-3 z-30 w-78 rounded-2xl border border-white/15 bg-[#101C2C]/95 p-4 text-white shadow-2xl backdrop-blur-md space-y-3.5">
               <div className="flex items-center justify-between border-b border-white/10 pb-2">
                 <span className="text-xs font-bold text-white">Laboratorium Bedah 3D</span>
                 <button
@@ -1465,11 +1890,37 @@ export function ExplorerPage() {
                 </button>
               </div>
 
+              {showSkinTransparencyControl && (
+                <div>
+                  <div className="flex items-center justify-between text-[11px] font-semibold text-slate-200">
+                    <span className="inline-flex items-center gap-1.5">
+                      <Fingerprint className="h-3.5 w-3.5 text-pink-400" />
+                      Transparansi Kulit (Skin Opacity)
+                    </span>
+                    <span className="text-pink-300">{skinOpacityPct}%</span>
+                  </div>
+                  <input
+                    type="range"
+                    min={0}
+                    max={100}
+                    value={skinOpacityPct}
+                    aria-label="Transparansi Kulit"
+                    onChange={(e) => setSkinOpacityPct(Number(e.target.value))}
+                    className="mt-1.5 h-1.5 w-full accent-pink-500"
+                  />
+                  <div className="mt-1 flex justify-between text-[10px] text-slate-400">
+                    <span>0% (Sembunyi)</span>
+                    <span>38% (Tembus Organ)</span>
+                    <span>100% (Pekat)</span>
+                  </div>
+                </div>
+              )}
+
               <div>
                 <div className="flex items-center justify-between text-[11px] font-semibold text-slate-200">
                   <span className="inline-flex items-center gap-1.5">
                     <Expand className="h-3.5 w-3.5 text-[#60A5FA]" />
-                    Exploded Anatomy (Urai Bagian)
+                    Exploded View (Urai Bagian)
                   </span>
                   <span className="text-[#93C5FD]">{explodePct}%</span>
                 </div>
@@ -1488,7 +1939,7 @@ export function ExplorerPage() {
                 <div className="flex items-center justify-between text-[11px] font-semibold text-slate-200">
                   <span className="inline-flex items-center gap-1.5">
                     <Eye className="h-3.5 w-3.5 text-[#60A5FA]" />
-                    Transparansi Jaringan
+                    Transparansi Jaringan Organ
                   </span>
                   <span className="text-[#93C5FD]">{opacityPct}%</span>
                 </div>
@@ -1506,7 +1957,7 @@ export function ExplorerPage() {
               <div>
                 <p className="text-[11px] font-semibold text-slate-200 mb-1.5 flex items-center gap-1.5">
                   <Scissors className="h-3.5 w-3.5 text-[#60A5FA]" />
-                  Potongan Penampang (Cross-Section)
+                  Cross Section (Potongan Penampang)
                 </p>
                 <div className="grid grid-cols-4 gap-1">
                   {(
@@ -1551,11 +2002,12 @@ export function ExplorerPage() {
                 )}
               </div>
 
-              {hasActiveDissection && (
+              {(hasActiveDissection || skinOpacityPct !== 38) && (
                 <button
                   type="button"
                   onClick={() => {
                     resetDissectionState();
+                    setSkinOpacityPct(38);
                     setLateralityFilter('all');
                   }}
                   className="w-full rounded-xl bg-white/10 py-1.5 text-xs font-semibold text-[#93C5FD] hover:bg-[#1976D2] hover:text-white transition-colors"
@@ -1580,13 +2032,13 @@ export function ExplorerPage() {
                   onChange={(e) => {
                     const nextId = e.target.value;
                     setActivePairId(nextId);
-                    const found = COMPARATIVE_PAIRS.find((p) => p.id === nextId);
-                    const firstOrg = found ? getOrganById(found.leftOrganId) : null;
+                    const found = comparativePairs.find((p) => p.id === nextId);
+                    const firstOrg = found ? getOrganById(found.leftOrganId, activeModel) : null;
                     if (firstOrg) setSelectedOrgan(firstOrg);
                   }}
-                  className="rounded-lg border border-white/15 bg-[#162942] px-2 py-1 text-[11px] font-semibold text-white focus:outline-none"
+                  className="rounded-lg border border-white/15 bg-[#162942] px-2 py-1 text-[11px] font-semibold text-white focus:outline-none max-w-52"
                 >
-                  {COMPARATIVE_PAIRS.map((p) => (
+                  {comparativePairs.map((p) => (
                     <option key={p.id} value={p.id}>
                       {p.title}
                     </option>
@@ -1661,6 +2113,7 @@ export function ExplorerPage() {
               lateralityFilter={!isOrganStudioActive ? lateralityFilter : 'all'}
               isolatedOrganId={!isOrganStudioActive ? isolatedOrganId : null}
               xrayOuterLayer={mode === 'full-body' && !isOrganStudioActive && xrayOuterLayer}
+              skinOpacity={showSkinTransparencyControl ? skinOpacityPct / 100 : undefined}
               opacityLevel={opacityPct / 100}
               explodeFactor={explodePct / 100}
               clipAxis={clipAxis}
@@ -1678,7 +2131,7 @@ export function ExplorerPage() {
             />
           </div>
 
-          {/* Floating Bottom 3D Control Toolbar */}
+          {/* Floating Bottom 3D Control Toolbar (6 Views + Zoom + Reset) */}
           <div
             className={`pointer-events-none absolute right-2.5 left-2.5 z-20 flex justify-center transition-all ${
               mobilePanelOpen ? 'bottom-[144px] lg:bottom-4' : 'bottom-3 lg:bottom-4'
@@ -1766,7 +2219,7 @@ export function ExplorerPage() {
           </div>
         </section>
 
-        {/* ==================== DESKTOP RIGHT PANEL (LATERALITY, NERVE PATHWAY & HIERARCHY) ==================== */}
+        {/* ==================== DESKTOP RIGHT PANEL (COMPLETE ORGAN DETAIL & HIERARCHY) ==================== */}
         <aside
           aria-label="Panel Informasi Organ"
           className={`hidden lg:flex flex-col border-l border-slate-200 bg-white text-[#253448] transition-all duration-200 shrink-0 ${
@@ -1774,11 +2227,11 @@ export function ExplorerPage() {
           }`}
         >
           <div className="flex items-center justify-between border-b border-slate-100 px-5 py-3.5">
-            <div>
+            <div className="min-w-0 pr-2">
               <p className="text-[11px] font-semibold uppercase tracking-wider text-[#1976D2]">
-                Informasi & Laterality Anatomi
+                Detail Anatomi • {activeModel === 'female' ? 'Female' : 'Male'}
               </p>
-              <h2 className="text-sm font-bold text-[#101C2C]">
+              <h2 className="truncate text-sm font-bold text-[#101C2C]">
                 {selectedOrgan ? selectedOrgan.name : 'Detail Struktur Terpilih'}
               </h2>
             </div>
@@ -1787,13 +2240,34 @@ export function ExplorerPage() {
               onClick={() => setRightPanelOpen(false)}
               title="Tutup panel kanan"
               aria-label="Tutup panel kanan"
-              className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-[#101C2C] transition-colors"
+              className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-[#101C2C] transition-colors shrink-0"
             >
               <PanelRightClose className="h-4 w-4" />
             </button>
           </div>
 
           <div className="flex-1 overflow-y-auto p-4 space-y-4 custom-scrollbar">
+            {showMammaryWidget && (
+              <MammaryExplorationWidget
+                compact
+                activePreset={mammaryMode}
+                onApplyPreset={handleApplyMammaryPreset}
+              />
+            )}
+
+            {showReproductiveWidget && (
+              <ReproductiveExplorationWidget
+                compact
+                modelId={activeModel}
+                activePreset={reproMode}
+                onApplyPreset={handleApplyReproductivePreset}
+                onSwitchCounterpartModel={(target) => {
+                  setActiveModel(target);
+                  setMode('reproductive');
+                }}
+              />
+            )}
+
             {selectedOrgan ? (
               <OrganInfoContent
                 organ={selectedOrgan}
@@ -1824,6 +2298,8 @@ export function ExplorerPage() {
               />
             ) : (
               <EmptySelectionGuidance
+                activeModel={activeModel}
+                auditReport={auditReport}
                 modeLabel={active3DAsset.label}
                 modeDescription={baseModelConfig.description}
                 hiddenCount={hiddenOrganIds.size}
@@ -1956,7 +2432,9 @@ export function ExplorerPage() {
                       className="inline-flex h-9 items-center gap-1 rounded-xl bg-[#E8F2FC] px-2.5 text-xs font-semibold text-[#1976D2]"
                     >
                       <ArrowLeftRight className="h-3.5 w-3.5" />
-                      <span>{pairedCounterpart.laterality === 'left' ? 'Sisi Kiri' : 'Sisi Kanan'}</span>
+                      <span>
+                        {pairedCounterpart.laterality === 'left' ? 'Sisi Kiri' : 'Sisi Kanan'}
+                      </span>
                     </button>
                   )}
                 </div>
@@ -1971,7 +2449,26 @@ export function ExplorerPage() {
               </div>
             ) : selectedOrgan ? (
               <>
-                <div className="flex-1 overflow-y-auto p-4 custom-scrollbar">
+                <div className="flex-1 overflow-y-auto p-4 space-y-3.5 custom-scrollbar">
+                  {showMammaryWidget && (
+                    <MammaryExplorationWidget
+                      compact
+                      activePreset={mammaryMode}
+                      onApplyPreset={handleApplyMammaryPreset}
+                    />
+                  )}
+                  {showReproductiveWidget && (
+                    <ReproductiveExplorationWidget
+                      compact
+                      modelId={activeModel}
+                      activePreset={reproMode}
+                      onApplyPreset={handleApplyReproductivePreset}
+                      onSwitchCounterpartModel={(target) => {
+                        setActiveModel(target);
+                        setMode('reproductive');
+                      }}
+                    />
+                  )}
                   <OrganInfoContent
                     organ={selectedOrgan}
                     pairedCounterpart={pairedCounterpart}
@@ -2023,8 +2520,29 @@ export function ExplorerPage() {
                 </div>
               </>
             ) : (
-              <div className="flex-1 overflow-y-auto p-4 custom-scrollbar">
+              <div className="flex-1 overflow-y-auto p-4 space-y-3.5 custom-scrollbar">
+                {showMammaryWidget && (
+                  <MammaryExplorationWidget
+                    compact
+                    activePreset={mammaryMode}
+                    onApplyPreset={handleApplyMammaryPreset}
+                  />
+                )}
+                {showReproductiveWidget && (
+                  <ReproductiveExplorationWidget
+                    compact
+                    modelId={activeModel}
+                    activePreset={reproMode}
+                    onApplyPreset={handleApplyReproductivePreset}
+                    onSwitchCounterpartModel={(target) => {
+                      setActiveModel(target);
+                      setMode('reproductive');
+                    }}
+                  />
+                )}
                 <EmptySelectionGuidance
+                  activeModel={activeModel}
+                  auditReport={auditReport}
                   modeLabel={active3DAsset.label}
                   modeDescription={baseModelConfig.description}
                   hiddenCount={hiddenOrganIds.size}
@@ -2048,7 +2566,7 @@ export function ExplorerPage() {
       <BilateralAuditModal
         open={auditModalOpen}
         onClose={() => setAuditModalOpen(false)}
-        report={AUTOMATED_ANATOMY_AUDIT}
+        report={auditReport}
       />
     </MainLayout>
   );
@@ -2178,7 +2696,7 @@ function OrganInfoContent({
             }`}
           >
             <Focus className="h-3.5 w-3.5" />
-            <span>{isStudio ? 'Konteks' : 'Organ 3D'}</span>
+            <span>{isStudio ? 'Konteks' : 'Isolasi 3D'}</span>
           </button>
           {organ.inFullBody !== false && !isStudio ? (
             <button
@@ -2205,7 +2723,7 @@ function OrganInfoContent({
         </div>
       </div>
 
-      {/* Nerve Pathway & Innervation Card (Section 3 & Section 9) */}
+      {/* Nerve Pathway & Innervation Card */}
       {organ.nervePathway && (
         <div className="rounded-2xl border border-violet-200/85 bg-violet-50/45 p-3.5 space-y-2">
           <div className="flex items-center gap-1.5 text-xs font-bold text-violet-950">
@@ -2249,12 +2767,17 @@ function OrganInfoContent({
         compact
       />
 
+      {/* Core Section 11 Organ Details */}
       <div className="space-y-3 text-xs leading-relaxed">
-        <InfoSection title="Fungsi Fisiologis Utama" content={organ.function} />
-        <InfoSection title="Deskripsi & Letak Anatomis" content={`${organ.location} ${organ.description}`} />
-        <InfoSection title="Struktur Internal & Morfologi" content={organ.structure} />
+        <InfoSection title="Letak & Posisi Anatomis" content={organ.location} />
+        <InfoSection title="Deskripsi Anatomis" content={organ.description} />
+        <InfoSection title="Bentuk & Struktur Internal" content={organ.structure} />
+        <InfoSection title="Fungsi Fisiologis Organ" content={organ.function} />
         <InfoSection title="Hubungan dengan Organ Lain" content={organ.systemRelation} />
       </div>
+
+      {/* Specialized Clinical Metadata: Tissue, Blood Supply, Innervation, Muscle, Hormones, Reproductive Physiology */}
+      <OrganClinicalMetadataSection organ={organ} compact />
 
       {/* Honest Scientific Quality Control & Provenance Card */}
       <QualityControlCard organ={organ} compact />
@@ -2272,6 +2795,8 @@ function InfoSection({ title, content }: { title: string; content: string }) {
 }
 
 function EmptySelectionGuidance({
+  activeModel,
+  auditReport,
   modeLabel,
   modeDescription,
   hiddenCount,
@@ -2279,6 +2804,8 @@ function EmptySelectionGuidance({
   onOpenAudit,
   onPickOrgan,
 }: {
+  activeModel: AnatomyModelId;
+  auditReport: ReturnType<typeof getAnatomyAuditForModel>;
   modeLabel: string;
   modeDescription: string;
   hiddenCount: number;
@@ -2290,7 +2817,7 @@ function EmptySelectionGuidance({
     <div className="space-y-4">
       <div className="rounded-2xl border border-slate-200/80 bg-[#F4F7FA] p-4">
         <span className="inline-block rounded-full bg-[#E8F2FC] px-2.5 py-0.5 text-[11px] font-semibold text-[#1976D2]">
-          Mode Spesimen Aktif
+          {activeModel === 'female' ? 'Female Anatomy Aktif' : 'Male Anatomy Aktif'}
         </span>
         <h3 className="mt-2 text-base font-bold text-[#101C2C]">{modeLabel}</h3>
         <p className="mt-1 text-xs leading-relaxed text-[#586A80]">{modeDescription}</p>
@@ -2304,23 +2831,23 @@ function EmptySelectionGuidance({
       <button
         type="button"
         onClick={onOpenAudit}
-        className="flex w-full items-center justify-between rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-left text-xs hover:border-emerald-400 transition-colors"
+        className="flex w-full flex-col gap-1.5 rounded-2xl border border-slate-200 bg-white p-3.5 text-left text-xs hover:border-[#1976D2] transition-colors"
       >
-        <div>
-          <p className="font-bold text-emerald-900">
-            Audit Anatomi Bilateral: 100% Paritas Kanan & Kiri
-          </p>
-          <p className="mt-0.5 text-[11px] text-emerald-800">
-            {AUTOMATED_ANATOMY_AUDIT.totalRightSubMeshes} sub-mesh kanan •{' '}
-            {AUTOMATED_ANATOMY_AUDIT.totalLeftSubMeshes} sub-mesh kiri •{' '}
-            {AUTOMATED_ANATOMY_AUDIT.unpairedPreservedCount} organ tunggal
-          </p>
+        <div className="flex w-full items-center justify-between gap-2">
+          <span className="font-bold text-[#101C2C]">Anatomy Completeness Audit</span>
+          <AuditStatusBadge status={auditReport.overallStatus} />
         </div>
-        <ShieldCheck className="h-5 w-5 text-emerald-600 shrink-0" />
+        <p className="text-[11px] text-[#586A80]">
+          {auditReport.totalSystemsPresent} sistem • {auditReport.totalOrgans} struktur •{' '}
+          {auditReport.totalSubMeshes} sub-mesh ({auditReport.geometryCoveragePct}% geometri GLB
+          valid)
+        </p>
       </button>
 
       <div>
-        <h4 className="text-xs font-bold text-[#101C2C] mb-2">Inspeksi Cepat Struktur Bilateral</h4>
+        <h4 className="text-xs font-bold text-[#101C2C] mb-2">
+          Inspeksi Cepat Struktur ({activeModel === 'female' ? 'Female Anatomy' : 'Male Anatomy'})
+        </h4>
         <div className="space-y-1.5">
           {suggestedOrgans.map((org) => (
             <button
